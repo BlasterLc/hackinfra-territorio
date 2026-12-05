@@ -1,7 +1,7 @@
 # ¿Dónde puedo vivir? Diseño
 
 Hack Infra Futuro, track Sociedad, Ciudades y Territorio. **Entrega: domingo 6-dic, 13:00.**
-Estado: pendiente de aprobación del equipo.
+Estado: **pendiente de aprobación del equipo.** Versión consolidada del 5-dic en la noche.
 
 ## Intención
 
@@ -12,6 +12,11 @@ entre fuentes que no se hablan. La juntamos en una comparación entendible:
 **«tu vida hoy» frente a «tu vida en cada proyecto»**.
 
 La usuaria principal es una persona que decide por su familia, en la Región Metropolitana.
+El Serviu aparece al final, como quien la atiende.
+
+Un organizador nos comentó que el Serviu había pedido un track propio y que incluirlo puede
+sumar. Es su opinión, no un respaldo: no decir que el Serviu nos apoya. Advirtió el riesgo
+de ideas repetidas y recomendó subir creatividad.
 
 ## Objetivos
 
@@ -22,7 +27,8 @@ La usuaria principal es una persona que decide por su familia, en la Región Met
 
 ## No objetivos
 
-- Otras regiones, cuentas de usuario, postulación en línea, WhatsApp o voz.
+- Otras regiones, cuentas de usuario, postulación en línea o WhatsApp.
+- Un panel para el Serviu o la CChC: solo visión en el pitch.
 - Precio de venta o cupos disponibles (no encontramos fuente abierta).
 - DS49: solo si sobra tiempo, después de que todo lo anterior funcione.
 
@@ -43,34 +49,71 @@ La usuaria principal es una persona que decide por su familia, en la Región Met
 
 ## Flujo
 
-El formulario se pide **por niveles** (propuesta), para que nadie abandone:
+```
+0. ¿CÓMO NOS CUENTAS?     1. MI FAMILIA HOY     2. PROYECTOS         3. COMPARAR             4. QUÉ HAGO AHORA
+Hablando / Chat /    ──►  ficha que se llena ──► elijo hasta 3   ──►  un día en tu nueva ──►  ficha para el Serviu
+Formulario                y confirmo             (mapa y lista)       vida + tabla            requisitos, Minvu Conecta
+```
+
+Botón **«familia de ejemplo»** (ficticia) que salta a la comparación, para la demo.
+
+### Tres formas de contar, una sola ficha
+
+| Modo | Para quién | Orden de construcción |
+|---|---|---|
+| Formulario | Quien prefiere ver y corregir; funciona siempre | 1.º |
+| Voz (ElevenLabs Agents) | Quien lee o escribe poco, adultos mayores | 2.º |
+| Chat | Lugar ruidoso o no quiere hablar | 3.º |
+
+- Las tres llenan los mismos campos; la comparación no sabe por dónde llegaron.
+- Se puede cambiar de modo sin perder lo ingresado.
+- En voz y chat la ficha se llena a la vista, y siempre se confirma antes de comparar.
+- La ubicación se dice como la gente la conoce («cerca del metro La Cisterna»): se busca el
+  paradero en Croma y se confirma en el mapa. En el formulario se marca en el mapa.
+- El agente solo recoge datos mediante herramientas del cliente (`@elevenlabs/react`).
+- Chat con el mismo agente en modo texto **(por confirmar en la prueba)**; si no, modelo de
+  Velum Labs.
+- La app avisa que en voz el audio pasa por ElevenLabs.
+- **Prueba de 1 hora al inicio**, con ruido real: español chileno, un lugar y dos integrantes.
+  Si no resulta, la voz queda solo como narración del resultado.
+
+### Ficha de la familia, por niveles
 
 | Nivel | Qué pide | Qué desbloquea |
 |---|---|---|
-| Mínimo (menos de 1 minuto) | Dónde viven y a dónde va cada uno, en auto o transporte público | Distancias, tiempo, costo de moverse, salud, colegios y riesgo |
-| Opcional: gastos | Vivienda actual y estimada, otros gastos | Total mensual comparado |
-| Opcional: postulación | Datos para los requisitos DS19 | Qué requisitos se cumplen |
+| Mínimo (menos de 1 minuto) | Dónde viven y, por integrante que se desplaza: trabajo o estudio, destino, días por semana, auto o transporte público | Un día en tu vida, distancias, costo de moverse, salud, colegios y riesgo |
+| Opcional: gastos | Vivienda actual y estimada, otros gastos, rendimiento del auto | Total mensual comparado |
+| Opcional: postulación | Datos para requisitos DS19; si ya tiene un subsidio sin aplicar | Requisitos y aviso de prioridad |
 
-Quien vive de allegado puede poner vivienda $0.
+Quien vive de allegado puede poner vivienda $0. Cada destino de estudio tiene el
+interruptor «podría cambiar a un colegio cercano».
 
-1. **Mi familia hoy** (formulario corto)
-   - Punto en el mapa: dónde viven.
-   - Integrantes que se desplazan: tipo (trabajo o estudio), punto de destino, días por
-     semana y medio (auto o transporte público).
-   - Gasto mensual actual: vivienda, otros gastos fijos (opcional), rendimiento del auto
-     en km/l si tienen (valor por defecto editable).
-   - Datos de postulación: los mínimos que exijan los requisitos del DS19.
-2. **¿Puedo optar al DS19?** Resultado: cumple, no cumple o falta dato, con el requisito
-   y su fuente.
-3. **Proyectos.** Mapa y lista de proyectos DS19 de la RM, con año, estado de obra y
-   número de viviendas. El usuario elige hasta 3.
-4. **Comparación** (la pantalla central):
+### Proyectos
+
+Mapa y lista de proyectos DS19 de la RM declarados desde 2023 (82 al 5-dic), con año,
+estado de obra y número de viviendas. El mapa es apoyo, no la conclusión.
+
+### Comparación: la pantalla central
+
+Primero **«un día en tu nueva vida»**, con el titular anual:
+
+```
+Elige proyecto:  [ Hoy ]  [ Proyecto A ]
+
+06:20  Sale mamá ─── 55 min ───► trabajo 07:15     (hoy: 35 min)
+07:30  Colegio a 600 m, gratuito                    (hoy: 1,2 km)
+19:40  Llega mamá                                   (hoy: 19:10)
+
+Al año: 160 horas más viajando
+```
+
+Los horarios son estimaciones por distancia y la pantalla lo dice. Debajo, la tabla:
 
 ```
                       Hoy        Proyecto A     Proyecto B
 Moverse al mes        $ 78.000   $ 112.000      $ 64.000
 Vivienda al mes       $320.000   (lo ingresas)  (lo ingresas)
-Km a la semana        140        210            115
+Horas al mes viajando 40         53             36
 Paradero / Metro      350 m      900 m          200 m
 Consultorio           600 m      1,8 km         400 m
 Colegios a 1 km       4          1              6
@@ -78,10 +121,15 @@ Riesgo en plano       sin dato   inundación     sin zona marcada
 ```
 (cifras de ejemplo)
 
-   Debajo, un resumen en lenguaje simple con ventajas y alertas, y una ficha para
-   compartir o imprimir.
+Y un resumen en lenguaje simple, con botón para escucharlo si sobra tiempo.
 
-Incluye un botón **«familia de ejemplo»** (ficticia) que llena todo, para la demo.
+### Qué hago ahora
+
+- **Ficha para el Serviu**, para imprimir o compartir: requisitos declarados, qué falta con su
+  fuente, proyectos de interés y si tiene subsidio sin aplicar.
+- Requisitos DS19 (ver versión mínima).
+- Derivación a Minvu Conecta y aviso de prioridad según la Res. Ex. 1.824, **previa lectura
+  de la resolución**.
 
 ## Cálculos
 
@@ -110,16 +158,17 @@ acepta esa versión.
 
 ## Fuentes
 
-| Dato | Fuente | Comprobada el 5-dic |
+| Dato | Fuente | Estado al 5-dic |
 |---|---|---|
-| Proyectos DS19 | `geoide.minvu.cl/server/rest/services/Subsidios/Subsidios_DS19` (capa 0) | Sí |
-| Áreas de riesgo | `.../IPT/IPT_AREA_RIESGO` | Sí; la capa 2 (planes intercomunales) falta probar |
-| Paraderos, Metro, recorridos | Croma, Red Movilidad (`api.croma.run/cl/red-movilidad/...`) | Documentación sí; falta la llave |
-| Requisitos DS19 | Ley Chile (vía Croma) y minvu.gob.cl | Falta extraerlos |
-| Precio de bencina | `api.bencinaenlinea.cl/api/busqueda_estacion_filtro` | Sí |
-| Salud | IDE Minsal, `ESTABLECIMIENTOS_12062026_DES.zip` en minsal.cl | Enlace sí; falta abrirlo |
-| Colegios | datosabiertos.mineduc.cl, `Directorio-EE-oficial-2026.rar` | Enlace sí; falta abrirlo |
-| UF | mindicador.cl | Sí |
+| Proyectos DS19 | `geoide.minvu.cl/server/rest/services/Subsidios/Subsidios_DS19` (capa 0) | Comprobada |
+| Áreas de riesgo | `.../IPT/IPT_AREA_RIESGO` | Capa 0 comprobada; capa 2 (intercomunales) falta |
+| Paraderos, Metro, recorridos | Croma, Red Movilidad | Probada con MCP y con llave |
+| Precio de bencina | `api.bencinaenlinea.cl/api/busqueda_estacion_filtro` | Comprobada |
+| Salud | IDE Minsal, `ESTABLECIMIENTOS_12062026_DES.zip` | Abierta: 1.071 en la RM con coordenadas |
+| Colegios | Mineduc, `Directorio-EE-oficial-2026.rar` (RAR5, CSV) | Abierta: 3.220 en la RM con coordenadas y tramo de pago. **Eliminar `MRUN` y `RUT_SOSTENEDOR`** |
+| Requisitos DS19 | minvu.gob.cl y Ley Chile (Croma) o Firecrawl | **Falta extraerlos** |
+| Tarifa de transporte | Por definir | **Falta verificar** |
+| UF | mindicador.cl | Comprobada |
 
 No verificamos condiciones de uso de cada fuente.
 
@@ -143,50 +192,66 @@ y su contexto (dónde viven, estudian, consultorios cerca).
 
 ## Decisiones técnicas (propuesta, corregible)
 
-- Aplicación Next.js con TypeScript, mapa con Leaflet o MapLibre, desplegada en Vercel.
-- Scripts que descargan y convierten las fuentes a JSON estático versionado: la demo no
-  depende de que los servidores públicos respondan.
-- Rutas de servidor solo para Croma y el modelo.
-- Cálculos como funciones puras con pruebas.
-- Explicación con un modelo abierto de Velum Labs; si falla, texto por plantilla.
-- El modelo recibe cifras ya calculadas y no puede inventar números.
-- Privacidad: los datos de la familia quedan en el navegador. A Croma y al modelo se
-  envían solo coordenadas o cifras, sin identificadores.
+| Parte | Elección |
+|---|---|
+| App | Next.js con TypeScript, publicada en Vercel |
+| Mapa | MapLibre GL con fondo de OpenFreeMap |
+| Cruces geográficos | Turf.js y scripts previos |
+| Datos | JSON generado antes y versionado en el repo |
+| Transporte | Croma precalculado por proyecto; en vivo solo para la casa y lugares dichos |
+| Voz | ElevenLabs Agents |
+| Explicación | Modelo abierto de Velum Labs, con texto por plantilla de respaldo |
+| Base de datos | Ninguna |
+
+- Cálculos como funciones puras con pruebas; el modelo no calcula ni inventa cifras.
+- Los datos de la familia quedan en el navegador. A servicios externos va solo lo necesario
+  y sin identificadores; el audio en modo voz pasa por ElevenLabs.
+- Llaves en `.env`: `CROMA_API_KEY`, `ELEVENLABS_API_KEY` y la de Velum.
 
 ## Criterio de término
 
-Con la familia de ejemplo, en la URL pública: formulario, resultado de requisitos,
-elección de 2 proyectos, comparación con costos, transporte, salud, colegios y riesgo,
-resumen y fuentes. Sin errores en un teléfono y en un computador.
+Con la familia de ejemplo, en la URL pública: ficha, elección de 2 proyectos, un día en tu
+nueva vida, tabla con costos, transporte, salud, colegios y riesgo, requisitos (o lista con
+enlace oficial), ficha para el Serviu y fuentes. Sin errores en teléfono y computador.
 
 ## Orden de trabajo y recorte
 
-1. Esqueleto desplegado y datos DS19 en el mapa.
-2. Costos de movilidad y comparación.
-3. Salud, colegios, riesgo, transporte.
-4. Requisitos DS19 y resumen del modelo.
-5. Pulido, video, publicación en redes y pitch.
+1. Acordar los campos de la ficha. Esqueleto desplegado. Prueba de voz de 1 hora.
+2. Datos y cálculos; formulario; proyectos en mapa y lista.
+3. Un día en tu nueva vida y tabla comparada.
+4. Voz; salud, colegios, riesgo.
+5. Chat, requisitos, ficha Serviu.
+6. Pulido, video, publicación en redes y pitch. Congelar domingo 11:00.
 
-Si falta tiempo se recorta en este orden: recorrido directo, colegios, resumen del modelo,
-requisitos completos (queda lista con enlace oficial).
+Si falta tiempo se recorta en este orden: narración en audio, chat, colegios, recorrido
+directo, requisitos completos (queda lista con enlace), voz. Nunca el formulario ni la
+comparación.
+
+## Reparto propuesto
+
+| Persona | Frente |
+|---|---|
+| 1 | Datos, cruces geográficos y cálculos |
+| 2 | Mapa, comparación y un día en tu vida |
+| 3 | Voz y chat; luego requisitos, ficha Serviu y pitch (el pitch se reparte al final) |
 
 ## Queda a criterio de quien construya
 
-Diseño visual, librería de mapa, estructura de carpetas, factor de calle, valores por
-defecto editables y reparto fino de tareas.
+Diseño visual, estructura de carpetas, factor de calle, velocidades, valores por defecto
+editables y reparto fino de tareas.
 
 ## Por confirmar con la organización
 
 Forma de entrega, si piden repo público o video, y duración del pitch.
 
-## Decisiones abiertas (para seguir conversando)
+## Por revisar antes de aprobar
 
-| # | Pregunta | Opciones | Recomendación |
-|---|---|---|---|
-| 1 | Costo de vivienda en cada proyecto | a) La familia lo escribe si lo sabe. b) Simulador de dividendo | a |
-| 2 | Si se mudan, ¿los hijos cambian de colegio? | a) Interruptor «podría cambiar a uno cercano». b) Nadie cambia | a |
-| 3 | ¿Pedimos la situación actual por niveles? | a) Sí. b) Otra forma | a |
-| 4 | ¿Qué sabe hacer cada uno y quién trabaja de noche? | Anotar aquí | |
+| # | Punto |
+|---|---|
+| 1 | Costo de vivienda: la familia lo escribe si lo sabe; no hay simulador de dividendo. ¿De acuerdo? |
+| 2 | ¿Quién toma cada frente y quién trabaja de noche? |
+| 3 | Preguntar al organizador qué pidió exactamente el Serviu y si podemos mencionarlo |
+| 4 | Abrir en el navegador la fuente de los 44.243 subsidios sin aplicar |
 
 Para aportar ideas, escribir abajo con su nombre.
 
