@@ -12,6 +12,8 @@ Proyecto para Hack Infra Futuro (5-6 dic 2026).
 Idea elegida: **¿Dónde puedo vivir?** Afinando el diseño. **Entrega: domingo 13:00.**
 
 - **[Diseño de la idea: ¿Dónde puedo vivir?](docs/superpowers/specs/2026-12-05-donde-puedo-vivir-design.md)** (en conversación)
+- [Pitch: guion, cifras clave y preguntas difíciles](docs/pitch.md)
+- [Datos y cifras con fuente](docs/datos/README.md): subsidios sin aplicar, plata comprometida, congestión municipal, Minvu Conecta y oferta aplicable
 - [El evento, track y rúbrica](docs/evento.md)
 - [Entregables y requisitos](docs/entregables.md)
 - [Plan e ideas](docs/plan.md)

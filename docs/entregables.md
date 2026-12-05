@@ -15,7 +15,8 @@
 - [ ] Dónde y cómo se entrega (¿plataforma del evento?)
 - [ ] Si piden repo público, video o URL desplegada
 - [ ] Duración del pitch
-- [ ] Reglas sobre código previo
+- [ ] Reglas sobre código previo (revisamos hackinfrafuturo.cl/welcome y el código de conducta
+  de indies: no dicen nada; preguntar por escrito a la organización)
 - [ ] Cómo se reclaman los beneficios de sponsors
 
 ## Recomendados por nosotros (no son requisito conocido)

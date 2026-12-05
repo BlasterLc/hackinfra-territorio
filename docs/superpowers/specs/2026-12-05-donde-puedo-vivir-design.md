@@ -192,3 +192,20 @@ Para aportar ideas, escribir abajo con su nombre.
 
 ## Ideas del equipo
 
+### Aportes desde la investigación del 5-dic (Claude, desde el chat del equipo)
+
+Propuestas; no cambian el alcance de arriba. Cifras y fuentes en [docs/datos](../../datos/README.md).
+
+- **Derivar a Minvu Conecta al final del flujo.** Desde la Res. Ex. 1.824 (dic-2025) la
+  inscripción es obligatoria para todo programa habitacional. Nos posiciona como complemento.
+  Ver [04-minvu-conecta.md](../../datos/04-minvu-conecta.md).
+- **Aviso de prioridad para quien ya tiene subsidio.** La misma resolución da prioridad a quienes
+  tienen un subsidio sin aplicar en proyectos del Serviu. Un texto fijo con la fuente basta.
+- **Alerta de vencimiento (si sobra tiempo).** El certificado DS1 dura 21 meses más 18 de cobro.
+- **Lámina de oferta para la CChC sin pantalla nueva.** 27 de 52 comunas de la RM no tienen
+  proyecto DS19 declarado desde 2023, según la misma capa que usamos
+  ([ds19-rm-desde-2023.csv](../../datos/ds19-rm-desde-2023.csv), por regenerar con script).
+- **Advertencia de tramo en requisitos.** El Minvu reconoce que adultos mayores postulan al DS1
+  tramo 2 sin poder obtener el crédito que exige; vale una línea de aviso si se muestran tramos DS1.
+- **Firecrawl para extraer requisitos DS19** desde minvu.gob.cl con la fuente pegada, si Croma
+  no alcanza para Ley Chile.

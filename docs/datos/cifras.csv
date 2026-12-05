@@ -1,0 +1,47 @@
+id,tema,cifra,valor,unidad,fecha,tipo,fuente,url
+S01,subsidios_sin_aplicar,Subsidios individuales regulares sin aplicar DS1 y DS49 2021-2026,44243,subsidios,2026-09-15,dato,Presentación ante comisión de la Cámara,https://www.camara.cl/cms/?p=99441
+S02,subsidios_sin_aplicar,DS49 2012-2026 sin aplicación o sin inicio,15,%,2026-09-15,dato,Presentación ante comisión de la Cámara,https://www.camara.cl/cms/?p=99441
+S03,subsidios_sin_aplicar,Beneficiarios del subsidio de arriendo que lo usan,40,%,2023-04-18,dato,Celhay y Selman (Dipres),https://www.dipres.gob.cl/597/articles-341576_informe_final.pdf
+S04,subsidios_sin_aplicar,Uso del subsidio de arriendo en grupo de control llamado 2021,18,%,2023-04-18,dato,Celhay y Selman (Dipres),https://www.dipres.gob.cl/597/articles-341576_informe_final.pdf
+S05,subsidios_sin_aplicar,Vigencia del certificado DS1,21,meses,2026-06,dato,Guía de compra DS1 Minvu,https://www.minvu.gob.cl/wp-content/uploads/2019/05/DS1_guia_compra_VF_062026.pdf
+S06,subsidios_sin_aplicar,Plazo adicional automático para cobrar DS1,18,meses,2026-06,dato,Guía de compra DS1 Minvu,https://www.minvu.gob.cl/wp-content/uploads/2019/05/DS1_guia_compra_VF_062026.pdf
+S07,subsidios_sin_aplicar,Subsidios habitacionales proyectados 2026,161233,subsidios,2026-02-11,dato,CChC vía DF,https://www.df.cl/empresas/construccion/existe-una-profunda-preocupacion-caida-en-la-entrega-de-los-principales
+S08,subsidios_sin_aplicar,Caída de subsidios 2026 vs 2025,15.9,%,2026-02-11,dato,CChC vía DF,https://www.df.cl/empresas/construccion/existe-una-profunda-preocupacion-caida-en-la-entrega-de-los-principales
+P01,plata,Subsidio promedio DS1 tramo 1,600,UF,2026,dato,ChileAtiende,https://chileatiende.gob.cl/fichas/19094/1/pdf
+P02,plata,Subsidio promedio DS1 tramo 2,450,UF,2026,dato,ChileAtiende,https://www.chileatiende.gob.cl/fichas/ver/5172
+P03,plata,Subsidio promedio DS1 tramo 3,270,UF,2026,dato,ChileAtiende,https://www.chileatiende.gob.cl/fichas/5436-d-s-1-tramo-3-subsidio-habitacional-para-comprar-una-vivienda-de-hasta-2-200-uf
+P04,plata,Valor UF,41474,CLP,2026-12-05,dato,uf-hoy.com,https://www.uf-hoy.com/valor-uf-diciembre-2026.html
+P05,plata,Subsidio promedio supuesto por subsidio sin aplicar,400,UF,2026-12-05,supuesto,Nuestro,
+P06,plata,Valor de subsidios sin aplicar escenario central,734,mil millones CLP,2026-12-05,estimacion,calculos.py,
+P07,plata,Valor de subsidios sin aplicar escenario bajo,495,mil millones CLP,2026-12-05,estimacion,calculos.py,
+P08,plata,Valor de subsidios sin aplicar escenario alto,1101,mil millones CLP,2026-12-05,estimacion,calculos.py,
+P09,plata,Familias que aplican si ayudamos al 5%,2212,familias,2026-12-05,estimacion,calculos.py,
+P10,plata,Familias que aplican si ayudamos al 10%,4424,familias,2026-12-05,estimacion,calculos.py,
+P11,plata,Arriendo promedio mensual RM,426178,CLP,2026-07-10,dato,Inciti vía Emol,https://www.emol.com/noticias/Economia/2026/07/10/1205306/arrendatarios-rm-subsidio.html
+M01,municipios,Funcionarios Minvu voluntarios para orientar entrega DS1 RM,150,personas,2026-06-14,dato,Minvu,https://www.minvu.gob.cl/noticia/ministro-ivan-poduje-encabeza-la-entrega-de-mas-de-dos-mil-subsidios-para-sectores-medios-en-la-region-metropolitana/
+M02,municipios,Municipios RM con acceso activo a Minvu Conecta,20,de 52,2026-01,dato,Minvu,https://www.minvu.gob.cl/wp-content/uploads/2026/01/6_-Nuevo-Minvu-Conecta.pdf
+M03,municipios,Municipios del país con acceso a Minvu Conecta,216,municipios,2026-01,dato,Minvu,https://www.minvu.gob.cl/wp-content/uploads/2026/01/6_-Nuevo-Minvu-Conecta.pdf
+M04,minvu_conecta,Registros en Minvu Conecta,2500000,registros,2026-01,dato,Minvu,https://www.minvu.gob.cl/wp-content/uploads/2026/01/6_-Nuevo-Minvu-Conecta.pdf
+E01,evidencia,Aumento del uso del subsidio con asistencia en línea,5.7,puntos porcentuales,2023-04-18,dato,Celhay y Selman (Dipres),https://www.dipres.gob.cl/597/articles-341576_informe_final.pdf
+E02,evidencia,Aumento relativo del uso del subsidio con asistencia en línea,31,%,2023-04-18,dato,Celhay y Selman (Dipres),https://www.dipres.gob.cl/597/articles-341576_informe_final.pdf
+E03,evidencia,Beneficiarios en el experimento,10780,personas,2023-04-18,dato,Celhay y Selman (Dipres),https://www.dipres.gob.cl/597/articles-341576_informe_final.pdf
+E04,evidencia,Notas de hijos tras DS1 tramo alto,0.27,desviaciones estándar,2024-11,dato,Fuenzalida (policy brief),https://jifuenzalida.github.io/jfuenzalida.github.io/Policy_brief_housing.pdf
+E05,evidencia,Ausentismo crónico tras DS1 tramo alto,-4.1,puntos porcentuales,2024-11,dato,Fuenzalida (policy brief),https://jifuenzalida.github.io/jfuenzalida.github.io/Policy_brief_housing.pdf
+O01,oferta,Proyectos DS19 RM declarados desde 2023,82,proyectos,2026-12-05,dato_por_verificar,Capa Subsidios_DS19 geoide.minvu.cl,https://geoide.minvu.cl/server/rest/services/Subsidios/Subsidios_DS19/MapServer/0
+O02,oferta,Viviendas en proyectos DS19 RM desde 2023,18320,viviendas,2026-12-05,dato_por_verificar,Capa Subsidios_DS19 geoide.minvu.cl,https://geoide.minvu.cl/server/rest/services/Subsidios/Subsidios_DS19/MapServer/0
+O03,oferta,Comunas RM sin proyecto DS19 declarado desde 2023,27,de 52,2026-12-05,calculo,ds19-rm-desde-2023.csv,
+O04,oferta,Viviendas DS19 RM sin inicio de obras,55.7,%,2026-12-05,calculo,ds19-rm-desde-2023.csv,
+O05,oferta,Viviendas nuevas sin vender en el país,99613,viviendas,2026-08,dato,Gobierno vía Portal Innova,https://portalinnova.cl/?p=260950
+O06,oferta,Stock nacional de viviendas nuevas bajo 4.000 UF,70,%,2025-12-06,dato,Inciti vía Emol,https://www.emol.com/noticias/Economia/2025/12/06/1185156/acceso-vivienda-uf.html
+O07,oferta,Precio departamento nuevo Lampa,41,UF/m2,2026-07,dato,La Tercera,https://www.latercera.com/pulso/noticia/sube-venta-de-departamentos-nuevos-en-la-rm-y-en-tres-comunas-el-precio-ya-supera-las-uf-100-por-metro-cuadrado/
+O08,oferta,m2 de departamento nuevo con 1.100 UF en Lampa,27,m2,2026-12-05,calculo,calculos.py,
+O09,oferta,Variación ventas departamentos con subsidio ago-2026,-6.9,%,2026-10-09,dato,TOCTOC vía Emol,https://www.emol.com/noticias/Economia/2026/10/09/1213718/viviendas-departamentos-venta-santiago-toctoc.html
+O10,oferta,Variación ventas casas bajo 2.200 UF ago-2026,39.7,%,2026-10-09,dato,TOCTOC vía Emol,https://www.emol.com/noticias/Economia/2026/10/09/1213718/viviendas-departamentos-venta-santiago-toctoc.html
+F01,familias,Déficit habitacional cuantitativo Censo 2024,491804,hogares,2025-10-03,dato,Minvu,https://www.minvu.gob.cl/noticia/minvu-deficit-habitacional-disminuye-y-llega-a-491-804-viviendas/
+F02,familias,Déficit en la RM,238878,hogares,2025-10,dato,La Tercera,https://www.latercera.com/nacional/noticia/censo-2024-deficit-habitacional-disminuye-y-alcanza-las-491804-viviendas/
+F03,familias,Hogares en déficit según CChC Balance de Vivienda 2025,834000,hogares,2026-01-28,dato,CChC vía Emol,https://www.emol.com/noticias/Economia/2026/01/28/1189899/deficit-habitacional-vivienda.html
+F04,familias,Familias en campamentos,120584,familias,2025-04,dato,TECHO vía CNN Chile,https://www.cnnchile.com/lodijeronencnn/techo-alerta-por-falta-de-politicas-habitacionales-eficaces-por-parte-del-gobierno-de-boric-la-ejecucion-ha-sido-muy-lenta/
+F05,familias,Hogares sin casa propia,2528249,hogares,2026-12-05,calculo,Censo 2024 (6.499.355 x 38.9%),
+F06,familias,Arrendatarios que destinan más de 35% del ingreso al arriendo,33,%,2026-03,dato,USS sobre Casen 2024,https://politicaspublicas.uss.cl/wp-content/uploads/2026/03/260119-CASEN-2024-Vivienda-y-arriendo.pdf
+F07,familias,Niños con al menos un problema habitacional grave,1800000,niños,2025-07-22,dato,Observatorio Niñez y Déficit Cero,https://www.24horas.cl/actualidad/nacional/1-8-millones-de-ninos-chilenos-viven-en-condiciones-habitacionales-afectan-salud
+F08,familias,Hogares en déficit con niños,56.9,%,,dato,DF,https://www.df.cl/empresas/construccion/radiografia-al-deficit-habitacional-donde-faltan-viviendas-que-hogares
