@@ -1,6 +1,7 @@
 # Plan e ideas (borrador para conversar)
 
-La idea **no está decidida**.
+Idea elegida: **¿Dónde puedo vivir?**, opción A. Ver el [diseño](superpowers/specs/2026-12-05-donde-puedo-vivir-design.md).
+Lo de abajo es la lluvia de ideas previa.
 
 ## Ideas
 
@@ -22,6 +23,5 @@ Todavía no verificamos qué datos se pueden descargar.
 
 ## Para conversar
 
-- ¿Qué idea elegimos, o cuál otra proponemos?
-- ¿Qué comuna conocemos?
+- Las decisiones abiertas están al final del diseño.
 - ¿Quién toma datos, backend/IA, interfaz y pitch?
