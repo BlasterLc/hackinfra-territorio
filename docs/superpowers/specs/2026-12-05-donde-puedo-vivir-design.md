@@ -1,7 +1,7 @@
 # ¿Dónde puedo vivir? Diseño
 
 Hack Infra Futuro, track Sociedad, Ciudades y Territorio. **Entrega: domingo 6-dic, 13:00.**
-Estado: **pendiente de aprobación del equipo.** Versión consolidada del 5-dic en la noche.
+Estado: **aprobado el 5-dic en la noche.** Se sube para que el resto del equipo lo revise.
 
 ## Intención
 
@@ -244,14 +244,18 @@ editables y reparto fino de tareas.
 
 Forma de entrega, si piden repo público o video, y duración del pitch.
 
-## Por revisar antes de aprobar
+## Decisiones cerradas (5-dic)
 
-| # | Punto |
-|---|---|
-| 1 | Costo de vivienda: la familia lo escribe si lo sabe; no hay simulador de dividendo. ¿De acuerdo? |
-| 2 | ¿Quién toma cada frente y quién trabaja de noche? |
-| 3 | Preguntar al organizador qué pidió exactamente el Serviu y si podemos mencionarlo |
-| 4 | Abrir en el navegador la fuente de los 44.243 subsidios sin aplicar |
+- Costo de vivienda: la familia lo escribe si lo sabe, con opción «no sé todavía». Sin
+  simulador de dividendo. La familia de ejemplo usa un valor ficticio marcado como ejemplo.
+- Tres frentes en paralelo, en tres computadores. Lo primero es un contrato común en `main`:
+  campos de la ficha, formato de cada proyecto y familia de ejemplo.
+- Serviu: no sabemos qué pidió; no se presenta como solicitud suya. La ficha para el Serviu
+  se mantiene.
+
+## Pendientes
+
+- Confirmar que la cifra de 44.243 subsidios aparece en su fuente antes de usarla en el pitch.
 
 Para aportar ideas, escribir abajo con su nombre.
 
