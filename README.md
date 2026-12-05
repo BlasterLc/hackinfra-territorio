@@ -9,7 +9,11 @@ Proyecto para Hack Infra Futuro (5-6 dic 2026).
 
 ## Estado
 
-Definiendo la idea.
+Definiendo la idea. **Entrega: domingo 13:00.**
+
+- [El evento, track y rúbrica](docs/evento.md)
+- [Entregables y requisitos](docs/entregables.md)
+- [Plan e ideas](docs/plan.md)
 
 ## Cómo trabajamos
 
