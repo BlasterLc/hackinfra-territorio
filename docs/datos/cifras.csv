@@ -45,3 +45,16 @@ F05,familias,Hogares sin casa propia,2528249,hogares,2026-12-05,calculo,Censo 20
 F06,familias,Arrendatarios que destinan más de 35% del ingreso al arriendo,33,%,2026-03,dato,USS sobre Casen 2024,https://politicaspublicas.uss.cl/wp-content/uploads/2026/03/260119-CASEN-2024-Vivienda-y-arriendo.pdf
 F07,familias,Niños con al menos un problema habitacional grave,1800000,niños,2025-07-22,dato,Observatorio Niñez y Déficit Cero,https://www.24horas.cl/actualidad/nacional/1-8-millones-de-ninos-chilenos-viven-en-condiciones-habitacionales-afectan-salud
 F08,familias,Hogares en déficit con niños,56.9,%,,dato,DF,https://www.df.cl/empresas/construccion/radiografia-al-deficit-habitacional-donde-faltan-viviendas-que-hogares
+C01,congestion,Requerimientos de vivienda (demanda habitacional actual),1700000,requerimientos,2026-09-15,dato,Minvu ante la Cámara,https://www.camara.cl/cms/?p=99441
+C02,congestion,Déficit cualitativo,900000,viviendas,2026-09-15,dato,Minvu ante la Cámara,https://www.camara.cl/cms/?p=99441
+C03,congestion,Subsidios DS27 pendientes de ejecución,54342,subsidios,2026-09-15,dato,Minvu ante la Cámara,https://www.camara.cl/cms/?p=99441
+C04,congestion,Subsidios otorgados sin ejecutar (44.243 + 54.342),98585,subsidios,2026-09-15,suma_nuestra,Minvu ante la Cámara,https://www.camara.cl/cms/?p=99441
+C05,congestion,Viviendas con subsidio asignado y obras por iniciar,68032,viviendas,2026-02,dato,Minvu cierre PEH,https://www.minvu.gob.cl/wp-content/uploads/2026/03/Presentacion-final-PEH_Cierre-febrero-2026.pdf
+C06,congestion,Meta de viviendas 2026-2030,400000,viviendas,2026-09-15,dato,Minvu ante la Cámara,https://www.camara.cl/cms/?p=99441
+C07,serviu,Terrenos fiscales que busca recuperar Eriazo Cero,1200,terrenos,2026-06-02,dato,The Clinic,https://www.theclinic.cl/2026/06/02/plan-eriazo-cero-busca-recuperar-1-200-terrenos-fiscales-abandonados-en-que-consiste-el-programa-del-minvu-que-ya-avanza-en-vina-cerro-navia-y-puente-alto/
+O11,oferta,Proyectos DS49 RM declarados desde 2023,108,proyectos,2026-12-05,dato_por_verificar,Capa Subsidios_DS49 geoide.minvu.cl,
+O12,oferta,Viviendas en proyectos DS49 RM desde 2023,20316,viviendas,2026-12-05,dato_por_verificar,Capa Subsidios_DS49 geoide.minvu.cl,
+O13,oferta,Comunas RM sin DS19 ni DS49 desde 2023,12,de 52,2026-12-05,calculo,comunas-rm.csv,
+F09,familias,Campamentos en la RM (catastro Minvu 2026),197,campamentos,2026-12-05,dato_por_verificar,Capa Catastros_campamentos geoide.minvu.cl,
+F10,familias,Hogares en campamentos de la RM (catastro Minvu 2026),16799,hogares,2026-12-05,dato_por_verificar,Capa Catastros_campamentos geoide.minvu.cl,
+F11,familias,Comunas RM con campamentos y sin oferta DS19 ni DS49 nueva,6,comunas,2026-12-05,calculo,comunas-rm.csv,

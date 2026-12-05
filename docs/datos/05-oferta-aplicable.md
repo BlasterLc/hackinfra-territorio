@@ -38,6 +38,9 @@ Isla de Maipo.
 | Colina | 3 | 356 |
 | Otras 10 comunas | 1 a 2 c/u | 1.931 |
 
+**Si se suma el DS49** (proyectos de comités del Serviu), solo 12 de 52 comunas no tienen ni DS19
+ni DS49 nuevos desde 2023. Detalle por comuna en [07-comunas-rm.md](07-comunas-rm.md).
+
 Cuidado al decirlo: solo cuenta DS19 declarados desde 2023; hay proyectos anteriores y oferta
 DS1 de mercado. Decir «desde 2023, más de la mitad de las comunas de la RM no tiene ningún
 proyecto DS19 nuevo», no «no hay vivienda con subsidio».
