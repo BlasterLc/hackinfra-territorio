@@ -32,12 +32,9 @@ test('el degradado de la marca solo está en el llamado de la portada; los demá
   expect(css).toMatch(/\.principal \{[^}]*background: var\(--carbon\)[^}]*color: #fff/)
 })
 
-test('la alerta del dictado se distingue del fondo y «Mejor uso el formulario» es un botón con borde', () => {
+test('el aviso con relleno se distingue del fondo', () => {
   expect(css).toMatch(/\.tarjeta\.aviso[^{]*\{[^}]*background: var\(--blanco\)/)
   expect(css).toMatch(/\.tarjeta\.aviso \{[^}]*border-color: var\(--neutro\)/)
-  const s = leer('src/components/subsidio/Subsidio.tsx')
-  expect(s).not.toMatch(/className="enlace"[^>]*onClick=\{onFormulario\}/)
-  expect(s).toMatch(/<button type="button" onClick=\{onFormulario\}>Mejor uso el formulario<\/button>/)
 })
 
 test('verde azulado y rojo solo cuentan tiempo o plata: la etiqueta Allá no los usa', () => {

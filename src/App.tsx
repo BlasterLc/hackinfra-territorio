@@ -77,7 +77,7 @@ export default function App() {
       <main>
         {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('subsidio') }} />}
 
-        {paso === 'subsidio' && <Subsidio dictado={!!consentimiento.dictado} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('ficha')} onFormulario={() => { setModo('formulario'); retirarConsentimiento('dictado') }} />}
+        {paso === 'subsidio' && <Subsidio modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('ficha')} />}
 
         {paso === 'ficha' && (
           <>
@@ -87,7 +87,7 @@ export default function App() {
             </div>
             {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onBorrar={borrar} /> : (
               <Suspense fallback={<p role="status">Cargando…</p>}>
-                <Conversacion modo={modo} dictado={!!consentimiento.dictado && !!consentimiento.postulacion} consentido={!!consentimiento.voz} onConsentir={() => consentir('voz')} ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onFormulario={() => setModo('formulario')} />
+                <Conversacion modo={modo} dictado={!!consentimiento.dictado && !!consentimiento.postulacion} puedeDictar={!!consentimiento.postulacion} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} consentido={!!consentimiento.voz} onConsentir={() => consentir('voz')} ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onFormulario={() => setModo('formulario')} />
               </Suspense>
             )}
           </>

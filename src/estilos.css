@@ -241,3 +241,6 @@ main h1:focus { outline: none; }
 .recorrido-sep { color: var(--suave); font-size: .75rem; }
 .tarjeta.aviso > button { align-self: flex-start; }
 .rotulo-3d { pointer-events: none; padding: .15rem .5rem; border-radius: 6px; background: var(--carbon); color: #fff; font-size: .8rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px #0006; }
+
+.dictar { display: flex; flex-direction: column; gap: .6rem; padding: .9rem 1rem; border: 1px solid var(--linea); border-radius: 8px; background: var(--blanco); }
+.dictar h3 { font-size: 1rem; margin: 0; } .dictar ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .92rem; }
