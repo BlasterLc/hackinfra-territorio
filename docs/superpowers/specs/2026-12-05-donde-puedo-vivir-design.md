@@ -143,6 +143,16 @@ Y un resumen en lenguaje simple, con botón para escucharlo si sobra tiempo.
 - La «zona de vida posible» (búsqueda al revés) queda como visión en el pitch.
 - Chroma no entra en el producto: los requisitos son una lista fija con enlace a su fuente.
 
+### Mapa 3D, Firecrawl y resumen (5-dic, 22:25)
+
+- **Mapa:** 2D para marcar lugares y elegir proyectos; **3D inclinado** en la comparación y la
+  carrera de mañanas, con botón 2D/3D y un pilar de color sobre el proyecto (no se simula el
+  edificio futuro). Los volúmenes dependen de OpenStreetMap: en la periferia hay pocos.
+- **Firecrawl:** solo en scripts, para requisitos DS19 y tarifa desde páginas oficiales, con URL,
+  fecha y revisión a mano. No se extraen precios ni cupos de inmobiliarias.
+- **Velum (Inkling 2 Mini):** solo redacta el resumen; se descarta si inventa cifras o usa
+  «calificas», «hay cupo» o «te alcanza».
+
 ## Cálculos
 
 - **Distancia:** línea recta multiplicada por un factor de calle, marcada como estimación.

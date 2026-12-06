@@ -45,7 +45,8 @@ Diagrama del flujo: `docs/diagramas/flujo-app.html`.
 - Serviu: no decir que nos apoya ni que nos pidió algo.
 - Llaves solo en `.env` (local) y como secretos del Worker (`npx wrangler secret put`), usadas solo en `worker/`: `CROMA_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID`, `VELUM_API_KEY`, `VELUM_BASE_URL`, `VELUM_MODEL`.
 - No guardar en el repo `MRUN` ni `RUT_SOSTENEDOR` de Mineduc.
-- Créditos Croma: toda consulta de script se cachea en `data/cache/` y no se repite.
+- Créditos Croma y Firecrawl: toda consulta de script se cachea en `data/cache/` y no se repite.
+- Firecrawl (`FIRECRAWL_API_KEY`, solo en scripts): solo páginas oficiales; se guarda URL y fecha y se revisa a mano. Nada de precios ni cupos de inmobiliarias.
 - Commits pequeños, sin atribución a asistentes (nada de `Co-Authored-By` ni «Generated with»). `git pull --rebase` antes de subir; fusionar a `main` al terminar cada tarea.
 
 ## Review Focus
@@ -124,7 +125,7 @@ test('la familia de ejemplo y sus proyectos existen', () => {
 
 **Files:** Create: `lib/estado.ts`, `src/components/mapa/Mapa.tsx`, `src/components/mapa/ListaProyectos.tsx`; Modify: `src/App.tsx`. Test: `tests/estado.test.ts`
 
-**Interfaces — Produces:** `type Paso = 'modo'|'ficha'|'proyectos'|'comparar'|'siguiente'`; `alternarProyecto(sel: string[], id: string): string[]` (máximo 3); `cargarFicha(texto: string | null): Ficha`; `<Mapa puntos={{id,punto,etiqueta}[]} seleccion={string[]} onElegir={(id)=>void} onClicMapa={(p:Punto)=>void}/>`.
+**Interfaces — Produces:** `type Paso = 'modo'|'ficha'|'proyectos'|'comparar'|'siguiente'`; `alternarProyecto(sel: string[], id: string): string[]` (máximo 3); `cargarFicha(texto: string | null): Ficha`; `<Mapa puntos={{id,punto,etiqueta}[]} seleccion={string[]} onElegir={(id)=>void} onClicMapa={(p:Punto)=>void} vista?={'2d'|'3d'} centro?={Punto}/>`; `lib/mapa.ts`: `camara(vista: '2d'|'3d'): { pitch: number; bearing: number; zoom: number }` (3d: 60, -20, 15.6; 2d: 0, 0, 10). El 3D usa la capa `building-3d` del estilo.
 
 - [ ] **Step 1:** Tests: `alternarProyecto(['a','b','c'],'d')` → `['a','b','c']`; `alternarProyecto(['a'],'a')` → `[]`; `cargarFicha('basura')` y `cargarFicha(null)` → igual a `FICHA_VACIA`.
 - [ ] **Step 2:** Verlos fallar. **Step 3:** Implementar; ficha persistida en `localStorage`. Pantalla inicial con «Hablando», «Chateando», «Formulario» y «familia de ejemplo» (salta a comparar). Lista con filtro por comuna y el aviso de disponibilidad.
@@ -147,7 +148,7 @@ test('la familia de ejemplo y sus proyectos existen', () => {
 **Interfaces — Consumes:** `escenario`, `diferenciaAnual` (B1), `entornoBasico` (B2), `/api/entorno` (B3). Hasta que existan, usar `Escenario` fijos del mismo tipo. **Produces:** `pesos(n: number | null): string`; `metros(n: number | null): string`; `fraseAnual(d: {horas:number; jornadas:number} | null): string`.
 
 - [ ] **Step 1:** Tests: `pesos(null)` → `'sin dato'`; `pesos(112000)` → `'$112.000'`; `metros(1800)` → `'1,8 km'`; `metros(350)` → `'350 m'`; `fraseAnual({horas:160,jornadas:20})` → `'160 horas más al año viajando: 20 jornadas de 8 horas'`; con `horas:-160` empieza con `'160 horas menos'`; `fraseAnual(null)` → `'sin dato'`.
-- [ ] **Step 2:** Ver fallar. **Step 3:** Implementar la línea de tiempo con selector Hoy/proyecto arriba y la tabla del spec debajo, con fuentes y fecha, lista de `faltan` y los avisos obligatorios.
+- [ ] **Step 2:** Ver fallar. **Step 3:** Implementar la línea de tiempo con selector Hoy/proyecto arriba y la tabla del spec debajo, con fuentes y fecha, lista de `faltan` y los avisos obligatorios. Mapa en 3D que vuela entre «hoy» y cada proyecto, botón 2D/3D y pilar de color sobre el proyecto.
 - [ ] **Step 4:** `npm test` pasa; familia de ejemplo de punta a punta en la URL pública. **Step 5:** Commit.
 
 ### Task A5: Carrera de mañanas (solo tras el flujo completo)
@@ -214,7 +215,7 @@ Fuentes (comprobadas):
 - Salud: `https://www.minsal.cl/wp-content/uploads/2026/08/ESTABLECIMIENTOS_12062026_DES.zip` (leer el DBF en UTF-8; `LATITUD`, `LONGITUD`, `TIPO`, `PRESTADOR`; RM). Solo CESFAM, CECOSF, SAPU, SAR, Posta de Salud Rural y Hospital.
 - Colegios: `https://datosabiertos.mineduc.cl/wp-content/uploads/2026/12/Directorio-EE-oficial-2026.rar` (`.mjs` descomprime con `node-unrar-js`; CSV `;`; `COD_REG_RBD=13`, `ESTADO_ESTAB=1`; coordenadas con coma y espacios; `PAGO_MENSUAL`: `GRATUITO` → `true`, `SIN INFORMACION` → `null`, resto `false`).
 - Bencina: `https://api.bencinaenlinea.cl/api/busqueda_estacion_filtro` (respuesta comprimida; mediana de Gasolina 93 en la RM, ignorando precios nulos o 0).
-- Tarifa: verificar en la página oficial de Red Movilidad y poner la URL en `fuentes`; si no se verifica, `null`.
+- Tarifa: leer con Firecrawl la página oficial de Red Movilidad, verificar a mano y poner la URL en `fuentes`; si no se verifica, `null`.
 
 - [ ] **Step 1:** Tests: `proyectos.length >= 80`; ids únicos; contiene `191127` y `191199`; todo punto dentro de lat `[-34.3,-32.9]`, lon `[-71.7,-69.8]`; `colegios.length > 3000`; `JSON.stringify(colegios)` no contiene `MRUN` ni `RUT`; `entornoBasico(A, {salud:[],colegios:[]})` → `{salud:null, colegios1km:null, colegioCercano:null}`; con un colegio gratuito a 500 m → `colegios1km` `{total:1,gratuitos:1}`.
 - [ ] **Step 2:** Fallan. **Step 3:** Implementar scripts (descargas en `data/cache/`, ignorada en git) y `entorno.ts`; `proyectos.py` rellena `entorno` de cada proyecto con la misma lógica de 1 km. **Step 4:** Correr scripts; tests pasan. **Step 5:** Commit y fusionar a `main`.
@@ -236,7 +237,7 @@ Croma: `POST https://api.croma.run/cl/red-movilidad/stops-search/v1`, `Authoriza
 
 **Interfaces — Produces:** `evaluarRequisitos(f: Ficha): Requisito[]`; `AVISO_PRIORIDAD: { texto: string; fuenteUrl: string }`.
 
-- [ ] **Step 1:** Leer la fuente oficial (minvu.gob.cl DS19 y la Res. Ex. 1.824, enlace en `docs/datos/01`) y anotar en `requisitos-ds19.md` cada requisito con cita textual y URL. Lo que no se pueda leer no se codifica: queda como `revisar` con enlace.
+- [ ] **Step 1:** Leer con Firecrawl la fuente oficial (minvu.gob.cl DS19 y la Res. Ex. 1.824, enlace en `docs/datos/01`) y anotar en `requisitos-ds19.md` cada requisito con cita textual y URL. Lo que no se pueda leer no se codifica: queda como `revisar` con enlace.
 - [ ] **Step 2:** Tests: toda `fuenteUrl` empieza con `https://`; con `FICHA_VACIA` ningún requisito está en `cumple`; ningún `texto` contiene «calificas»; la función no devuelve veredicto global.
 - [ ] **Step 3:** Ver fallar, implementar solo lo anotado en el Step 1, agregar un test por cada regla numérica con su valor límite. **Step 4:** Pasan. **Step 5:** Commit y fusionar.
 
@@ -283,10 +284,10 @@ Args: `agregar_integrante {rol, medio, diasSemana, horaEntrada, horaSalida}` (et
 
 **Files:** Create: `lib/resumen.ts`; Modify: `worker/rutas/resumen.ts`. Test: `tests/resumen.test.ts`
 
-**Interfaces — Produces:** `resumenPlantilla(hoy: Escenario, otro: Escenario): string`; `cifrasValidas(texto: string, permitido: string): boolean` (todo número de `texto` aparece en `permitido`); `POST /api/resumen {hoy, otro}` → `{texto, origen:'modelo'|'plantilla'}`.
+**Interfaces — Produces:** `resumenPlantilla(hoy: Escenario, otro: Escenario): string`; `cifrasValidas(texto: string, permitido: string): boolean` (todo número de `texto` aparece en `permitido`); `frasesValidas(texto: string): boolean` (falso si contiene «calificas», «hay cupo» o «te alcanza», sin distinguir mayúsculas); `POST /api/resumen {hoy, otro}` → `{texto, origen:'modelo'|'plantilla'}`.
 
-- [ ] **Step 1:** Tests: plantilla con `costoMoverseMes:null` contiene «sin dato» y no «$0»; `cifrasValidas('gastas 500','gastas 300')` → `false`; sin llave de Velum la ruta devuelve `origen:'plantilla'`.
-- [ ] **Step 2:** Fallan. **Step 3:** El modelo solo reescribe la plantilla; si `cifrasValidas` falla o hay error, se usa la plantilla. Audio con ElevenLabs del mismo texto, pregenerado para la familia de ejemplo. **Step 4:** Pasan. **Step 5:** Commit y fusionar.
+- [ ] **Step 1:** Tests: plantilla con `costoMoverseMes:null` contiene «sin dato» y no «$0»; `cifrasValidas('gastas 500','gastas 300')` → `false`; `frasesValidas('Sí, CALIFICAS')` → `false`; `frasesValidas('gastas 300')` → `true`; sin llave de Velum la ruta devuelve `origen:'plantilla'`.
+- [ ] **Step 2:** Fallan. **Step 3:** El modelo solo reescribe la plantilla; si `cifrasValidas` o `frasesValidas` fallan o hay error, se usa la plantilla. Modelo: Inkling 2 Mini, con límite de tokens de salida y tiempo máximo. Audio con ElevenLabs del mismo texto, pregenerado para la familia de ejemplo. **Step 4:** Pasan. **Step 5:** Commit y fusionar.
 
 ## Cierre (todos, desde las 09:00)
 
