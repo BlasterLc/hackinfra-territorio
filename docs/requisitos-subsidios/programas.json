@@ -1,0 +1,258 @@
+{
+ "version": "2026-12-05b",
+ "nota": "Datos de fichas ChileAtiende (Minvu). 'no aparece' = la ficha no lo trae. Verificar contra el decreto y la resolución del llamado antes de mostrar.",
+ "programas": [
+  {
+   "id": "ds1_t1_comprar",
+   "programa": "DS1 tramo 1",
+   "modalidad": "comprar",
+   "precio_max_uf": {
+    "general": 1100,
+    "zonas_extremas": 1200
+   },
+   "subsidio_uf": {
+    "promedio": 600
+   },
+   "ahorro_min_uf": {
+    "valor": 30,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "hasta 60%",
+    "mayores_65": "hasta 90%"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2026-11-03",
+   "ficha_vigente": true,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/19094",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni sitio con destino habitacional"
+  },
+  {
+   "id": "ds1_t2_comprar",
+   "programa": "DS1 tramo 2",
+   "modalidad": "comprar",
+   "precio_max_uf": {
+    "general": 1600,
+    "zonas_extremas": 1800
+   },
+   "subsidio_uf": {
+    "promedio": 450
+   },
+   "ahorro_min_uf": {
+    "valor": 40,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "hasta 80%",
+    "mayores_60": "hasta 90%"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2025-12-01",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/5172",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni sitio con destino habitacional",
+   "aviso": "valores 2026 confirmados en Res. Ex. 1.650; la ficha ChileAtiende sigue con fecha de 2025",
+   "confirmado_2026": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/29/44586/01/2892237.pdf"
+  },
+  {
+   "id": "ds1_t2_construir",
+   "programa": "DS1 tramo 2",
+   "modalidad": "construir",
+   "precio_max_uf": {
+    "general": 1600
+   },
+   "subsidio_uf": {
+    "promedio": 600
+   },
+   "ahorro_min_uf": {
+    "valor": 30,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "hasta 80%",
+    "mayores_60": "hasta 90%"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2025-12-01",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/81721",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda",
+   "aviso": "valores 2026 de Res. Ex. 1.650 (construcción en sitio propio o densificación); la ficha ChileAtiende sigue con fecha de 2025",
+   "confirmado_2026": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/29/44586/01/2892237.pdf"
+  },
+  {
+   "id": "ds1_t3_comprar",
+   "programa": "DS1 tramo 3",
+   "modalidad": "comprar",
+   "precio_max_uf": {
+    "general": 2200,
+    "zonas_extremas": 2600
+   },
+   "subsidio_uf": {
+    "promedio": 270
+   },
+   "ahorro_min_uf": {
+    "valor": 80,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "con RSH; sobre 90%, tope de ingreso (ver topes_ingreso_t3_sobre_90)"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2026-10-26",
+   "ficha_vigente": true,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/5436",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni sitio con destino habitacional",
+   "confirmado_2026": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/29/44586/01/2892237.pdf"
+  },
+  {
+   "id": "ds49_individual_comprar",
+   "programa": "DS49 individual",
+   "modalidad": "comprar vivienda construida",
+   "precio_max_uf": {
+    "general": 950
+   },
+   "subsidio_uf": {
+    "base": 314,
+    "nota": "varía por comuna; más 200 por ubicación urbana"
+   },
+   "ahorro_min_uf": {
+    "valor": 10
+   },
+   "rsh_limite": {
+    "general": "40% más vulnerable"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2025-07-29",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/37960",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni ser beneficiario de otro subsidio",
+   "nucleo": "acreditado en el RSH; excepciones: discapacidad, 60+, indígena, viudez, víctimas de prisión política o tortura",
+   "credito": "vivienda sin deuda hipotecaria",
+   "aviso": "el llamado de agosto 2025 'no se realizará' en la fecha programada"
+  },
+  {
+   "id": "ds49_individual_construir",
+   "programa": "DS49 individual",
+   "modalidad": "construir",
+   "precio_max_uf": {
+    "general": "no aparece"
+   },
+   "subsidio_uf": {
+    "base": "no aparece"
+   },
+   "ahorro_min_uf": {
+    "valor": 10
+   },
+   "rsh_limite": {
+    "general": "40% más vulnerable"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2023-04-24",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/82745",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni ser beneficiario de otro subsidio",
+   "aviso": "ficha desactualizada; postulación cerrada 24-nov-2022"
+  },
+  {
+   "id": "ds1_t3_construir",
+   "programa": "DS1 tramo 3",
+   "modalidad": "construir",
+   "precio_max_uf": {
+    "general": 2200
+   },
+   "subsidio_uf": {
+    "promedio": 400
+   },
+   "ahorro_min_uf": {
+    "valor": 50,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "con RSH; sobre 90%, tope de ingreso"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula con residencia definitiva",
+   "actualizacion_ficha": "2026-10-26",
+   "ficha_vigente": true,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/83931",
+   "confirmado_2026": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/29/44586/01/2892237.pdf",
+   "tipo": "dato"
+  },
+  {
+   "id": "ds1_t4_comprar",
+   "programa": "DS1 tramo 4 (nuevo, DS 65/2026)",
+   "modalidad": "comprar",
+   "precio_max_uf": "no aparece",
+   "subsidio_uf": {
+    "promedio": 410
+   },
+   "ahorro_min_uf": {
+    "valor": 200,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": "no se exige"
+   },
+   "rsh_limite": {
+    "general": "RSH obligatorio; hasta 90% sin límite de ingreso; sobre 90%, tope de ingreso (1 integrante, $2.673.511; grupo de regiones por verificar)"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula con residencia definitiva",
+   "credito": "no se exige preaprobación ni recursos para financiar",
+   "actualizacion_ficha": "2026-10-29 (Diario Oficial)",
+   "ficha_vigente": true,
+   "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/29/44586/01/2892238.pdf",
+   "tipo": "dato",
+   "aviso": "sin ficha ChileAtiende encontrada; el precio máximo no aparece en el texto leído"
+  }
+ ],
+ "no_aparece_en_ninguna_ficha": [
+  "subsidio previo exacto para subsidio recibido y no usado",
+  "precio máximo del tramo 4",
+  "grupo de regiones del tope de ingreso del tramo 4"
+ ],
+ "topes_ingreso_t3_sobre_90": {
+  "fuente": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/29/44586/01/2892237.pdf",
+  "llamado": "segundo llamado nacional 2026 (Res. Ex. 1.650, 22-oct-2026)",
+  "nota": "cambian en cada llamado: en el primero eran $1.992.086 (1 persona) y $3.426.388 (4 o más) en el grupo a",
+  "grupo_a_RM_Valparaiso_Coquimbo_OHiggins_Maule_Nuble_Biobio_Araucania_Rios_Lagos": {
+   "1": 2056547,
+   "2": 2879166,
+   "3": 3208214,
+   "4_o_mas": 3537261
+  },
+  "grupo_b_extremo": {
+   "1": 2673511,
+   "2": 3496130,
+   "3": 3825177,
+   "4_o_mas": 4154225
+  }
+ },
+ "reglas_comunes_ds1": {
+  "fuente": "DS 1 de 2011, texto Minvu (https://www.minvu.gob.cl/wp-content/uploads/2022/02/Decreto-1_06-JUN-2011.pdf); verificar modificaciones posteriores",
+  "vigencia_certificado": "21 meses desde la emisión (art. 28); cobro hasta 18 meses después del vencimiento y hasta 180 días más si hay causa (art. 36); total máximo 60 meses. Guías Minvu de junio 2026 confirman 21 + 18 meses.",
+  "subsidio_previo": "no puede postular quien ya obtuvo y aplicó un subsidio o vivienda (art. 17 e), con excepciones del art. 18 (vivienda destruida por terremoto o incendio, ciertos divorcios, víctimas de prisión política); tampoco con certificado vigente (art. 17 b) ni postulando a otro programa, salvo arriendo DS52 (art. 17 c). Caso de subsidio recibido y no usado: no aparece en el texto leído.",
+  "credito": "tramo 1 no pide financiamiento complementario; tramos 2 y 3 piden preaprobación o precalificación con menos de 60 días (art. 16 d), pero los llamados 2026 la eximen en adquisición (Res. Ex. 1.650 y 1.649).",
+  "limite_renta_sobre_90": "ver topes_ingreso_t3_sobre_90; hasta el 90% no hay límite de ingreso (Res. Ex. 1.649 y 1.650)"
+ },
+ "reglas_producto": {
+  "opciones_sin_llamado": "Si la familia cumple los requisitos de un programa, se muestra como opción aunque no haya llamado abierto. La ficha dice 'sin llamado abierto' y el usuario puede pedir aviso cuando se abra.",
+  "estado_llamado": "cada programa lleva abierto / cerrado / sin fecha y su fuente; nunca se dice 'calificas' ni 'hay cupo'."
+ }
+}
