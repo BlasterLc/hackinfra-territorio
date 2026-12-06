@@ -10,6 +10,10 @@ export const estaVacia = (f: Ficha): boolean =>
 export const esEjemplo = (f: Ficha): boolean =>
   JSON.stringify([f.hogar, f.hogarNombre, f.integrantes]) === JSON.stringify([FAMILIA_EJEMPLO.hogar, FAMILIA_EJEMPLO.hogarNombre, FAMILIA_EJEMPLO.integrantes])
 
+// Qué hay guardado: nada, la familia de ejemplo sin tocar, o datos de la persona (incluido un ejemplo editado).
+export const estadoGuardado = (f: Ficha): 'vacio' | 'ejemplo' | 'propio' =>
+  estaVacia(f) ? 'vacio' : JSON.stringify(f) === JSON.stringify(FAMILIA_EJEMPLO) ? 'ejemplo' : 'propio'
+
 export const hayAlgoPropio = (f: Ficha): boolean => f !== FICHA_VACIA && !estaVacia(f) && !esEjemplo(f)
 
 const TEXTOS: [Requisito['estado'], string][] = [
