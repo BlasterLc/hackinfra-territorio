@@ -43,6 +43,8 @@ dirección; no decir «calificas», «hay cupo» ni «te alcanza».
 
 ## Consentimientos
 
+El agente no graba la voz (`record_voice` false) y ElevenLabs conserva las transcripciones 30 días (`retention_days`); ambos ajustes viven en la cuenta de ElevenLabs, no en el repo.
+
 `lib/consentimiento.ts` y `lib/textos-datos.ts`. Tres consentimientos separados, sin marcar, guardados con fecha en el navegador: datos de postulación (antes de «Para postular»), enlace y QR (antes de generarlo) y voz y chat (antes de empezar). Si cambia un texto, subir `VERSION_TEXTO`. «Tus datos» (pie de toda pantalla) explica qué se guarda y qué sale, y permite retirar cada uno y borrar todo.
 
 ## Textos obligatorios en pantalla

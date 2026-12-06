@@ -46,7 +46,7 @@ export const CONSENTIMIENTOS: Record<Cual, Consentir> = {
     ],
     casilla: 'Acepto que lo que diga o escriba pase por ElevenLabs.',
     detalle: [
-      'Configuramos el asistente para no guardar la grabación de tu voz. ElevenLabs puede conservar el texto de la conversación según sus propias condiciones.',
+      'Configuramos el asistente para no grabar tu voz. El texto de la conversación queda guardado en ElevenLabs hasta 30 días y después se borra; ElevenLabs lo trata según sus propias condiciones.',
       'Puedes terminar la conversación en cualquier momento y seguir con el formulario sin perder lo anotado.',
     ],
   },
