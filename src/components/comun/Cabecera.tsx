@@ -2,18 +2,21 @@ import { useRef, useState } from 'react'
 import { PASOS_FLUJO, type Paso } from '../../../lib/estado'
 
 
-export function Logo() {
+export function Logo({ claro = false }: { claro?: boolean }) {
+  // Sobre fondo oscuro (el pie) el arco es blanco y el cruce oscuro; los ids son propios para no chocar con los de la cabecera.
+  const sol = claro ? 'marca-sol-claro' : 'marca-sol'
+  const puerta = claro ? 'marca-puerta-claro' : 'marca-puerta'
   return (
     <span className="logo">
       {/* Marca «Umbral». Fondo claro: arco #0A0A0B y cruce blanco, como el de la cabecera. */}
       <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
         <defs>
-          <linearGradient id="marca-sol" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FF5A2E" /><stop offset="1" stopColor="#FFB21C" /></linearGradient>
-          <clipPath id="marca-puerta"><path d="M8 58V30a16 16 0 0 1 32 0V58Z" /></clipPath>
+          <linearGradient id={sol} x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FF5A2E" /><stop offset="1" stopColor="#FFB21C" /></linearGradient>
+          <clipPath id={puerta}><path d="M8 58V30a16 16 0 0 1 32 0V58Z" /></clipPath>
         </defs>
-        <path fill="#0A0A0B" d="M8 58V30a16 16 0 0 1 32 0V58Z" />
-        <circle cx="43" cy="24" r="14" fill="url(#marca-sol)" />
-        <circle cx="43" cy="24" r="14" fill="#FFFFFF" clipPath="url(#marca-puerta)" />
+        <path fill={claro ? '#FFFFFF' : '#0A0A0B'} d="M8 58V30a16 16 0 0 1 32 0V58Z" />
+        <circle cx="43" cy="24" r="14" fill={`url(#${sol})`} />
+        <circle cx="43" cy="24" r="14" fill={claro ? '#0A0A0B' : '#FFFFFF'} clipPath={`url(#${puerta})`} />
       </svg>
       <span>Llave en mano</span>
     </span>

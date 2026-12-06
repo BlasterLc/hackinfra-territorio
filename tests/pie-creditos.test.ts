@@ -8,7 +8,7 @@ test('el pie cierra todas las pantallas con créditos, aviso de no ser oficial y
   const i = pie.indexOf('className="pie-franja"')
   expect(i).toBeGreaterThan(pie.indexOf('</details>'))
   const bloque = pie.slice(i, pie.indexOf('</footer>'))
-  expect(bloque).toContain('Llave en mano')
+  expect(bloque).toContain('<Logo claro />')
   expect(bloque).toContain('Hack Infra Futuro')
   expect(bloque).toContain('No es una herramienta oficial del Minvu ni del Serviu')
   expect(bloque).toContain('No dice si calificas ni si hay cupo')
@@ -26,6 +26,6 @@ test('el aviso no nombra programas, ni promete lo que la app no mide, y no se de
 })
 
 test('la franja se separa del contenido con una línea y no se imprime', () => {
-  expect(css).toMatch(/\.pie-franja \{[^}]*border-top: 1px solid var\(--linea\)/)
+  expect(css).toMatch(/\.pie-franja \{[^}]*border-top: 1px solid rgba\(255, 255, 255, \.2\)/)
   expect(pie).toContain('<footer className="no-imprimir">')
 })

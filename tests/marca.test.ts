@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
-test('el favicon existe, está enlazado y cambia de color en pestañas oscuras', () => {
+test('el favicon existe, está enlazado y no se invierte en pestañas oscuras (baldosa clara, como la cabecera)', () => {
   expect(readFileSync('index.html', 'utf8')).toContain('<link rel="icon" type="image/svg+xml" href="/favicon.svg"')
   const svg = readFileSync('public/favicon.svg', 'utf8')
-  expect(svg).toContain('prefers-color-scheme: dark')
+  expect(svg).not.toContain('prefers-color-scheme')
   expect(svg).toContain('#FF5A2E')
 })
 
