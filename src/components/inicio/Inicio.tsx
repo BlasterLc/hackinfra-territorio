@@ -5,9 +5,9 @@ type Modo = 'formulario' | 'voz' | 'chat'
 type Props = { conteo: { proyectos: number; viviendas: number } | null; onEjemplo: () => void; onModo: (m: Modo) => void }
 
 const OPCIONES: [Modo, string, string][] = [
-  ['formulario', 'Con un formulario', 'Tu tramo, ahorro y situación del subsidio.'],
-  ['voz', 'Hablando', 'Lo usarás en «Tu vida hoy», después de revisar tu subsidio. El audio pasa por ElevenLabs.'],
-  ['chat', 'Chateando', 'Lo usarás en «Tu vida hoy», después de revisar tu subsidio. Lo que escribes pasa por ElevenLabs.'],
+  ['formulario', 'Con un formulario', 'Lo llenas tú, campo por campo.'],
+  ['voz', 'Hablando', 'Hablarás con un asistente en «Tu vida hoy». El audio pasa por ElevenLabs.'],
+  ['chat', 'Chateando', 'Escribirás con un asistente en «Tu vida hoy». Lo que escribes pasa por ElevenLabs.'],
 ]
 
 // Portada corta: un mensaje y un llamado. Cómo contar el caso se elige al empezar.
@@ -30,7 +30,8 @@ export default function Inicio({ conteo, onEjemplo, onModo }: Props) {
     const activo = Math.max(0, OPCIONES.findIndex(([id]) => id === modo))
     return (
       <div className="eleccion">
-        <h1 id="como-contar">¿Cómo quieres contarnos de tu familia?</h1>
+        <h1 id="como-contar">¿Cómo quieres contarnos tu día a día?</h1>
+        <p className="nota">Primero revisamos tu subsidio con un formulario corto. Después cuentas cómo es tu día: trabajo, estudios y traslados.</p>
         <div role="radiogroup" aria-labelledby="como-contar" className="eleccion">
           {OPCIONES.map(([id, titulo, detalle], n) => (
             <button key={id} ref={el => { botones.current[n] = el }} type="button" role="radio" aria-checked={modo === id} tabIndex={n === activo ? 0 : -1}

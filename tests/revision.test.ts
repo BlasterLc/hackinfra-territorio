@@ -132,3 +132,11 @@ test('quien se arrepiente de voz o chat puede pasar al formulario desde el aviso
   expect(leer('src/components/voz/Conversacion.tsx')).toContain('Mejor uso el formulario')
   expect(leer('src/App.tsx')).toMatch(/onFormulario=\{\(\) => \{ setModo\('formulario'\)/)
 })
+
+test('la elección de cómo contar el día a día avisa que el subsidio es un formulario corto primero', () => {
+  const i = leer('src/components/inicio/Inicio.tsx')
+  expect(i).toContain('¿Cómo quieres contarnos tu día a día?')
+  expect(i).toContain('Primero revisamos tu subsidio con un formulario corto')
+  expect(i).not.toContain('contarnos de tu familia')
+  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('para contar tu día a día, y eso viene después. Primero, el subsidio.')
+})
