@@ -31,7 +31,7 @@ Cumplen las tres cinco comunas:
 | Cerro Navia | 6.328 | 15,1% | 4.796 | 845 | 0 | 0,0 |
 | **Región Metropolitana** | 238.878 | 9,2% | 149.640 | 16.799 | 38.636 | 16,2 |
 
-Quedan fuera por no llegar a 15%: Quinta Normal (14,3%, y tiene 1.965 hogares en campamentos), Pedro Aguirre Cerda (14,0%) y
+Quedan fuera por no llegar a 15%: Quinta Normal (14,3%, y con más oferta nueva: 30 viviendas por cada 100 del déficit), Pedro Aguirre Cerda (14,0%) y
 Lo Prado (13,3%). San Ramón (19,5%, el más alto) y Lo Espejo (15,2%) no llegan a 6.000 hogares en déficit.
 
 ## Recomendación: tres comunas
