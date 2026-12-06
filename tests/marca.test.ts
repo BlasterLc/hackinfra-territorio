@@ -13,3 +13,10 @@ test('la cabecera usa la marca del arco y conserva el nombre', () => {
   expect(c).toContain('M8 58V30a16 16 0 0 1 32 0V58Z')
   expect(c).toContain('Llave en mano')
 })
+
+test('la cabecera lleva solo el nombre, sin bajada', () => {
+  const c = readFileSync('src/components/comun/Cabecera.tsx', 'utf8')
+  expect(c).toContain('Llave en mano')
+  expect(c).not.toContain('logo-sub')
+  expect(c).not.toContain('Dónde usar tu subsidio')
+})
