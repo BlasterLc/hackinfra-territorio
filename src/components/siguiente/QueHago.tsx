@@ -29,7 +29,7 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
             <section className="tarjeta prioridad f0"><span className="chip marcado">{prioridad.titulo}</span><p>{prioridad.texto}</p>
               <a href={prioridad.url} target="_blank" rel="noreferrer">Ver la resolución</a></section>
           )}
-          <section className="tarjeta f1">
+          <section className="tarjeta documento f1">
             <h2>Lo que declaraste, para llevar</h2>
             <p className="nota">Declarado por la familia, no verificado. Esta hoja se imprime con los valores; el código QR no los lleva.</p>
             <div>{declarados.map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>

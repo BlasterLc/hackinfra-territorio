@@ -28,7 +28,7 @@ export default function Requisitos({ lista, plegable = false }: { lista: Requisi
     return () => window.removeEventListener('beforeprint', abrir)
   }, [])
   return (
-    <section className="tarjeta">
+    <section className="tarjeta documento">
       <h2>Requisitos DS19, uno por uno</h2>
       {plegable ? (
         <>

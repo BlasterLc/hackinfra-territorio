@@ -49,9 +49,8 @@ test('el consentimiento muestra dos líneas y el resto va en el detalle, y dice 
   expect(t).toContain('Marca la casilla')
 })
 
-test('«Tu ficha» agrupa los requisitos bajo un resumen y la portada muestra cómo se ve la ficha', () => {
+test('«Tu ficha» agrupa los requisitos bajo un resumen', () => {
   expect(leer('src/components/siguiente/Requisitos.tsx')).toMatch(/<details/)
-  expect(leer('src/components/inicio/Inicio.tsx')).toContain('Así se ve tu ficha')
   expect(leer('src/components/inicio/Inicio.tsx')).not.toContain('Prototipo independiente')
 })
 
@@ -139,4 +138,36 @@ test('la elección de cómo contar el día a día avisa que el subsidio es un fo
   expect(i).toContain('Primero revisamos tu subsidio con un formulario corto')
   expect(i).not.toContain('contarnos de tu familia')
   expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('para contar tu día a día, y eso viene después. Primero, el subsidio.')
+})
+
+test('«Horas ganadas»: la portada tiene la cifra del ejemplo como héroe, sin tarjeta flotante ni pasos en píldoras', async () => {
+  const { HORAS_EJEMPLO } = await import('../lib/ejemplo')
+  expect(HORAS_EJEMPLO.horas).toBe(316)
+  expect(HORAS_EJEMPLO.hoy.length).toBe(2)
+  expect(HORAS_EJEMPLO.alla.length).toBe(2)
+  const i = leer('src/components/inicio/Inicio.tsx')
+  expect(i).toContain('HORAS_EJEMPLO')
+  expect(i).toContain('hero-horas')
+  expect(i).not.toContain('vista-previa')
+  expect(i).not.toContain('className="tira"')
+  expect(i).not.toMatch(/<em>/)
+  expect(i).toContain('Ejemplo con una familia ficticia')
+})
+
+test('forma: radios chicos, tarjetas planas con filete, documento con borde y sello, cifras tabulares', () => {
+  const css = leer('src/estilos.css')
+  expect(css).toMatch(/\.tarjeta \{[^}]*border-top: 2px solid var\(--carbon\)/)
+  expect(css).toMatch(/\.tarjeta\.documento/)
+  expect(css).toMatch(/font-variant-numeric: tabular-nums/)
+  expect(css).toMatch(/\.maplibregl-canvas \{[^}]*saturate/)
+  expect(css).not.toMatch(/\.tarjeta \{[^}]*border-radius: 1\.25rem/)
+  expect(leer('src/components/siguiente/QueHago.tsx')).toContain('tarjeta documento')
+  expect(leer('src/components/siguiente/Requisitos.tsx')).toContain('tarjeta documento')
+})
+
+test('Comparar: cifra grande y barras del día más gruesas, cifras en lista con filetes', () => {
+  const css = leer('src/estilos.css')
+  expect(css).toMatch(/\.titular h2 span \{[^}]*display: block/)
+  expect(css).toMatch(/\.riel \{[^}]*height: 2[0-9]px/)
+  expect(css).toMatch(/\.cifras \{[^}]*grid-template-columns: 1fr/)
 })

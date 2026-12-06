@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { HORAS_EJEMPLO } from '../../../lib/ejemplo'
 import { pesos } from '../../../lib/formato'
 
 type Modo = 'formulario' | 'voz' | 'chat'
@@ -48,28 +49,26 @@ export default function Inicio({ conteo, onEjemplo, onModo }: Props) {
   }
   return (
     <div className="portada con-vista">
-      <h1>Encuentra el subsidio que se ajusta a <em>tu familia</em> y deja tu ficha lista</h1>
+      <h1>Encuentra el subsidio que se ajusta a tu familia y deja tu ficha lista</h1>
       <p style={{ fontSize: '1.2rem' }}>Te mostramos qué pide el programa, qué se cumple según lo que declaras y qué falta. Después puedes ver cómo cambiaría tu día en cada proyecto.</p>
       <div className="fila">
         <button type="button" className="llamado" onClick={() => setEligiendo(true)}>Empezar</button>
         <button type="button" className="enlace" onClick={onEjemplo}>Ver un ejemplo</button>
       </div>
-      <ol className="tira" aria-label="Los pasos">
-        <li>Tu subsidio</li><li>Tu ficha</li><li>Tu vida hoy</li><li>Compara proyectos</li>
-      </ol>
-      <p className="nota">
-        {conteo && `${conteo.proyectos} proyectos DS19 en la Región Metropolitana, ${viviendas} viviendas declaradas. `}
-        Datos de Minvu, Minsal, Mineduc y Red Movilidad, con enlace y fecha. No dice si calificas ni si hay cupo, y no pide RUT ni ClaveÚnica.
-      </p>
-      <figure className="vista-previa" aria-label="Así se ve tu ficha, con una familia de ejemplo">
-        <div className="tarjeta">
-          <h2>Así se ve tu ficha</h2>
-          <div className="requisito"><div>Tu hogar está dentro del 90% del Registro Social de Hogares</div><span className="chip cumple">Cumple según lo declarado</span></div>
-          <div className="requisito"><div>Ahorro mínimo para sectores medios: 100 UF</div><span className="chip cumple">Cumple según lo declarado</span></div>
-          <div className="requisito"><div>Núcleo familiar de 2 o más personas</div><span className="chip revisar">Por revisar</span></div>
-          <div className="requisito"><div>Inscripción en Minvu Conecta</div><span className="chip falta_dato">Falta dato</span></div>
+      {conteo && <p className="dato-fuerte"><b>{conteo.proyectos}</b> proyectos DS19 reales en la Región Metropolitana · <b>{viviendas}</b> viviendas declaradas</p>}
+      <p className="nota">Datos de Minvu, Minsal, Mineduc y Red Movilidad, con enlace y fecha. No dice si calificas ni si hay cupo, y no pide RUT ni ClaveÚnica.</p>
+      <figure className="hero-horas" aria-label={`Ejemplo: ${HORAS_EJEMPLO.horas} horas menos al año viajando`}>
+        <p className="nota">Ejemplo con una familia ficticia de Cerro Navia, si viviera en {HORAS_EJEMPLO.proyecto}</p>
+        <p className="cifra-hero"><b>{HORAS_EJEMPLO.horas}</b> horas</p>
+        <p className="hero-resto">menos al año viajando. Estimado, no un resultado para tu caso.</p>
+        <div className="dia-hero" aria-hidden="true">
+          {([['Hoy', HORAS_EJEMPLO.hoy, ''], ['Allá', HORAS_EJEMPLO.alla, ' alla']] as const).map(([n, tramos, clase]) => (
+            <div key={n} className="via"><span>{n}</span>
+              <div className={`riel${clase}`}>{tramos.map(([d, h]) => <span key={d} style={{ left: `${(d / 720) * 100}%`, width: `${((h - d) / 720) * 100}%` }} />)}</div></div>
+          ))}
+          <div className="escala"><span>07:00</span><span>13:00</span><span>19:00</span></div>
         </div>
-        <figcaption className="nota">Ilustración con datos ficticios. Cada requisito lleva su fuente, y el Serviu confirma todo.</figcaption>
+        <figcaption className="nota">{HORAS_EJEMPLO.etiqueta}: lo que se mueve en un día de colegio.</figcaption>
       </figure>
     </div>
   )
