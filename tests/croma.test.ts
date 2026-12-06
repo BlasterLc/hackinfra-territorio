@@ -46,3 +46,9 @@ test('riesgo: categorías sin repetir, vacío si no hay zona y null si falla', a
   expect(await riesgoEn(P, caido)).toBeNull()
   expect(await riesgoEn(P, responde({ error: { code: 400 } }))).toBeNull()
 })
+
+test('los andenes de una misma estación cuentan como un solo lugar', async () => {
+  const s = (name: string) => ({ name, latitude: -33.53, longitude: -70.66 })
+  const f = stops(s('La Cisterna'), s('La Cisterna Dirección Hospital El Pino'), s('La Cisterna Dirección Vespucio Norte'), s('Cisterna Sur'))
+  expect((await buscarLugares('La Cisterna', 'k', f)).map(c => c.nombre)).toEqual(['La Cisterna', 'Cisterna Sur'])
+})

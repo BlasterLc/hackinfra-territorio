@@ -21,7 +21,9 @@ export async function buscarLugares(q: string, llave: string | undefined, fetche
   const vistos = new Map<string, Candidato>()
   for (const s of stops) {
     const punto = { lat: s.latitude, lon: s.longitude }
-    if (enRM(punto) && !vistos.has(s.name)) vistos.set(s.name, { nombre: s.name, punto })
+    // Los andenes vienen como «Estación Dirección X»: se muestra una sola vez.
+    const nombre = s.name.split(' Dirección ')[0]
+    if (enRM(punto) && !vistos.has(nombre)) vistos.set(nombre, { nombre, punto })
   }
   return [...vistos.values()].slice(0, 3)
 }

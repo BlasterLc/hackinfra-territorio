@@ -1,0 +1,70 @@
+# Cómo conectar las pantallas con el backend
+
+El backend está en `lib/` (funciones puras) y `worker/` (rutas `/api`). La vista no calcula
+nada: llama a estas funciones. Los tipos están en `lib/tipos.ts`.
+
+## Cargar datos (una vez)
+
+```ts
+const datos = await cargarDatos()                      // lib/cliente.ts · lanza si faltan los JSON
+const entornoHoy = ficha.hogar ? await entornoDe(ficha.hogar, datos) : null
+const { hoy, opciones } = comparar(ficha, seleccion, datos, entornoHoy)   // lib/comparar.ts
+```
+
+## Por pantalla
+
+| Pantalla | Usa |
+|---|---|
+| Inicio | `FAMILIA_EJEMPLO`, `PROYECTOS_EJEMPLO`, `FICHA_VACIA` (`lib/ejemplo.ts`) |
+| Mi familia | `faltantesMinimos`, `nuevoIntegrante`, `numeroOpcional` (`lib/validar-ficha.ts`); `buscarLugaresApi(texto)` → hasta 3 candidatos que la familia confirma |
+| Proyectos | `datos.proyectos`; `alternarProyecto`, `filtrarPorComuna` (`lib/estado.ts`); `camara`, `limites` (`lib/mapa.ts`) |
+| Comparar | `hoy`, `opciones[i].escenario` (costos, horas, `eventos`, `entorno`, `faltan`), `.frase`, `.plantilla`; `pedirResumen(hoy, escenario)`; `pesos`, `metros` (`lib/formato.ts`); `avance` (`lib/carrera.ts`) |
+| Qué hago ahora | `evaluarRequisitos(ficha)`, `AVISO_PRIORIDAD` (`lib/requisitos.ts`); `resumenServiu`, `urlServiu(location.origin, r)`, `qrSvg(url)` (`lib/ficha-serviu.ts`) |
+| `/serviu` | `decodificar(location.hash.slice(3))`; si es `null`, avisar que el enlace no es válido |
+
+## Voz y chat
+
+1. `urlVoz()` (`lib/cliente.ts`) entrega la URL firmada o `null` si no hay voz: en ese caso, ofrecer el formulario.
+2. Las herramientas de cliente del agente llaman a `aplicarHerramienta(ficha, { nombre, args })` (`lib/ficha.ts`) y devuelven `mensaje` al agente.
+3. `fijar_lugar` solo después de que la familia confirme el candidato en pantalla.
+
+| Herramienta a crear en ElevenLabs | Parámetros |
+|---|---|
+| `buscar_lugar` | `texto` → la app llama a `buscarLugaresApi` y muestra los candidatos |
+| `agregar_integrante` | `rol` (`trabajo` o `estudio`), `medio` (`auto` o `transporte`), `diasSemana`, `horaEntrada`, `horaSalida`, `puedeCambiarColegio` |
+| `fijar_lugar` | `quien` (`hogar` o id del integrante), `nombre`, `lat`, `lon` |
+| `fijar_gasto` | `viviendaActual`, `otros` |
+| `fijar_postulacion` | `tramoRSH`, `ahorroUF`, `subsidioSinAplicar` |
+
+Instrucciones del agente: español de Chile sin voseo; no pedir RUT, ClaveÚnica, nombres ni
+dirección; no decir «calificas», «hay cupo» ni «te alcanza».
+
+## Textos obligatorios en pantalla
+
+- Todo tiempo, distancia y costo es **estimado**: línea recta × factor de calle y velocidad media; no considera rutas, Metro ni tráfico.
+- Dato ausente: «sin dato», nunca 0. Mostrar la lista `faltan`.
+- Riesgo `[]`: «sin zona marcada en el plan regulador (no significa sin riesgo)»; `null`: «sin dato».
+- Proyectos: «confirma disponibilidad con la inmobiliaria o el Serviu».
+- Requisitos: mostrar cada estado con su `fuenteUrl`; nunca un veredicto global.
+- Familia de ejemplo: es ficticia y su arriendo es un valor de ejemplo.
+- QR: «quien escanee este código verá este resumen».
+- Voz: «el audio pasa por ElevenLabs».
+
+## Rutas
+
+| Ruta | Respuesta | Sin llave o con el servicio caído |
+|---|---|---|
+| `GET /api/entorno?lat&lon` | `{paradero, metro, riesgo}`; 400 fuera de la RM | campos `null` |
+| `GET /api/lugares?q` | `{candidatos}` | lista vacía |
+| `POST /api/resumen {hoy, otro}` | `{texto, origen}` | plantilla |
+| `GET /api/voz/sesion` | `{url}` | 503 o 502 |
+
+Llaves en `.env` local y, al publicar, con `npx wrangler secret put NOMBRE`.
+
+## Regenerar datos
+
+```bash
+python3 scripts/datos/salud.py && node scripts/datos/colegios.mjs && python3 scripts/datos/colegios.py
+python3 scripts/datos/precios.py && python3 scripts/datos/proyectos.py
+python3 scripts/datos/paraderos.py && python3 scripts/datos/proyectos.py
+```
