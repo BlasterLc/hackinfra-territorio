@@ -18,7 +18,7 @@ export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, 
           <p>Elegiste {modo === 'voz' ? 'hablar' : 'chatear'} para contar tu día a día, y eso viene después. Primero, el subsidio. {dictado
             ? 'Puedes saltarte este formulario y contarle estos datos al asistente en «Tu vida hoy». Después los revisas en tu ficha.'
             : 'Se completa aquí, en un formulario. Después seguimos en «Tu vida hoy».'}</p>
-          <button type="button" className="enlace" onClick={onFormulario}>Mejor uso el formulario</button>
+          <button type="button" onClick={onFormulario}>Mejor uso el formulario</button>
           {consentido ? (
             <>
               <ul>{CONSENTIMIENTOS.dictado.resumen.map(l => <li key={l}>{l}</li>)}</ul>

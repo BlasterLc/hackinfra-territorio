@@ -25,10 +25,19 @@ test('la paleta es fría y neutra: ya no quedan crema, negro cálido, ámbar ni 
   expect(leer('src/components/mapa/Mapa.tsx')).not.toContain('#c63b12')
 })
 
-test('el degradado de la marca solo está en el botón principal y en el llamado de la portada', () => {
+test('el degradado de la marca solo está en el llamado de la portada; los demás botones principales son de tinta', () => {
   const lineas = css.split('\n').filter(l => /marca-a|marca-b/.test(l) && !/^\s*--/.test(l))
   expect(lineas.length).toBeGreaterThan(0)
-  for (const l of lineas) expect(l, l).toMatch(/\.principal|\.llamado/)
+  for (const l of lineas) expect(l, l).toMatch(/\.llamado/)
+  expect(css).toMatch(/\.principal \{[^}]*background: var\(--carbon\)[^}]*color: #fff/)
+})
+
+test('la alerta del dictado se distingue del fondo y «Mejor uso el formulario» es un botón con borde', () => {
+  expect(css).toMatch(/\.tarjeta\.aviso[^{]*\{[^}]*background: var\(--blanco\)/)
+  expect(css).toMatch(/\.tarjeta\.aviso[^{]*\{[^}]*border-left: 4px solid var\(--carbon\)/)
+  const s = leer('src/components/subsidio/Subsidio.tsx')
+  expect(s).not.toMatch(/className="enlace"[^>]*onClick=\{onFormulario\}/)
+  expect(s).toMatch(/<button type="button" onClick=\{onFormulario\}>Mejor uso el formulario<\/button>/)
 })
 
 test('verde azulado y rojo solo cuentan tiempo o plata: la etiqueta Allá no los usa', () => {

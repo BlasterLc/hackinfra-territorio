@@ -30,7 +30,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--carbon); }
 .casilla input[type=checkbox] { flex: none; margin: .1rem 0 0; }
 .casilla:has(input:checked) { border-color: var(--carbon); }
 .casilla:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
-.principal { background: linear-gradient(135deg, var(--marca-a), var(--marca-b)); border-color: transparent; color: var(--tinta); }
+.principal { background: var(--carbon); border-color: var(--carbon); color: #fff; }
 .principal.ancho { width: 100%; min-height: 56px; font-size: 1.05rem; border-radius: 6px; }
 .llamado { background: linear-gradient(135deg, var(--marca-a), var(--marca-b)); border-color: transparent; color: var(--tinta); align-self: flex-start; min-height: 56px; }
 
@@ -205,6 +205,7 @@ main h1:focus { outline: none; }
 
 /* Avisos con relleno: caja suave, no un filete plano. */
 .tarjeta.aviso, .tarjeta.prioridad { padding: 1.1rem 1.25rem; border: 1px solid var(--linea); border-radius: 12px; }
+.tarjeta.aviso { background: var(--blanco); border-color: var(--neutro); border-left: 4px solid var(--carbon); }
 .tarjeta.prioridad { border: 2px solid var(--carbon); }
 .vista-previa .tarjeta { background: var(--blanco); border: 1px solid var(--linea); border-radius: 20px; padding: 1.25rem; }
 
@@ -238,3 +239,4 @@ main h1:focus { outline: none; }
 .recorrido { display: inline-flex; align-items: center; min-height: 24px; padding: 0 .5rem; font-size: .78rem; font-weight: 700; background: var(--gris); color: var(--tinta); border-radius: 999px; }
 .recorrido.metro { border-radius: 4px; background: var(--blanco); box-shadow: inset 0 0 0 2px var(--carbon); }
 .recorrido-sep { color: var(--suave); font-size: .75rem; }
+.tarjeta.aviso > button { align-self: flex-start; }
