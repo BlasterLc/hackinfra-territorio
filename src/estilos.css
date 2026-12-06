@@ -289,3 +289,6 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 .programa { background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; padding: 1.1rem 1.25rem; border-top: 4px solid var(--carbon); }
 .programa-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
 .programa h3 { margin: 0; font-size: 1.05rem; }
+
+.en-simple { margin: .4rem 0 .8rem; padding: .6rem .8rem; font-size: 1.05rem; line-height: 1.45; background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; }
+.en-simple b { color: var(--suave); font-weight: 700; }

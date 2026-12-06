@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { directoEntre, entornoDe } from '../../../lib/cliente'
+import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
 import { CONFIG } from '../../../lib/config'
 import { lineaDelDia } from '../../../lib/dia'
@@ -49,6 +49,12 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
   if (!o) return <section className="tarjeta"><h2>Aún no eliges proyectos</h2><button type="button" className="principal" onClick={onProyectos}>Elegir proyectos</button></section>
 
   const t = titularAnual(o.diferencia)
+  const [resumenes, setResumenes] = useState<Record<string, string>>({})
+  const clave = o && entornoHoy ? `${o.proyecto.id}|${o.escenario.horasMes}|${o.escenario.costoMoverseMes}|${hoy.horasMes}|${hoy.costoMoverseMes}` : ''
+  useEffect(() => {
+    if (clave && !resumenes[clave]) pedirResumen(hoy, o.escenario).then(r => setResumenes(x => ({ ...x, [clave]: r.texto })))
+  }, [clave])
+
   const tono = o.diferencia && o.diferencia.horas < 0 ? 'gana' : o.diferencia && o.diferencia.horas > 0 ? 'pierde' : undefined
   const cambio = o.supuesto ? titularAnual(o.supuesto.diferencia) : null
   const alAnio = (h: number | null) => (h === null ? null : Math.round((h / CONFIG.SEMANAS_MES) * CONFIG.SEMANAS_ANIO))
@@ -77,6 +83,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
             {anioHoy !== null && anioAlla !== null && <p>Toda tu familia, ida y vuelta: hoy {anioHoy} h al año y allá {anioAlla} h. Estimado.</p>}
             {o.supuesto && cambio && <p className="nota">Si {quien} se cambia a otro colegio: <b>{cambio.destacado} {cambio.resto}</b> (no sabemos si hay matrícula).</p>}
           </section>
+          <p className="en-simple" aria-live="polite"><b>En simple: </b>{resumenes[clave] ?? o.plantilla}</p>
           {o.proyecto.programa === 'DS49' && <section className="tarjeta aviso" role="note"><p>{AVISO_DS49}</p></section>}
           <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />
         </div>
