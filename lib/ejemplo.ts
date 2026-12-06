@@ -35,4 +35,4 @@ export const esFamiliaEjemplo = (f: Ficha): boolean =>
   JSON.stringify([f.hogar, f.hogarNombre, f.integrantes, f.postulacion]) ===
   JSON.stringify([FAMILIA_EJEMPLO.hogar, FAMILIA_EJEMPLO.hogarNombre, FAMILIA_EJEMPLO.integrantes, FAMILIA_EJEMPLO.postulacion])
 
-export const PROYECTOS_EJEMPLO = ['191127', '191199']
+export const PROYECTOS_EJEMPLO = ['195862', '191199']
