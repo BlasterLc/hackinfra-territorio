@@ -35,14 +35,4 @@ export const esFamiliaEjemplo = (f: Ficha): boolean =>
   JSON.stringify([f.hogar, f.hogarNombre, f.integrantes, f.postulacion]) ===
   JSON.stringify([FAMILIA_EJEMPLO.hogar, FAMILIA_EJEMPLO.hogarNombre, FAMILIA_EJEMPLO.integrantes, FAMILIA_EJEMPLO.postulacion])
 
-// Lo que muestra la portada: el resultado de Comparar para la familia de ejemplo en Andes Quilicura III
-// (Estudiante 1: ida y vuelta, en minutos desde las 07:00). Es una estimación ficticia; si cambian los datos, se actualiza aquí.
-export const HORAS_EJEMPLO = {
-  horas: 316,
-  proyecto: 'Andes Quilicura III',
-  etiqueta: 'Estudiante 1',
-  hoy: [[17, 60], [510, 553]] as [number, number][],
-  alla: [[53, 60], [510, 517]] as [number, number][],
-}
-
 export const PROYECTOS_EJEMPLO = ['191127', '191199']
