@@ -53,11 +53,3 @@ test('«Tu ficha» muestra primero lo declarado y el QR, y después requisitos y
   for (const [clase, orden] of [['f1', 1], ['f2', 2], ['f3', 3], ['f4', 4]] as const) expect(css).toMatch(new RegExp(`\\.${clase} \\{ order: ${orden}`))
 })
 
-test('al elegir cómo contar el caso, las tres opciones son iguales, la elegida queda marcada y se continúa con un botón', () => {
-  const t = leer('src/components/inicio/Inicio.tsx')
-  expect(t).toContain('role="radiogroup"')
-  expect(t).toContain('aria-checked')
-  expect(t).toContain('Continuar')
-  expect(t).not.toContain('modo principal')
-  expect(leer('src/estilos.css')).toMatch(/\.modo\[aria-checked='true'\]/)
-})

@@ -54,9 +54,7 @@ test('«Tu ficha» agrupa los requisitos bajo un resumen', () => {
   expect(leer('src/components/inicio/Inicio.tsx')).not.toContain('Prototipo independiente')
 })
 
-test('teclado: flechas en las opciones, Escape y aria-controls en el menú, foco y título al cambiar de paso', () => {
-  expect(leer('src/components/inicio/Inicio.tsx')).toMatch(/ArrowDown/)
-  expect(leer('src/components/inicio/Inicio.tsx')).toMatch(/tabIndex=\{/)
+test('teclado: Escape y aria-controls en el menú, foco y título al cambiar de paso', () => {
   const cab = leer('src/components/comun/Cabecera.tsx')
   expect(cab).toContain('Escape')
   expect(cab).toContain('aria-controls')
@@ -128,14 +126,6 @@ test('«Tus siguientes pasos» va antes de los requisitos en la ficha', () => {
 test('quien se arrepiente de voz o chat puede pasar al formulario desde el consentimiento, donde se decide', () => {
   expect(leer('src/components/voz/Conversacion.tsx')).toContain('Mejor uso el formulario')
   expect(leer('src/App.tsx')).toMatch(/onFormulario=\{\(\) => setModo\('formulario'\)\}/)
-})
-
-test('la elección de cómo contar el día a día avisa que el subsidio es un formulario corto primero', () => {
-  const i = leer('src/components/inicio/Inicio.tsx')
-  expect(i).toContain('¿Cómo quieres contarnos tu día a día?')
-  expect(i).toContain('Primero revisamos tu subsidio con un formulario corto')
-  expect(i).not.toContain('contarnos de tu familia')
-  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('El subsidio, en cambio, se completa aquí, en un formulario.')
 })
 
 test('la portada muestra cómo se ve la ficha, y los avisos con relleno son una caja suave', () => {

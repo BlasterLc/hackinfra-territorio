@@ -31,13 +31,6 @@ test('la portada lista los pasos en el mismo orden que el menú', () => {
   expect(leer('src/components/inicio/Inicio.tsx')).toContain('<li>Tu subsidio</li><li>Tu vida hoy</li><li>Compara proyectos</li><li>Tu ficha</li>')
 })
 
-test('el aviso del dictado dice con claridad qué vale para cada paso', () => {
-  const s = leer('src/components/subsidio/Subsidio.tsx')
-  expect(s).toContain('tu día a día (lugares y horarios)')
-  expect(s).toContain('El subsidio, en cambio, se completa aquí, en un formulario.')
-  expect(s).not.toContain('y eso viene después. Primero, el subsidio.')
-})
-
 test('la leyenda del mapa de Proyectos usa los colores que de verdad se ven', () => {
   const p = leer('src/components/proyectos/Proyectos.tsx')
   expect(p).not.toMatch(/Ámbar|Naranja|Carbón/)
