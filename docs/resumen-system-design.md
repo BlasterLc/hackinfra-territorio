@@ -1,6 +1,6 @@
 # ¿Dónde puedo vivir?: resumen base para el system design
 
-Estado del repo al 6-dic-2026 (madrugada), commit de código `2c6c830`. Hack Infra Futuro, track Sociedad,
+Estado del repo al 6-dic-2026 (madrugada), con tiempos de transporte sobre la red de DTPM. Hack Infra Futuro, track Sociedad,
 Ciudades y Territorio. Entrega: domingo 6-dic, 13:00.
 
 - Sitio publicado: <https://donde-puedo-vivir.donde-puedo-vivir.workers.dev> (incluye todas
@@ -40,7 +40,7 @@ precio de venta y cupos, DS49.
 ```mermaid
 flowchart LR
   subgraph Offline["Generación de datos (scripts/datos)"]
-    F[Minvu, Minsal, Mineduc, Bencina en Línea, Croma] --> J[public/data/*.json]
+    F[Minvu, Minsal, Mineduc, Bencina en Línea, Croma, DTPM] --> J[public/data/*.json]
   end
   subgraph Navegador
     UI[React + MapLibre] --> L[lib/: cálculos puros]
@@ -67,7 +67,7 @@ Un solo despliegue: Vite + React + TypeScript, servido por un Worker.
 | Capa | Ubicación | Responsabilidad |
 |---|---|---|
 | Contrato | `lib/tipos.ts` | `Ficha`, `Proyecto`, `Entorno`, `Escenario`, `Requisito` |
-| Cálculos | `lib/calculos.ts`, `geo.ts`, `comparar.ts`, `orden.ts`, `config.ts` | Trayectos, costos, horas, eventos del día y orden de los 82 proyectos |
+| Cálculos | `lib/calculos.ts`, `geo.ts`, `comparar.ts`, `orden.ts`, `red.ts`, `config.ts` | Trayectos, costos, horas, eventos del día y orden de los 82 proyectos |
 | Entorno | `lib/entorno.ts`, `croma.ts`, `riesgo.ts`, `lugares.ts`, `directo.ts` | Salud, colegios, paraderos, riesgo, búsqueda de lugares |
 | Postulación | `lib/requisitos.ts`, `ficha-serviu.ts` | Requisitos DS19 y enlace con QR |
 | Agente | `lib/ficha.ts`, `conversacion.ts` | Aplica y valida las herramientas de voz y chat |
@@ -95,7 +95,8 @@ Un solo despliegue: Vite + React + TypeScript, servido por un Worker.
 | `salud.json` | Establecimientos de salud RM (Minsal) | 70 KB |
 | `colegios.json` | Colegios RM (Mineduc) | 456 KB |
 | `precios.json` | Bencina y tarifas | < 1 KB |
-| `fuentes.json` | Nombre, enlace y fecha por fuente | 1,5 KB |
+| `red.json` | Recorridos y frecuencias de Red y Metro (GTFS de DTPM, 07:30 laboral) | 650 KB (200 KB comprimido) |
+| `fuentes.json` | Nombre, enlace y fecha por fuente | 1,7 KB |
 
 Se regeneran a mano con los scripts (comandos en `docs/conectar-vista.md`). Del hogar y los
 destinos, el entorno se calcula en el navegador (salud, colegios) y en el Worker (paraderos,
@@ -115,7 +116,7 @@ riesgo).
 
 | Pieza | Estado |
 |---|---|
-| Lógica en `lib/` y rutas `/api` | Hechas; 128 pruebas pasan |
+| Lógica en `lib/` y rutas `/api` | Hechas; 139 pruebas pasan |
 | Despliegue en Cloudflare | Hecho |
 | Inicio, formulario con búsqueda de lugares | Hechos |
 | Proyectos con mapa y orden por tiempo o gasto | Hechos |
@@ -131,7 +132,7 @@ riesgo).
 |---|---|
 | Rutas públicas sin límite de uso | Cualquiera puede gastar créditos de Croma, Velum o ElevenLabs |
 | Sin caché en el Worker (el diseño pedía guardar toda respuesta de Croma; solo lo hacen los scripts) | Cada consulta repetida vuelve a gastar y a esperar |
-| Distancia en línea recta × 1,3 y velocidad media | No considera rutas, Metro ni tráfico. Un prototipo con el GTFS de DTPM (fuera del repo, pendiente) dio 58 min desde Los Suspiros al centro, contra 110 de la app |
+| Transporte público según programación de DTPM (vigente hasta el 31-12-2026) | Sin tráfico ni atrasos; la vuelta se supone igual a la ida; no contrastado con otro planificador; condiciones de uso del GTFS sin verificar. Auto y distancias, línea recta |
 | Cobertura de transporte solo Red | Fuera de ella, costo y horas «sin dato» |
 | Datos estáticos regenerados a mano | Pueden quedar desactualizados |
 | Requisitos DS19 sin revisión legal | Se muestran sin veredicto global |
@@ -144,5 +145,4 @@ riesgo).
 - ¿Habrá persistencia o seguimiento de casos para el Serviu? Cambia privacidad y requiere base de datos.
 - ¿Más regiones o programas (DS49, DS1)? Cambia el modelo de datos y las fuentes de transporte.
 - ¿Actualización automática de datos? Requiere tareas programadas y control de versiones.
-- ¿Ruteo real (calles, GTFS de DTPM) en lugar de la estimación? Factibilidad probada para transporte
-  público; integración pendiente.
+- ¿Ruteo por calles para auto y caminata, y horario de vuelta propio?

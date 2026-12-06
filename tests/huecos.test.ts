@@ -47,7 +47,7 @@ test('los datos marcan los proyectos sin paradero', () => {
 })
 
 test('cada fuente tiene nombre, enlace y fecha de consulta', () => {
-  expect(Object.keys(fuentes).sort()).toEqual(['colegios', 'precios', 'proyectos', 'requisitos', 'riesgo', 'salud', 'transporte'])
+  expect(Object.keys(fuentes).sort()).toEqual(['colegios', 'precios', 'proyectos', 'recorridos', 'requisitos', 'riesgo', 'salud', 'transporte'])
   for (const f of Object.values(fuentes)) {
     expect(f.url).toMatch(/^https:\/\//); expect(f.consultado).toMatch(/^\d{4}-\d{2}-\d{2}$/); expect(f.nombre).toBeTruthy()
   }

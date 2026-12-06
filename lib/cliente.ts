@@ -2,6 +2,7 @@
 import type { Datos } from './comparar'
 import { entornoBasico } from './entorno'
 import type { Candidato } from './lugares'
+import { prepararRed, type RedCruda } from './red'
 import { resumenPlantilla } from './resumen'
 import type { Entorno, Escenario, Punto } from './tipos'
 
@@ -12,7 +13,9 @@ export async function cargarDatos(fetcher: typeof fetch = fetch): Promise<Datos>
     if (!r.ok) throw new Error(`no se pudo cargar ${n}`)
     return r.json()
   }))
-  return { proyectos, precios, salud, colegios, fuentes }
+  // La red es opcional: sin ella los viajes se estiman en línea recta y la pantalla lo dice.
+  const cruda = await pedir<RedCruda>('/data/red.json', fetcher)
+  return { proyectos, precios, salud, colegios, fuentes, red: cruda ? prepararRed(cruda) : undefined }
 }
 
 async function pedir<T>(url: string, fetcher: typeof fetch, init?: RequestInit): Promise<T | null> {

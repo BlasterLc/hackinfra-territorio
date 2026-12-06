@@ -1,5 +1,6 @@
 import { CONFIG } from './config'
 import { trayecto } from './geo'
+import { viajeRed, type Red } from './red'
 import type { Entorno, Escenario, Evento, Ficha, Precios, Proyecto, Trayecto } from './tipos'
 
 function sumarHora(hora: string, minutos: number): string {
@@ -12,7 +13,7 @@ export const salidaPara = (horaEntrada: string, minutos: number): string => suma
 
 const COMO: Record<Trayecto['modo'], string> = { pie: 'a pie', auto: 'en auto', transporte: 'en transporte público' }
 
-export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno | null } | Proyecto, precios: Precios): Escenario {
+export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno | null } | Proyecto, precios: Precios, red?: Red): Escenario {
   const proyecto = 'punto' in destino ? destino : null
   const origen = proyecto ? proyecto.punto : ficha.hogar
   const faltan = new Set<string>()
@@ -26,7 +27,8 @@ export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno |
     if (!meta) faltan.add(`destino de ${i.etiqueta}`)
     if (!meta || !origen) continue
     viajeros++
-    const t = trayecto(origen, meta, i.medio)
+    let t = trayecto(origen, meta, i.medio)
+    let tramos: string[] | undefined
     const viajesMes = 2 * i.diasSemana * CONFIG.SEMANAS_MES
     km += 2 * i.diasSemana * t.km
     // Sin paradero Red cerca no hay base para estimar el viaje en transporte público.
@@ -34,6 +36,16 @@ export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno |
       costoIncompleto = horasIncompletas = true
       faltan.add('transporte público: sin paradero Red a 800 m')
       continue
+    }
+    if (t.modo === 'transporte' && red) {
+      const v = viajeRed(red, origen, meta)
+      if (!v) {
+        costoIncompleto = horasIncompletas = true
+        faltan.add('transporte público: sin recorrido programado a esa hora')
+        continue
+      }
+      t = { ...t, minutos: v.minutos, modo: v.tramos.length ? 'transporte' : 'pie' }
+      if (v.tramos.length) tramos = v.tramos
     }
     horas += (viajesMes * t.minutos) / 60
     if (t.modo === 'auto') {
@@ -44,10 +56,11 @@ export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno |
       if (tarifa === null) { costoIncompleto = true; faltan.add('tarifa de transporte') }
       else costo += viajesMes * tarifa
     }
-    const detalle = `${Math.ceil(t.minutos)} min ${COMO[t.modo]}, estimado`
+    const detalle = `${Math.ceil(t.minutos)} min ${COMO[t.modo]}${tramos ? ` (${tramos.join(' → ')})` : ''}, estimado`
+    const recorrido = tramos ? { tramos } : {}
     eventos.push(
-      { hora: salidaPara(i.horaEntrada, t.minutos), integranteId: i.id, texto: `${i.etiqueta} sale de casa (${detalle})` },
-      { hora: sumarHora(i.horaSalida, Math.ceil(t.minutos)), integranteId: i.id, texto: `${i.etiqueta} llega de vuelta (${detalle})` },
+      { hora: salidaPara(i.horaEntrada, t.minutos), integranteId: i.id, ...recorrido, texto: `${i.etiqueta} sale de casa (${detalle})` },
+      { hora: sumarHora(i.horaSalida, Math.ceil(t.minutos)), integranteId: i.id, ...recorrido, texto: `${i.etiqueta} llega de vuelta (${detalle})` },
     )
   }
   if (!viajeros) faltan.add('integrantes con destino')

@@ -22,7 +22,7 @@ export type Proyecto = { id: string; nombre: string; comuna: string; punto: Punt
   estadoObra: string; viviendas: number; tipoVivienda: string; entorno: Entorno }
 export type Precios = { bencinaClpL: number | null; tarifaClp: number | null; tarifaEstudianteClp?: number | null; fecha: string; fuentes: string[] }
 export type Trayecto = { km: number; minutos: number; modo: 'pie' | 'auto' | 'transporte' }
-export type Evento = { hora: string; texto: string; integranteId: string }
+export type Evento = { hora: string; texto: string; integranteId: string; tramos?: string[] }  // tramos: recorridos de la red
 export type Escenario = { id: string; nombre: string; costoMoverseMes: number | null; viviendaMes: number | null
   totalMes: number | null; kmSemana: number | null; horasMes: number | null
   eventos: Evento[]; entorno: Entorno | null; faltan: string[] }

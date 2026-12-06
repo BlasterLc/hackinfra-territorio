@@ -7,9 +7,9 @@ export type Criterio = 'horas' | 'costo'
 export type Puesto = { proyecto: Proyecto; escenario: Escenario; diferencia: ReturnType<typeof diferenciaAnual> }
 
 export function ordenarProyectos(ficha: Ficha, datos: Datos, entornoHoy: Entorno | null, criterio: Criterio): { puestos: Puesto[]; sinDato: Puesto[] } {
-  const hoy = escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios)
+  const hoy = escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios, datos.red)
   const todos = datos.proyectos.map(proyecto => {
-    const e = escenario(ficha, proyecto, datos.precios)
+    const e = escenario(ficha, proyecto, datos.precios, datos.red)
     return { proyecto, escenario: e, diferencia: diferenciaAnual(hoy, e) }
   })
   const [primero, segundo] = criterio === 'horas' ? (['horasMes', 'costoMoverseMes'] as const) : (['costoMoverseMes', 'horasMes'] as const)

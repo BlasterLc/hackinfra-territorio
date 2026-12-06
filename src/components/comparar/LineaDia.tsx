@@ -12,7 +12,7 @@ export default function LineaDia({ filas }: { filas: FilaDia[] }) {
         <span>{titulo}</span>
         <div className={alla ? 'riel alla' : 'riel'} aria-hidden="true">{v && <>{tramo(v.sale, v.entra)}{tramo(v.termina, v.llega)}</>}</div>
       </div>
-      <p className="pie-via">{v ? `Sale ${v.sale}, vuelve ${v.llega} · ${v.minutos} min ${v.aPie ? 'a pie' : 'por viaje'}` : 'Sin dato'}</p>
+      <p className="pie-via">{v ? `Sale ${v.sale}, vuelve ${v.llega} · ${v.minutos} min ${v.aPie ? 'a pie' : 'por viaje'}${v.tramos ? ` · ${v.tramos.join(' → ')}` : ''}` : 'Sin dato'}</p>
     </>
   )
 

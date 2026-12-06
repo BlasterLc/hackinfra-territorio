@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
 import { lineaDelDia } from '../../../lib/dia'
-import { metros, pesos, titularAnual } from '../../../lib/formato'
+import { metros, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
 import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
@@ -133,7 +133,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         </section>
       )}
       <button type="button" className="principal ancho" onClick={onSiguiente}>Qué hago ahora →</button>
-      <p className="nota">Tiempos, distancias y costos son estimados en línea recta con velocidad media; no consideran rutas, Metro ni tráfico.</p>
+      <p className="nota">{notaTiempos(!!datos.red)}</p>
     </>
   )
 }

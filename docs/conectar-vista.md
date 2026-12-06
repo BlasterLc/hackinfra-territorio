@@ -42,7 +42,7 @@ dirección; no decir «calificas», «hay cupo» ni «te alcanza».
 
 ## Textos obligatorios en pantalla
 
-- Todo tiempo, distancia y costo es **estimado**: línea recta × factor de calle y velocidad media; no considera rutas, Metro ni tráfico.
+- Todo tiempo, distancia y costo es **estimado**; la nota sale de `notaTiempos(!!datos.red)` (`lib/formato.ts`). El transporte público usa la programación de DTPM (`lib/red.ts`, `public/data/red.json`); auto, caminata corta y distancias, línea recta.
 - Dato ausente: «sin dato», nunca 0. Mostrar la lista `faltan`.
 - `entorno.fueraDeRed`: sin paradero Red a 800 m; el costo y las horas en transporte salen «sin dato» y no hay horarios. No significa que no exista otro transporte.
 - Recorridos directos: «pasan cerca de ambos puntos; confirma el sentido». `[]` = ninguno; `null` = sin dato.
@@ -54,7 +54,7 @@ dirección; no decir «calificas», «hay cupo» ni «te alcanza».
 - QR: «quien escanee este código verá este resumen».
 - Voz: «el audio pasa por ElevenLabs».
 
-- Orden de proyectos: titular «según tiempo de viaje estimado» o «según gasto estimado en moverse», nunca «el mejor»; avisar que la estimación es en línea recta y no considera Metro. `sinDato` se muestra aparte, no al final como peor.
+- Orden de proyectos: titular «según tiempo de viaje estimado» o «según gasto estimado en moverse», nunca «el mejor»; avisar cómo se estimó (`notaTiempos`). `sinDato` se muestra aparte, no al final como peor.
 
 ## Rutas
 
@@ -73,5 +73,7 @@ Llaves en `.env` local y, al publicar, con `npx wrangler secret put NOMBRE`.
 ```bash
 python3 scripts/datos/salud.py && node scripts/datos/colegios.mjs && python3 scripts/datos/colegios.py
 python3 scripts/datos/precios.py && python3 scripts/datos/proyectos.py
-python3 scripts/datos/paraderos.py && python3 scripts/datos/proyectos.py && python3 scripts/datos/fuentes.py
+python3 scripts/datos/paraderos.py && python3 scripts/datos/proyectos.py
+curl -o data/cache/gtfs.zip https://www.dtpm.cl/descargas/gtfs/GTFS_20261114_v2.zip
+python3 scripts/datos/red.py && python3 scripts/datos/fuentes.py
 ```

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { entornoDe } from '../../../lib/cliente'
+import { notaTiempos } from '../../../lib/formato'
 import type { Datos } from '../../../lib/comparar'
 import { escenario } from '../../../lib/calculos'
 import { MAXIMO_PROYECTOS, filtrarPorComuna } from '../../../lib/estado'
@@ -26,7 +27,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
 
   const puntos = useMemo(() => datos.proyectos.map(p => ({ id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}` })), [datos])
   const orden = useMemo(() => (completa && criterio ? ordenarProyectos(ficha, datos, entornoHoy, criterio) : null), [ficha, datos, entornoHoy, criterio, completa])
-  const ranking = orden && criterio ? filasRanking(orden, escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios), criterio, comuna) : null
+  const ranking = orden && criterio ? filasRanking(orden, escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios, datos.red), criterio, comuna) : null
   const comunas = [...new Set(datos.proyectos.map(p => p.comuna))].sort((a, b) => a.localeCompare(b, 'es'))
   const lleno = seleccion.length >= MAXIMO_PROYECTOS
 
@@ -56,7 +57,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
           <button type="button" aria-pressed={criterio === null} onClick={() => setCriterio(null)}>Sin ordenar</button>
         </div>
       ) : <p className="fila">Para ordenarlos según tu familia, <button type="button" onClick={onFicha}>completa tu ficha</button></p>}
-      {criterio && completa && <p className="nota">Estimado en línea recta con velocidad media; no considera rutas, Metro ni tráfico.{criterio === 'costo' ? ' Con la tarifa de transporte, muchos proyectos empatan en gasto.' : ''} El orden no dice cuál te conviene.</p>}
+      {criterio && completa && <p className="nota">{notaTiempos(!!datos.red)}{criterio === 'costo' ? ' Con la tarifa de transporte, muchos proyectos empatan en gasto.' : ''} El orden no dice cuál te conviene.</p>}
 
       <div className="columnas">
         <div className="ancha">

@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest'
+import { cargarDatos } from '../lib/cliente'
 import { comparar } from '../lib/comparar'
 import { lineaDelDia, rangoDelDia } from '../lib/dia'
 import { entornoBasico } from '../lib/entorno'
 import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
-import { titularAnual } from '../lib/formato'
+import { notaTiempos, titularAnual } from '../lib/formato'
 import { filasRanking } from '../lib/ranking-vista'
 import { ordenarProyectos } from '../lib/orden'
 import { marcaPrioridad, pasosSiguientes } from '../lib/pasos'
@@ -89,4 +90,18 @@ test('en el orden por gasto la diferencia es mensual', () => {
   const andes = f.puestos.find(x => x.proyecto.id === '191127')!
   expect(andes.detalle).toBe('$34.424 al mes en moverse')
   expect(andes.cambio).toEqual({ texto: '$11.258 menos al mes', mejora: true })
+})
+
+test('la nota de estimación dice con qué se calculó', () => {
+  expect(notaTiempos(true)).toContain('recorridos y frecuencias programadas de Red y Metro (DTPM)')
+  expect(notaTiempos(true)).toContain('no consideran tráfico ni atrasos')
+  expect(notaTiempos(false)).toContain('línea recta')
+})
+
+test('la red se carga aparte: si falla, la app sigue con la estimación en línea recta', async () => {
+  const json = (v: unknown) => new Response(JSON.stringify(v))
+  const sinRed = await cargarDatos((async (u: string) => (u.endsWith('red.json') ? new Response('', { status: 404 }) : json([]))) as typeof fetch)
+  expect(sinRed.red).toBeUndefined()
+  const conRed = await cargarDatos((async (u: string) => json(u.endsWith('red.json') ? { s: [], p: [] } : [])) as typeof fetch)
+  expect(conRed.red).toBeDefined()
 })

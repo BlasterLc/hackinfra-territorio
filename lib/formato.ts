@@ -19,3 +19,7 @@ export function titularAnual(d: { horas: number; jornadas: number } | null): { d
   return { destacado: `${Math.abs(d.horas)} horas ${d.horas > 0 ? 'más' : 'menos'}`, resto: 'al año viajando',
     detalle: `Son ${Math.abs(d.jornadas)} jornadas de 8 horas. Estimado.` }
 }
+
+export const notaTiempos = (conRed: boolean): string => (conRed
+  ? 'Tiempos en transporte público calculados con recorridos y frecuencias programadas de Red y Metro (DTPM) para un día laboral cerca de las 07:30; la vuelta se supone igual a la ida. Son estimados y no consideran tráfico ni atrasos. Auto y distancias: línea recta.'
+  : 'Tiempos, distancias y costos son estimados en línea recta con velocidad media; no consideran rutas, Metro ni tráfico.')
