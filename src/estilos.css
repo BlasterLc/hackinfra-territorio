@@ -87,6 +87,7 @@ td { font-weight: 700; } .actual { background: #fff1e6; }
 .chip.revisar { background: #fdf0cf; color: #6b4700; } .chip.marcado { background: var(--ambar); color: var(--tinta); }
 
 .portada h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); letter-spacing: -.02em; }
+.portada h1 em { color: var(--naranja); font-style: normal; }
 .modo { display: flex; flex-direction: column; gap: .25rem; align-items: flex-start; text-align: left; padding: 1.1rem 1.25rem; border-radius: 6px; }
 .modo strong { font-family: var(--titulos); font-size: 1.25rem; } .modo span { font-weight: 400; font-size: .95rem; }
 .pasitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
@@ -159,20 +160,18 @@ footer details { margin-bottom: .75rem; } footer h2, footer h3 { font-size: .95r
 .marca::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
 .requisito a, .dato a { display: inline-flex; align-items: center; min-height: 24px; }
 main h1:focus { outline: none; }
-.dato-fuerte { font-size: 1.15rem; margin: 0; } .dato-fuerte b { font-family: var(--titulos); font-size: 1.5rem; }
-.hero-horas { margin: 0; padding: 1.1rem 1.25rem 1.25rem; border: 1px solid var(--linea); border-top: 4px solid var(--carbon); border-radius: 4px; background: var(--blanco); display: flex; flex-direction: column; gap: .35rem; }
-.hero-horas p { margin: 0; }
-.cifra-hero { font-family: var(--titulos); font-weight: 800; line-height: .9; font-size: clamp(3.5rem, 18vw, 5.5rem); letter-spacing: -.03em; color: var(--naranja); }
-.cifra-hero b { font-weight: 800; }
-.hero-resto { font-size: 1.05rem; margin-bottom: .6rem !important; }
-.dia-hero { display: flex; flex-direction: column; gap: .35rem; }
-.dia-hero .escala { padding-left: 3.7rem; }
+.tira { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.tira li { counter-increment: paso; display: flex; align-items: center; gap: .4rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 2rem; padding: .25rem .8rem .25rem .3rem; font-size: .9rem; }
+.tira li::before { content: counter(paso); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--carbon); color: #fff; font-weight: 700; font-size: .8rem; }
+.vista-previa { display: none; }
 @media (min-width: 64rem) {
-  .portada.con-vista { max-width: 75rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: start; }
-  .portada.con-vista > .hero-horas { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
-  .portada.con-vista > :not(.hero-horas) { grid-column: 1; }
-  .cifra-hero { font-size: 8rem; }
+  .portada.con-vista { max-width: 75rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: start; }
+  .portada.con-vista > .vista-previa { display: block; grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+  .portada.con-vista > :not(.vista-previa) { grid-column: 1; }
 }
+.vista-previa .tarjeta { box-shadow: 0 10px 30px #1c17131f; }
+.vista-previa figcaption { margin-top: .5rem; }
+
 .pendientes { border-top: 1px solid var(--linea); padding-top: .75rem; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
 .pendientes p { margin: 0; }
 .requisito .mas { margin: .15rem 0; } .requisito .mas summary { color: var(--suave); font-size: .9rem; font-weight: 400; min-height: 24px; }
@@ -186,3 +185,8 @@ main h1:focus { outline: none; }
   .cifra { grid-template-columns: minmax(0, 1fr) auto; }
   .cifra span:last-child { grid-column: 1 / -1; text-align: left; }
 }
+
+/* Avisos con relleno: caja suave, no un filete plano. */
+.tarjeta.aviso, .tarjeta.prioridad { padding: 1.1rem 1.25rem; border: 1px solid #ecd08f; border-radius: 12px; }
+.tarjeta.prioridad { border: 2px solid var(--carbon); }
+.vista-previa .tarjeta { background: var(--blanco); border: 1px solid var(--linea); border-radius: 20px; padding: 1.25rem; }

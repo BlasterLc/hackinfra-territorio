@@ -140,18 +140,11 @@ test('la elección de cómo contar el día a día avisa que el subsidio es un fo
   expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('para contar tu día a día, y eso viene después. Primero, el subsidio.')
 })
 
-test('«Horas ganadas»: la portada tiene la cifra del ejemplo como héroe, sin tarjeta flotante ni pasos en píldoras', async () => {
-  const { HORAS_EJEMPLO } = await import('../lib/ejemplo')
-  expect(HORAS_EJEMPLO.horas).toBe(316)
-  expect(HORAS_EJEMPLO.hoy.length).toBe(2)
-  expect(HORAS_EJEMPLO.alla.length).toBe(2)
+test('la portada muestra cómo se ve la ficha, y los avisos con relleno son una caja suave', () => {
   const i = leer('src/components/inicio/Inicio.tsx')
-  expect(i).toContain('HORAS_EJEMPLO')
-  expect(i).toContain('hero-horas')
-  expect(i).not.toContain('vista-previa')
-  expect(i).not.toContain('className="tira"')
-  expect(i).not.toMatch(/<em>/)
-  expect(i).toContain('Ejemplo con una familia ficticia')
+  expect(i).toContain('Así se ve tu ficha')
+  expect(i).not.toContain('hero-horas')
+  expect(leer('src/estilos.css')).toMatch(/\.tarjeta\.aviso[^{]*\{[^}]*border-radius: 12px/)
 })
 
 test('forma: radios chicos, tarjetas planas con filete, documento con borde y sello, cifras tabulares', () => {
