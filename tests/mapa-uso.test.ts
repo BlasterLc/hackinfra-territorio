@@ -29,7 +29,7 @@ test('el mapa tiene un botón para volver a encuadrar y una leyenda de colores e
   expect(m).toContain('fitBounds')
   expect(leer('src/estilos.css')).toMatch(/\.recentrar/)
   expect(leer('src/estilos.css')).toMatch(/\.marca\.mejora/)
-  expect(leer('src/components/proyectos/Proyectos.tsx')).toContain('Verde azulado')
+  expect(leer('src/components/proyectos/Proyectos.tsx')).toContain('leyenda-chips')
 })
 
 test('cercanos devuelve salud a 2 km y colegios regulares a 1 km, con nombre y distancia', async () => {
