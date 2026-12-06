@@ -3,6 +3,7 @@ import { Map as MapaLibre, type GeoJSONSource, Marker, NavigationControl, Popup,
 import urlTrabajador from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import { CENTRO_RM, ESTILO_MAPA, camara, formas as formasGeo, limites, type Forma, type Vista } from '../../../lib/mapa'
+import { capaPuntos, type EstacionMetro, type LineaMetro } from '../../../lib/metro'
 import type { Punto } from '../../../lib/tipos'
 
 setWorkerUrl(urlTrabajador)
@@ -17,6 +18,12 @@ const TEXTOS_MAPA = {
   'AttributionControl.MapFeedback': 'Comentarios sobre el mapa',
 }
 
+// Capas de contexto que la familia enciende o apaga; se dibujan en el mapa (no como marcadores) porque son miles de puntos.
+export type Capas = { metro?: { lineas: LineaMetro[]; estaciones: EstacionMetro[] }; colegios?: Punto[]; salud?: Punto[] }
+type Clave = keyof Capas
+const ROTULOS: Record<Clave, string> = { metro: 'Metro', colegios: 'Colegios', salud: 'Salud' }
+const COLORES = { colegios: '#7a4fa0', salud: '#2f6f9f' }
+
 type Props = {
   puntos: { id: string; punto: Punto; etiqueta: string; detalle?: string; tono?: 'mejora' | 'peor' | 'neutro' | 'salud' | 'colegio'; accion?: string }[]
   seleccion: string[]
@@ -24,15 +31,19 @@ type Props = {
   onClicMapa: (p: Punto) => void
   vista?: Vista
   centro?: Punto
+  capas?: Capas
   formas?: (Forma & { rotulo: string })[] // Prismas esquemáticos (no el edificio real) con su rótulo.
 }
 
-export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro, formas }: Props) {
+export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro, formas, capas }: Props) {
   const caja = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapaLibre | null>(null)
   const [fallo, setFallo] = useState(false)
   const [cargado, setCargado] = useState(false)
   const abierto = useRef<Popup | null>(null)
+  const tiene = (k: Clave) => (k === 'metro' ? !!capas?.metro?.lineas.length : !!capas?.[k]?.length)
+  const disponibles = (Object.keys(ROTULOS) as Clave[]).filter(tiene)
+  const [encendidas, setEncendidas] = useState<Record<Clave, boolean>>({ metro: true, colegios: false, salud: false })
   const acciones = useRef({ onElegir, onClicMapa })
   acciones.current = { onElegir, onClicMapa }
 
@@ -54,6 +65,34 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     const c = centro ?? CENTRO_RM
     mapa.current?.flyTo({ center: [c.lon, c.lat], ...camara(vista, !!centro) })
   }, [vista, centro?.lat, centro?.lon])
+
+  // Las capas se crean una vez, apagadas salvo el Metro; después solo se muestran u ocultan.
+  useEffect(() => {
+    const m = mapa.current
+    if (!m || !cargado || !capas) return
+    const antes = 'formas' // las formas 3D van encima si existen
+    const bajo = m.getLayer(antes) ? antes : undefined
+    const visible = (k: Clave) => (encendidas[k] ? 'visible' : 'none')
+    if (capas.metro?.lineas.length && !m.getSource('metro-lineas')) {
+      m.addSource('metro-lineas', { type: 'geojson', data: { type: 'FeatureCollection', features: capas.metro.lineas.map(l => ({ type: 'Feature', properties: { color: l.color, id: l.id }, geometry: { type: 'MultiLineString', coordinates: l.segmentos } })) } })
+      m.addSource('metro-estaciones', { type: 'geojson', data: capaPuntos(capas.metro.estaciones.map(e => ({ lat: e.lat, lon: e.lon, color: e.color, linea: e.linea }))) })
+      m.addLayer({ id: 'metro-lineas', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5] } }, bajo)
+      m.addLayer({ id: 'metro-estaciones', type: 'circle', source: 'metro-estaciones', minzoom: 11, layout: { visibility: visible('metro') }, paint: { 'circle-color': '#fff', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 2.5, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 15, 6] } }, bajo)
+    }
+    for (const k of ['colegios', 'salud'] as const) {
+      const lista = capas[k]
+      if (!lista?.length || m.getSource(k)) continue
+      m.addSource(k, { type: 'geojson', data: capaPuntos(lista) })
+      m.addLayer({ id: k, type: 'circle', source: k, minzoom: 12, layout: { visibility: visible(k) }, paint: { 'circle-color': COLORES[k], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 16, 6], 'circle-opacity': 0.9 } }, bajo)
+    }
+  }, [cargado, capas])
+
+  useEffect(() => {
+    const m = mapa.current
+    if (!m || !cargado) return
+    const poner = (id: string, k: Clave) => { if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', encendidas[k] ? 'visible' : 'none') }
+    poner('metro-lineas', 'metro'); poner('metro-estaciones', 'metro'); poner('colegios', 'colegios'); poner('salud', 'salud')
+  }, [cargado, encendidas])
 
   const clave = JSON.stringify(formas ?? [])
   useEffect(() => {
@@ -137,6 +176,18 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     <div className="mapa-caja">
       <div ref={caja} className="mapa" />
       <button type="button" className="recentrar" onClick={recentrar}>Volver a encuadrar</button>
+      {disponibles.length > 0 && (
+        <fieldset className="capas">
+          <legend>Mostrar en el mapa</legend>
+          {disponibles.map(k => (
+            <label key={k}>
+              <input type="checkbox" checked={encendidas[k]} onChange={e => setEncendidas(c => ({ ...c, [k]: e.target.checked }))} />
+              <span className={`punto-capa ${k}`} aria-hidden="true" />{ROTULOS[k]}
+            </label>
+          ))}
+          {encendidas.colegios || encendidas.salud ? <small>Colegios y salud aparecen al acercarte.</small> : null}
+        </fieldset>
+      )}
     </div>
   )
 }
