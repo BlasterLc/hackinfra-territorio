@@ -1,3 +1,4 @@
+import { URL_MINVU_CONECTA } from '../../../lib/pasos'
 import { useState } from 'react'
 import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
@@ -37,6 +38,7 @@ export default function Postulacion({ ficha, onCambio, consentido, onConsentir }
       <select value={String(p[k] ?? null)} onChange={e => poner({ [k]: e.target.value === 'null' ? null : e.target.value === 'true' })}>
         <option value="null">No sé</option><option value="true">Sí</option><option value="false">No</option>
       </select>
+      {k === 'minvuConecta' && <span className="nota">No es una postulación. <a href={URL_MINVU_CONECTA} target="_blank" rel="noreferrer">Abrir Minvu Conecta</a></span>}
     </label>
   )
   if (!consentido) return <Consentir titulo="Antes de «Para postular»: tus datos son tuyos" texto={CONSENTIMIENTOS.postulacion} boton="Aceptar y continuar" onAceptar={onConsentir} />
