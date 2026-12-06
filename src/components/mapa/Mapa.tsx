@@ -1,8 +1,8 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { Map as MapaLibre, Marker, NavigationControl, setWorkerUrl } from 'maplibre-gl'
+import { Map as MapaLibre, type GeoJSONSource, Marker, NavigationControl, setWorkerUrl } from 'maplibre-gl'
 import urlTrabajador from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
-import { CENTRO_RM, ESTILO_MAPA, camara, limites, type Vista } from '../../../lib/mapa'
+import { CENTRO_RM, ESTILO_MAPA, camara, limites, pilar, type Vista } from '../../../lib/mapa'
 import type { Punto } from '../../../lib/tipos'
 
 setWorkerUrl(urlTrabajador)
@@ -14,19 +14,22 @@ type Props = {
   onClicMapa: (p: Punto) => void
   vista?: Vista
   centro?: Punto
+  pilarEn?: Punto
 }
 
-export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro }: Props) {
+export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro, pilarEn }: Props) {
   const caja = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapaLibre | null>(null)
   const [fallo, setFallo] = useState(false)
+  const [cargado, setCargado] = useState(false)
   const acciones = useRef({ onElegir, onClicMapa })
   acciones.current = { onElegir, onClicMapa }
 
   useEffect(() => {
     try {
       const c = centro ?? CENTRO_RM
-      const m = new MapaLibre({ container: caja.current!, style: ESTILO_MAPA, center: [c.lon, c.lat], ...camara(vista) })
+      const m = new MapaLibre({ container: caja.current!, style: ESTILO_MAPA, center: [c.lon, c.lat], ...camara(vista, !!centro) })
+      m.once('load', () => setCargado(true))
       m.addControl(new NavigationControl({ visualizePitch: true }))
       m.on('click', e => acciones.current.onClicMapa({ lat: e.lngLat.lat, lon: e.lngLat.lng }))
       mapa.current = m
@@ -38,8 +41,18 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
 
   useEffect(() => {
     const c = centro ?? CENTRO_RM
-    mapa.current?.flyTo({ center: [c.lon, c.lat], ...camara(vista) })
+    mapa.current?.flyTo({ center: [c.lon, c.lat], ...camara(vista, !!centro) })
   }, [vista, centro?.lat, centro?.lon])
+
+  useEffect(() => {
+    const m = mapa.current
+    if (!m || !cargado || !pilarEn) return
+    const fuente = m.getSource('pilar') as GeoJSONSource | undefined
+    if (fuente) { fuente.setData(pilar(pilarEn)); return }
+    m.addSource('pilar', { type: 'geojson', data: pilar(pilarEn) })
+    m.addLayer({ id: 'pilar', type: 'fill-extrusion', source: 'pilar',
+      paint: { 'fill-extrusion-color': '#d6336c', 'fill-extrusion-height': 90, 'fill-extrusion-opacity': 0.85 } })
+  }, [cargado, pilarEn?.lat, pilarEn?.lon])
 
   useEffect(() => {
     const m = mapa.current

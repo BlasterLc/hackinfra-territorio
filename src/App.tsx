@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { FAMILIA_EJEMPLO, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
 import { alternarProyecto, cargarFicha, type Paso } from '../lib/estado'
 import type { Ficha, Proyecto } from '../lib/tipos'
+import VistaBarrio from './components/comparar/VistaBarrio'
 import Formulario from './components/formulario/Formulario'
 import ListaProyectos from './components/mapa/ListaProyectos'
 import Mapa from './components/mapa/Mapa'
@@ -76,7 +77,12 @@ export default function App() {
       {paso === 'comparar' && (
         <section>
           <h2>Un día en tu nueva vida</h2>
-          <p>La comparación está en construcción. Proyectos elegidos: {seleccion.length}.</p>
+          {fallo && <p role="alert">No pudimos cargar los proyectos.</p>}
+          {!fallo && !proyectos && <p role="status">Cargando proyectos…</p>}
+          {proyectos && (seleccion.length > 0
+            ? <VistaBarrio proyectos={proyectos.filter(p => seleccion.includes(p.id))} />
+            : <p>Aún no eliges proyectos. <button type="button" onClick={() => setPaso('proyectos')}>Elegir proyectos</button></p>)}
+          <p>Los costos y los tiempos de la comparación están en construcción.</p>
           <button type="button" onClick={() => setPaso('siguiente')}>Qué hago ahora</button>
         </section>
       )}
