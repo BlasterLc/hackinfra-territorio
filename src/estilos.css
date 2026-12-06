@@ -14,3 +14,8 @@ nav button[aria-current='step'] { background: #14201c; color: #fff; border-color
 .marca { width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 3px solid #fff; background: #2f7d5f; box-shadow: 0 1px 4px #0006; }
 .marca.elegida { width: 26px; height: 26px; background: #d6336c; }
 footer { margin-top: 2rem; }
+input, summary { font: inherit; } input:not([type=checkbox]) { padding: .4rem; border: 1px solid #b9c9c2; border-radius: .4rem; }
+fieldset { border: 1px solid #dde7e2; border-radius: .6rem; margin: .8rem 0; display: grid; gap: .5rem; }
+.campo { display: flex; justify-content: space-between; gap: .8rem; align-items: center; margin: .3rem 0; }
+button[aria-pressed='true'] { border-color: #d6336c; box-shadow: 0 0 0 2px #d6336c44; }
+p button { margin-right: .4rem; }

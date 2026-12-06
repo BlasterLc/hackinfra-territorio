@@ -56,12 +56,12 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     return () => marcas.forEach(x => x.remove())
   }, [puntos, seleccion])
 
-  // En 2D, sin un centro pedido, se encuadran todos los puntos (solo cuando cambia el conjunto).
-  const claves = puntos.map(p => p.id).join()
+  // En 2D, sin un centro pedido, se encuadran los puntos que ya existen al abrir el mapa.
+  // No se repite al agregar puntos: moverlo mientras la familia marca lugares desorienta.
   useEffect(() => {
-    const caben = limites(puntos.map(p => p.punto))
+    const caben = puntos.length > 1 ? limites(puntos.map(p => p.punto)) : null
     if (vista === '2d' && !centro && caben) mapa.current?.fitBounds(caben, { padding: 60, maxZoom: 13, duration: 0 })
-  }, [claves])
+  }, [])
 
   if (fallo) return <p role="alert">No pudimos mostrar el mapa en este equipo. La lista sigue funcionando.</p>
   return <div ref={caja} className="mapa" />

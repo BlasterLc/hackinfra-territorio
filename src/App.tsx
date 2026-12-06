@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { FAMILIA_EJEMPLO, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
 import { alternarProyecto, cargarFicha, type Paso } from '../lib/estado'
 import type { Ficha, Proyecto } from '../lib/tipos'
+import Formulario from './components/formulario/Formulario'
 import ListaProyectos from './components/mapa/ListaProyectos'
 import Mapa from './components/mapa/Mapa'
 
@@ -52,8 +53,7 @@ export default function App() {
       {paso === 'ficha' && (
         <section>
           <h2>Mi familia hoy</h2>
-          <p>El formulario está en construcción.</p>
-          <button type="button" onClick={() => setPaso('proyectos')}>Ver proyectos</button>
+          <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} />
         </section>
       )}
 
