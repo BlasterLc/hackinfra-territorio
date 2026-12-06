@@ -1,5 +1,5 @@
 import { FICHA_VACIA } from './ejemplo'
-import type { Ficha } from './tipos'
+import type { Ficha, Proyecto } from './tipos'
 
 export type Paso = 'modo' | 'subsidio' | 'ficha' | 'proyectos' | 'comparar' | 'siguiente' | 'perfil'
 // Subsidio, proyección de vida y, al final, la ficha para el Serviu: así el código ya lleva los proyectos elegidos.
@@ -40,3 +40,10 @@ export function cargarSeleccion(texto: string | null): string[] {
   } catch { /* lo guardado no es legible */ }
   return []
 }
+
+// Los comités DS49 no son oferta abierta: salen de la lista salvo que se pida verlos o ya estén elegidos.
+export const proyectosVisibles = (proyectos: Proyecto[], incluirDS49: boolean, seleccion: string[]): Proyecto[] =>
+  incluirDS49 ? proyectos : proyectos.filter(p => p.programa !== 'DS49' || seleccion.includes(p.id))
+
+export const nombresDS49 = (proyectos: Proyecto[], seleccion: string[]): string[] =>
+  proyectos.filter(p => p.programa === 'DS49' && seleccion.includes(p.id)).map(p => p.nombre)

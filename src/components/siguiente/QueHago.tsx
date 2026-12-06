@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AVISO_DS49 } from '../../../lib/formato'
 import { qrSvg, resumenServiu, urlServiu } from '../../../lib/ficha-serviu'
 import { AVISOS_INFORMATIVOS, agruparValores, marcaPrioridad, pasosSiguientes, valoresDeclarados } from '../../../lib/pasos'
 import { AVISO_PRIORIDAD, evaluarRequisitos } from '../../../lib/requisitos'
@@ -7,7 +8,7 @@ import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
 import Requisitos from './Requisitos'
 
-export default function QueHago({ ficha, seleccion, onSubsidio, onComparar, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; onSubsidio: () => void; onComparar: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
+export default function QueHago({ ficha, seleccion, ds49 = [], onSubsidio, onComparar, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; ds49?: string[]; onSubsidio: () => void; onComparar: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
   const url = urlServiu(location.origin, resumenServiu(ficha, seleccion))
   const [qr, setQr] = useState<string | null>(null)
   const [copiado, setCopiado] = useState('')
@@ -25,6 +26,7 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onComparar, qrCo
       <div><h1>Tu ficha</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
       <div className="columnas ficha-pantalla">
         <div className="ancha">
+          {ds49.length > 0 && <section className="tarjeta aviso" role="note"><p>{AVISO_DS49}</p><p className="nota">Elegiste: {ds49.join(', ')}.</p></section>}
           {prioridad && (
             <section className="tarjeta prioridad f0"><span className="chip marcado">{prioridad.titulo}</span><p>{prioridad.texto}</p>
               <a href={prioridad.url} target="_blank" rel="noreferrer">Ver la resolución</a></section>

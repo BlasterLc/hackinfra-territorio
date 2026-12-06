@@ -75,3 +75,9 @@ test('las barras suman una tercera, «Allá con cambio de colegio», solo cuando
   expect(b[2].tono).toBe('gana')
   expect(b[2].valor).toBe('41 h al mes')
 })
+
+test('la columna de etiquetas de las barras cabe «Allá con cambio» en dos líneas, también en el teléfono', () => {
+  const css = leer('src/estilos.css')
+  expect(css).toMatch(/\.barra \{ display: grid; grid-template-columns: 5\.5rem /)
+  expect(css).toMatch(/@media \(max-width: 40rem\) \{ \.barra \{ grid-template-columns: 5\.5rem /)
+})
