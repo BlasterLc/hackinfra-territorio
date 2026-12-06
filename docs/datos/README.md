@@ -24,6 +24,8 @@ Cifras reales, con fuente y fecha, para el pitch y para el producto. Investigaci
 | [08-serviu-y-minvu.md](08-serviu-y-minvu.md) | La congestión del sistema en cifras, recursos del Serviu y cómo los descongestionamos |
 | [09-subsidios-deficit-rsh-croma.md](09-subsidios-deficit-rsh-croma.md) | Subsidios otorgados y pagados en la RM por programa y año, déficit del Censo 2024 en las 52 comunas y hogares por tramo del RSH |
 | [10-institucional-y-legal-croma.md](10-institucional-y-legal-croma.md) | Atenciones del Serviu RM, dictámenes de Contraloría, ley de datos personales y cifras de Minvu Conecta |
+| [11-comunas-piloto.md](11-comunas-piloto.md) | Cinco comunas con presión alta y poca oferta, y tres recomendadas para un piloto, con la regla y las cifras |
+| [comunas-piloto.csv](comunas-piloto.csv) | Las 52 comunas con déficit, allegados, campamentos y oferta nueva, generado por `comunas_piloto.py` |
 | [cifras.csv](cifras.csv) | Todas las cifras en una tabla, para la app o las láminas |
 | [comunas-rm.csv](comunas-rm.csv) | Tabla por comuna generada por `calculos.py` |
 | [ds19-rm-desde-2023.csv](ds19-rm-desde-2023.csv) | Proyectos DS19 de la RM declarados desde 2023 (capa Minvu) |
