@@ -1,0 +1,58 @@
+{
+  "version": "2026-12-05",
+  "nota": "Parámetros para estimar tiempos de traslado. Ningún valor fue medido en Santiago por nosotros. tipo: dato (fuente publicada tal cual), calculo_nuestro (derivado de fuentes) o supuesto (sin fuente directa). La app debe presentar todo tiempo como estimación.",
+  "formula": "tiempo = distancia_recta × factor_calle / velocidad + espera + transbordos. En transporte público sumar tramos: caminata (× factor caminata) + espera + bus (× factor bus) + caminata.",
+  "factor_calle": {
+    "por_defecto": {"valor": 1.3, "rango": [1.2, 1.5], "tipo": "calculo_nuestro"},
+    "caminata": {"menos_1_km": 1.35, "de_1_a_5_km": 1.3, "rango": [1.2, 1.5], "tipo": "calculo_nuestro"},
+    "auto": {"menos_1_km": 1.4, "de_1_a_5_km": 1.33, "mas_5_km": 1.275, "rango": [1.2, 1.5], "tipo": "calculo_nuestro"},
+    "bus_distancia_en_vehiculo": {"de_1_a_5_km": 1.5, "mas_5_km": 1.4, "rango": [1.3, 2.0], "tipo": "calculo_nuestro"},
+    "metro": {"valor": null, "uso": "usar la distancia real entre estaciones", "tipo": "sin_fuente"}
+  },
+  "caminata_ms": [
+    {"perfil": "nino_4_6", "edad_min": 4, "edad_max": 6, "base": 0.90, "prudente": 0.70, "tipo": "calculo_nuestro"},
+    {"perfil": "nino_7_10", "edad_min": 7, "edad_max": 10, "base": 1.20, "prudente": 0.90, "tipo": "calculo_nuestro"},
+    {"perfil": "nino_11_13", "edad_min": 11, "edad_max": 13, "base": 1.30, "prudente": 1.10, "tipo": "calculo_nuestro"},
+    {"perfil": "adolescente_14_17", "edad_min": 14, "edad_max": 17, "base": 1.30, "prudente": 1.10, "tipo": "calculo_nuestro"},
+    {"perfil": "adulto_18_29", "edad_min": 18, "edad_max": 29, "base": 1.35, "prudente": 1.10, "tipo": "calculo_nuestro"},
+    {"perfil": "adulto_30_49", "edad_min": 30, "edad_max": 49, "base": 1.40, "prudente": 1.10, "tipo": "calculo_nuestro"},
+    {"perfil": "adulto_50_59", "edad_min": 50, "edad_max": 59, "base": 1.37, "prudente": 1.10, "tipo": "calculo_nuestro"},
+    {"perfil": "adulto_60_69", "edad_min": 60, "edad_max": 69, "base": 1.29, "prudente": 1.00, "tipo": "calculo_nuestro"},
+    {"perfil": "mayor_70_79", "edad_min": 70, "edad_max": 79, "base": 1.20, "prudente": 0.90, "tipo": "calculo_nuestro"},
+    {"perfil": "mayor_80_mas", "edad_min": 80, "edad_max": 120, "base": 0.96, "prudente": 0.80, "tipo": "calculo_nuestro"},
+    {"perfil": "mayor_fragil_o_con_baston", "edad_min": null, "edad_max": null, "base": 0.75, "prudente": 0.65, "tipo": "calculo_nuestro"}
+  ],
+  "caminata_ajustes": {
+    "con_coche": {"factor_sobre_adulto": 0.90, "tipo": "calculo_nuestro"},
+    "con_nino_pequeno_de_la_mano": {"factor_sobre_adulto": 0.80, "tipo": "calculo_nuestro"},
+    "grupo_familiar": {"regla": "minimo de las velocidades del grupo × 0.92", "tipo": "calculo_nuestro"}
+  },
+  "caminata_oficial_chile_ms": {"general": 1.1, "ninos_mayores_movilidad_reducida": 0.9, "fuente": "MTT, Manual de Señalización de Tránsito, Cuadro 4-6", "tipo": "dato"},
+  "estandares_acceso_m": {"paradero_max": 400, "cobertura_paradero": 500, "cobertura_metro": 800, "escuela_basica": 1000, "salud_primaria": 1500, "educacion_inicial": 400, "fuente": "SIEDU y CNDU (la tabla resumen del CNDU dice 500 m al paradero y su texto 400 m)", "tipo": "dato"},
+  "limite_legal_urbano_kmh": {"valor": 50, "fuente": "Ley de Tránsito, art. 145, modificado por Ley 21.103", "tipo": "dato"},
+  "vehiculos_kmh": {
+    "bus_red": {"punta_manana": 15.5, "punta_tarde": 16.5, "valle": 17.5, "noche": null, "fuente": "The Clinic 19-03-2026, datos 2025 (noche sin fuente)", "tipo": "dato"},
+    "metro": {"l1": 33.0, "l4": 35.9, "tipo": "calculo_nuestro"},
+    "auto": {"punta_manana": 19.9, "punta_tarde": 17.2, "promedio_dia": 25.1, "autopista": 65.3, "fuente": "TomTom 2025", "tipo": "dato"}
+  },
+  "espera_min": {
+    "bus_medida_en_paradero": 4.15,
+    "metro_promedio_2025": 1.67,
+    "bus_regla": "intervalo / 2 (calculo_nuestro)",
+    "intervalos_bus_min": {"506_punta": [4.7, 9], "506_valle": [8, 12], "F13_punta": [8, 11], "F12_punta": [15, 22.5]},
+    "metro_l1_intervalo_min": {"punta": 1.7, "valle": 2.5},
+    "tipo": "dato"
+  },
+  "transbordo": {"penalidad_min": 15, "tipo": "supuesto", "base": "Madrid, 15,2 a 17,7 min (García-Martínez et al. 2018); no hay medición en Santiago"},
+  "tarifas_clp_2026": {
+    "bus_adulto": 795,
+    "metro_adulto": {"punta": 895, "valle": 815, "bajo": 735},
+    "bus_mas_metro": {"punta": 895, "valle": 815, "bajo": 795},
+    "estudiante_media_y_superior": 260,
+    "estudiante_basica": 0,
+    "adulto_mayor": {"bip": 390, "tam_solo_metro": 260},
+    "tope_mensual_con_qr": 42000,
+    "vigencia": "Res. Ex. 760 MTT, desde 22-02-2026, congeladas hasta 31-12-2026",
+    "tipo": "dato"
+  }
+}
