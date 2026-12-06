@@ -28,3 +28,10 @@ export function filasRanking(orden: { puestos: Puesto[]; sinDato: Puesto[] }, ho
     sinDato: orden.sinDato.map(p => fila(p, null)).filter(enComuna),
   }
 }
+
+// Una línea para encabezar la lista cuando se ordena por tiempo: nombra el primero, sin decir que «conviene».
+export function mejorOpcion(puestos: FilaRanking[]): string | null {
+  const primero = puestos[0]
+  if (!primero?.cambio?.mejora) return null
+  return `Según tu ficha, ${primero.proyecto.nombre} es el que más baja el tiempo de viaje: ${primero.cambio.texto} (estimado).`
+}

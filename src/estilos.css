@@ -215,3 +215,8 @@ main h1:focus { outline: none; }
 .marca.salud { background: #2f6f9f; border-color: #fff; } .marca.colegio { background: #6b8f3c; border-color: #fff; }
 .leyenda { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; vertical-align: -1px; }
 .leyenda.salud { background: #2f6f9f; } .leyenda.colegio { background: #6b8f3c; }
+
+.detalle > summary { font-weight: 700; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.detalle[open] > summary { margin-bottom: .6rem; }
+.detalle > h2 { margin-top: 1.2rem; font-size: 1.15rem; }
+.mejor-opcion { margin: 0; padding: .7rem .9rem; border-left: 4px solid var(--ambar); background: var(--blanco); border-radius: 0 6px 6px 0; font-weight: 600; }

@@ -28,6 +28,7 @@ const recorridos = (r: string[] | null | undefined) => (r === undefined ? 'Consu
 
 export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, onProyectos, onSiguiente }: Props) {
   const [activo, setActivo] = useState(seleccion[0])
+  const [verBarrio, setVerBarrio] = useState(false)
   const [entornoHoy, setEntornoHoy] = useState<Entorno | null>(null)
   useEffect(() => {
     let vivo = true
@@ -70,49 +71,40 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         <button type="button" onClick={onProyectos}>Cambiar proyectos</button>
       </div>
 
-      <div className="columnas">
-        <div>
-          <section className="titular">
-            <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
-            <h2><span>{t.destacado}</span> {t.resto}</h2>
-            <p>{t.detalle}</p>
-          </section>
-          <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />
-          {ficha.integrantes.some(i => i.rol === 'estudio' && i.puedeCambiarColegio) && o.proyecto.entorno.colegioCercano && (
-            <p className="nota">Allá se supone que quien puede cambiar de colegio va a {o.proyecto.entorno.colegioCercano.nombre}. No sabemos si tiene matrícula.</p>
-          )}
-        </div>
-        <div className="ancha">
-          <VistaBarrio proyecto={o.proyecto} datos={datos} />
-          <div className="cifras">
-            {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
-          </div>
-        </div>
-      </div>
-
-      <div className="columnas">
-        <div>
-          <section className="tarjeta">
-            <h2>En simple</h2>
-            <p aria-live="polite">{resumenes[clave] ?? o.plantilla}</p>
-            <label className="campo">Arriendo o dividendo estimado en {o.proyecto.nombre}, al mes ($)
-              <input type="number" min="0" inputMode="numeric" placeholder="no sé todavía" value={ficha.viviendaPorProyecto[o.proyecto.id] ?? ''}
-                onChange={e => onCambio({ ...ficha, viviendaPorProyecto: { ...ficha.viviendaPorProyecto, [o.proyecto.id]: numeroOpcional(e.target.value) } })} />
-            </label>
-            {faltaTodo.length > 0 && <p className="nota">Sin dato todavía: {faltaTodo.join('; ')}.</p>}
-          </section>
-        </div>
-        <div>
-          <section className="tarjeta">
-            <h2>Cómo llegaría {trabajo?.etiqueta}</h2>
-            <div className="dato"><span>Recorrido directo desde hoy</span><span>{recorridos(directoHoy)}</span></div>
-            <div className="dato"><span>Desde {o.proyecto.nombre}</span><span>{recorridos(directoAlla)}</span></div>
-            <p className="nota">Pasan cerca de ambos puntos; confirma el sentido.</p>
-          </section>
-        </div>
-      </div>
-
+      <section className="titular">
+        <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
+        <h2><span>{t.destacado}</span> {t.resto}</h2>
+        <p>{t.detalle}</p>
+      </section>
+      <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />
+      {ficha.integrantes.some(i => i.rol === 'estudio' && i.puedeCambiarColegio) && o.proyecto.entorno.colegioCercano && (
+        <p className="nota">Allá se supone que quien puede cambiar de colegio va a {o.proyecto.entorno.colegioCercano.nombre}. No sabemos si tiene matrícula.</p>
+      )}
       <section className="tarjeta">
+        <h2>En simple</h2>
+        <p aria-live="polite">{resumenes[clave] ?? o.plantilla}</p>
+        <label className="campo">Arriendo o dividendo estimado en {o.proyecto.nombre}, al mes ($)
+          <input type="number" min="0" inputMode="numeric" placeholder="no sé todavía" value={ficha.viviendaPorProyecto[o.proyecto.id] ?? ''}
+            onChange={e => onCambio({ ...ficha, viviendaPorProyecto: { ...ficha.viviendaPorProyecto, [o.proyecto.id]: numeroOpcional(e.target.value) } })} />
+        </label>
+        {faltaTodo.length > 0 && <p className="nota">Sin dato todavía: {faltaTodo.join('; ')}.</p>}
+      </section>
+
+      <details className="tarjeta detalle" onToggle={e => setVerBarrio(e.currentTarget.open)}>
+        <summary>Ver el barrio y el entorno</summary>
+        {verBarrio && <VistaBarrio proyecto={o.proyecto} datos={datos} />}
+        <div className="cifras">
+          {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
+        </div>
+      </details>
+
+      <details className="tarjeta detalle">
+        <summary>Ver cómo llegaría, la tabla y las fuentes</summary>
+        <h2>Cómo llegaría {trabajo?.etiqueta}</h2>
+        <div className="dato"><span>Recorrido directo desde hoy</span><span>{recorridos(directoHoy)}</span></div>
+        <div className="dato"><span>Desde {o.proyecto.nombre}</span><span>{recorridos(directoAlla)}</span></div>
+        <p className="nota">Pasan cerca de ambos puntos; confirma el sentido.</p>
+
         <h2>Lado a lado</h2>
         <div className="desplaza tabla-ancha">
           <table>
@@ -138,14 +130,14 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
           ))}
         </div>
         <p className="nota">*No significa sin riesgo.{hoy.entorno?.fueraDeRed || o.escenario.entorno?.fueraDeRed ? ' Sin paradero Red a 800 m no estimamos costo ni horas en transporte; puede haber otro transporte.' : ''}</p>
-      </section>
 
-      {datos.fuentes && (
-        <section className="tarjeta">
-          <h2>De dónde sale cada dato</h2>
-          <ul className="nota">{Object.entries(datos.fuentes).map(([k, f]) => <li key={k}><a href={f.url} target="_blank" rel="noreferrer">{f.nombre}</a>, consultado el {f.consultado}</li>)}</ul>
-        </section>
-      )}
+        {datos.fuentes && (
+          <>
+            <h2>De dónde sale cada dato</h2>
+            <ul className="nota">{Object.entries(datos.fuentes).map(([k, f]) => <li key={k}><a href={f.url} target="_blank" rel="noreferrer">{f.nombre}</a>, consultado el {f.consultado}</li>)}</ul>
+          </>
+        )}
+      </details>
       <button type="button" className="principal ancho" onClick={onSiguiente}>← Volver a tu ficha</button>
       <p className="nota">{notaTiempos(!!datos.red)}</p>
     </>

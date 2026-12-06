@@ -6,7 +6,7 @@ import { escenario } from '../../../lib/calculos'
 import { MAXIMO_PROYECTOS, filtrarPorComuna } from '../../../lib/estado'
 import { tonoDe } from '../../../lib/mapa'
 import { ordenarProyectos, type Criterio } from '../../../lib/orden'
-import { filasRanking, type FilaRanking } from '../../../lib/ranking-vista'
+import { filasRanking, mejorOpcion, type FilaRanking } from '../../../lib/ranking-vista'
 import type { Entorno, Ficha, Proyecto } from '../../../lib/tipos'
 import { faltantesMinimos } from '../../../lib/validar-ficha'
 import Mapa from '../mapa/MapaLazy'
@@ -67,7 +67,16 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
           <button type="button" aria-pressed={criterio === null} onClick={() => setCriterio(null)}>Sin ordenar</button>
         </div>
       ) : <p className="fila">Para ordenarlos según tu familia, <button type="button" onClick={onFicha}>completa tu ficha</button></p>}
-      {criterio && completa && <p className="nota">{notaTiempos(!!datos.red)}{criterio === 'costo' ? ' Con la tarifa de transporte, muchos proyectos empatan en gasto.' : ''} El orden no dice cuál te conviene.</p>}
+      {criterio === 'horas' && ranking && mejorOpcion(ranking.puestos) && <p className="mejor-opcion">{mejorOpcion(ranking.puestos)}</p>}
+      {criterio && completa && (
+        <>
+          <p className="nota">Valores estimados. El orden no dice cuál te conviene.{criterio === 'costo' ? ' Con la tarifa de transporte, muchos proyectos empatan en gasto.' : ''}</p>
+          <details>
+            <summary>Cómo se calculan los tiempos</summary>
+            <p className="nota">{notaTiempos(!!datos.red)}</p>
+          </details>
+        </>
+      )}
 
       <div className="columnas">
         <div className="ancha">
