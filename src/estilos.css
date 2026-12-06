@@ -251,3 +251,9 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 .agr-barra { height: .5rem; background: var(--gris); border-radius: 4px; margin-top: .25rem; }
 .agr-barra span { display: block; height: 100%; border-radius: 4px; }
 .agr-barra .gana { background: var(--gana); } .agr-barra .pierde { background: var(--pierde); }
+
+.faq { border-top: 1px solid var(--linea); padding-top: 1rem; margin-top: 1rem; }
+.faq h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.faq details { border-bottom: 1px solid var(--linea); }
+.faq summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.faq p { margin: 0 0 .75rem; color: var(--suave); }

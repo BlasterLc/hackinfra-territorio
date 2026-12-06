@@ -1,3 +1,4 @@
+import Preguntas from './Preguntas'
 import { COMUNAS_RM, pesos } from '../../../lib/formato'
 
 type Props = { conteo: { proyectos: number; viviendas: number; ds49: number; comunas: number } | null; onEjemplo: () => void; onEmpezar: () => void; onAgregado: () => void }
@@ -24,7 +25,7 @@ export default function Inicio({ conteo, onEjemplo, onEmpezar, onAgregado }: Pro
       </ol>
       <p className="nota">
         {conteo && `${conteo.proyectos} proyectos de vivienda con subsidio en la Región Metropolitana, ${viviendas} viviendas declaradas. `}
-        Datos de Minvu, Minsal, Mineduc y Red Movilidad, con enlace y fecha. Subsidios sin aplicar: presentación del Minvu ante la Cámara, 15-sep-2026 (<a href="https://www.camara.cl/cms/?p=99441" target="_blank" rel="noreferrer">ver fuente</a>). No dice si calificas ni si hay cupo, y no pide RUT ni ClaveÚnica.
+        Datos de Minvu, Minsal, Mineduc y Red Movilidad, con enlace y fecha. Subsidios sin aplicar: presentación del Minvu ante la Cámara, 15-sep-2026 (<a href="https://www.camara.cl/cms/?p=99441" target="_blank" rel="noreferrer">ver fuente</a>).
       </p>
       <figure className="vista-previa" aria-label="Así se ve tu ficha, con una familia de ejemplo">
         <div className="tarjeta">
@@ -36,6 +37,7 @@ export default function Inicio({ conteo, onEjemplo, onEmpezar, onAgregado }: Pro
         </div>
         <figcaption className="nota">Ilustración con datos ficticios. Cada requisito lleva su fuente, y el Serviu confirma todo.</figcaption>
       </figure>
+      <Preguntas />
     </div>
   )
 }
