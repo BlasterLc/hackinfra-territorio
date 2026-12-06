@@ -15,7 +15,7 @@ export function Logo() {
         <circle cx="43" cy="24" r="14" fill="url(#marca-sol)" />
         <circle cx="43" cy="24" r="14" fill="#FFFFFF" clipPath="url(#marca-puerta)" />
       </svg>
-      <span>Llave en mano<span className="logo-sub">Dónde usar tu subsidio</span></span>
+      <span>Llave en mano</span>
     </span>
   )
 }
