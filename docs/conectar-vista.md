@@ -35,10 +35,15 @@ const { hoy, opciones } = comparar(ficha, seleccion, datos, entornoHoy)   // lib
 | `agregar_integrante` | `rol` (`trabajo` o `estudio`), `medio` (`auto` o `transporte`), `diasSemana`, `horaEntrada`, `horaSalida`, `puedeCambiarColegio` |
 | `fijar_lugar` | `quien` (`hogar` o id del integrante), `nombre`, `lat`, `lon` |
 | `fijar_gasto` | `viviendaActual`, `otros` |
-| `fijar_postulacion` | `tramoRSH`, `ahorroUF`, `subsidioSinAplicar` |
 
 Instrucciones del agente: español de Chile sin voseo; no pedir RUT, ClaveÚnica, nombres ni
 dirección; no decir «calificas», «hay cupo» ni «te alcanza».
+
+**Los datos de postulación no pasan por el agente** (tramo, ahorro, subsidio, cédula, ClaveÚnica, Minvu Conecta): se completan solo en el formulario. El agente no tiene la herramienta `fijar_postulacion` y su instrucción prohíbe pedirlos. `lib/ficha.ts` aún la implementa, sin uso.
+
+## Consentimientos
+
+`lib/consentimiento.ts` y `lib/textos-datos.ts`. Tres consentimientos separados, sin marcar, guardados con fecha en el navegador: datos de postulación (antes de «Para postular»), enlace y QR (antes de generarlo) y voz y chat (antes de empezar). Si cambia un texto, subir `VERSION_TEXTO`. «Tus datos» (pie de toda pantalla) explica qué se guarda y qué sale, y permite retirar cada uno y borrar todo.
 
 ## Textos obligatorios en pantalla
 

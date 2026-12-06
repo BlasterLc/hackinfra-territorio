@@ -1,10 +1,10 @@
 import { redactar, resumenPlantilla } from '../../lib/resumen'
-import type { Escenario } from '../../lib/tipos'
+import type { EscenarioMinimo } from '../../lib/tipos'
 import type { Ruta } from '../env'
 
 const cifra = (v: unknown) => v === null || (typeof v === 'number' && Number.isFinite(v))
-function escenarioValido(v: unknown): v is Escenario {
-  const e = v as Partial<Escenario> | null
+function escenarioValido(v: unknown): v is EscenarioMinimo {
+  const e = v as Partial<EscenarioMinimo> | null
   return !!e && typeof e === 'object' && typeof e.nombre === 'string' && e.nombre.length <= 80 && cifra(e.costoMoverseMes) && cifra(e.horasMes)
 }
 

@@ -5,11 +5,13 @@ import { agregarMensaje, contextoFicha, crearHerramientas, resumenFicha, type Me
 import type { Candidato } from '../../../lib/lugares'
 import type { PropsEntrada } from '../../../lib/tipos'
 import { faltantesMinimos } from '../../../lib/validar-ficha'
+import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
+import Consentir from '../datos/Consentir'
 import Mapa from '../mapa/Mapa'
 
-type Props = PropsEntrada & { modo: 'voz' | 'chat'; onFormulario: () => void }
+type Props = PropsEntrada & { modo: 'voz' | 'chat'; onFormulario: () => void; consentido: boolean; onConsentir: () => void }
 
-function Panel({ modo, ficha, onCambio, onConfirmar, onFormulario }: Props) {
+function Panel({ modo, ficha, onCambio, onConfirmar, onFormulario, consentido, onConsentir }: Props) {
   const actual = useRef(ficha)
   actual.current = ficha
   const [mensajes, setMensajes] = useState<Mensaje[]>([])
@@ -71,7 +73,9 @@ function Panel({ modo, ficha, onCambio, onConfirmar, onFormulario }: Props) {
         <section className="tarjeta">
           <h2>{modo === 'voz' ? 'Cuéntanos hablando' : 'Cuéntanos chateando'}</h2>
           <p className="nota">{modo === 'voz' ? 'El audio pasa por ElevenLabs.' : 'Lo que escribes pasa por ElevenLabs.'} No digas RUT, nombres ni tu dirección.</p>
-          {conectado ? (
+          {!consentido ? (
+            <Consentir titulo="Antes de empezar" texto={CONSENTIMIENTOS.voz} boton="Aceptar y continuar" onAceptar={onConsentir} />
+          ) : conectado ? (
             <div className="fila">
               <span className="chip cumple" role="status">{modo === 'chat' ? 'Conectado' : c.isSpeaking ? 'Hablando…' : 'Te escucho'}</span>
               <button type="button" onClick={() => c.endSession()}>Terminar</button>

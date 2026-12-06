@@ -4,7 +4,7 @@ import { entornoBasico } from './entorno'
 import type { Candidato } from './lugares'
 import { prepararRed, type RedCruda } from './red'
 import { resumenPlantilla } from './resumen'
-import type { Entorno, Escenario, Punto } from './tipos'
+import type { Entorno, EscenarioMinimo, Escenario, Punto } from './tipos'
 
 // Los datos estáticos sí lanzan: sin ellos no hay app y la vista debe avisarlo.
 export async function cargarDatos(fetcher: typeof fetch = fetch): Promise<Datos> {
@@ -37,8 +37,10 @@ export async function buscarLugaresApi(q: string, fetcher: typeof fetch = fetch)
 }
 
 export async function pedirResumen(hoy: Escenario, otro: Escenario, fetcher: typeof fetch = fetch): Promise<{ texto: string; origen: 'modelo' | 'plantilla' }> {
+  // Solo lo que el texto necesita: horarios, lugares y entorno no salen de este equipo.
+  const minimo = (e: Escenario): EscenarioMinimo => ({ nombre: e.nombre, costoMoverseMes: e.costoMoverseMes, horasMes: e.horasMes })
   const r = await pedir<{ texto: string; origen: 'modelo' | 'plantilla' }>('/api/resumen', fetcher,
-    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hoy, otro }) })
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hoy: minimo(hoy), otro: minimo(otro) }) })
   return r ?? { texto: resumenPlantilla(hoy, otro), origen: 'plantilla' }
 }
 

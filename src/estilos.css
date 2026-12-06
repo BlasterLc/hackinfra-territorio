@@ -1,8 +1,8 @@
 :root {
   --fondo: #f2f4ef; --tinta: #14211c; --suave: #4c5c55; --linea: #d5ddd6; --blanco: #fff;
   --pino: #10392f; --lima: #d7ee7a; --frambuesa: #c2255c; --gris: #e6ece6;
-  --titulos: 'Sora', system-ui, sans-serif;
-  font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.45; color: var(--tinta); background: var(--fondo);
+  --titulos: 'Sora Variable', 'Sora', system-ui, sans-serif;
+  font-family: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif; line-height: 1.45; color: var(--tinta); background: var(--fondo);
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -123,3 +123,6 @@ summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block;
   table { min-width: 30rem; }
 }
 @media print { .cabecera, .no-imprimir, footer { display: none; } }
+
+.consentir ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+footer details { margin-bottom: .75rem; } footer h3 { font-size: .95rem; margin: .75rem 0 .25rem; } footer ul { margin: 0; padding-left: 1.2rem; }

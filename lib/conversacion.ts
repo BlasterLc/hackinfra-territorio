@@ -11,6 +11,7 @@ export const agregarMensaje = (lista: Mensaje[], m: Mensaje): Mensaje[] => {
   return ultimo && ultimo.de === m.de && ultimo.texto === m.texto ? lista : [...lista, m]
 }
 
+// Los datos de postulación no están aquí a propósito: se completan solo en el formulario y no pasan por el agente.
 // La ficha se lee y escribe por funciones: el agente puede llamar varias herramientas antes de que la pantalla se redibuje.
 export function crearHerramientas(leer: () => Ficha, escribir: (f: Ficha) => void,
   buscar: (texto: string) => Promise<Candidato[]>, mostrar: (c: Candidato[]) => void) {
@@ -29,7 +30,6 @@ export function crearHerramientas(leer: () => Ficha, escribir: (f: Ficha) => voi
     agregar_integrante: aplicar('agregar_integrante'),
     fijar_lugar: (args: Record<string, unknown>) => { const m = aplicar('fijar_lugar')(args); mostrar([]); return m },
     fijar_gasto: aplicar('fijar_gasto'),
-    fijar_postulacion: aplicar('fijar_postulacion'),
   }
 }
 

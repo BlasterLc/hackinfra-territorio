@@ -22,10 +22,8 @@ test('las herramientas seguidas se acumulan en la misma ficha', async () => {
   expect(await m.t.agregar_integrante({ rol: 'trabajo' })).toContain('adulto-1')
   await m.t.fijar_lugar({ quien: 'adulto-1', nombre: 'Metro Pajaritos', lat: -33.45, lon: -70.71 })
   await m.t.fijar_gasto({ viviendaActual: 250000 })
-  await m.t.fijar_postulacion({ subsidioSinAplicar: true })
   expect(m.ficha().integrantes[0].destinoNombre).toBe('Metro Pajaritos')
   expect(m.ficha().gastos.viviendaActual).toBe(250000)
-  expect(m.ficha().postulacion.subsidioSinAplicar).toBe(true)
 })
 
 test('un dato inválido no cambia la ficha y el agente recibe el motivo', async () => {

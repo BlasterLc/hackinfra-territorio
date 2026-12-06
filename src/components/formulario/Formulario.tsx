@@ -15,7 +15,7 @@ function Monto({ nombre, valor, onValor }: { nombre: string; valor: number | nul
   )
 }
 
-export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: PropsEntrada & { onBorrar: () => void }) {
+export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar, consentido, onConsentir }: PropsEntrada & { onBorrar: () => void; consentido: boolean; onConsentir: () => void }) {
   const [marcando, setMarcando] = useState<string>('hogar')
   const faltan = faltantesMinimos(ficha)
   const mapaRef = useRef<HTMLDivElement>(null)
@@ -89,7 +89,7 @@ export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: P
             onValor={n => onCambio({ ...ficha, gastos: { ...ficha.gastos, rendimientoKmL: n || null } })} />}
         </details>
 
-        <Postulacion ficha={ficha} onCambio={onCambio} />
+        <Postulacion ficha={ficha} onCambio={onCambio} consentido={consentido} onConsentir={onConsentir} />
 
         {faltan.length > 0 && <p role="status">Falta: {faltan.join(', ')}.</p>}
         <button type="button" className="principal ancho" disabled={faltan.length > 0} onClick={onConfirmar}>Confirmar y ver proyectos →</button>

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { cargarDatos } from '../lib/cliente'
+import { cargarDatos, pedirResumen } from '../lib/cliente'
 import { comparar } from '../lib/comparar'
 import { lineaDelDia, rangoDelDia } from '../lib/dia'
 import { entornoBasico } from '../lib/entorno'
@@ -104,4 +104,10 @@ test('la red se carga aparte: si falla, la app sigue con la estimación en líne
   expect(sinRed.red).toBeUndefined()
   const conRed = await cargarDatos((async (u: string) => json(u.endsWith('red.json') ? { s: [], p: [] } : [])) as typeof fetch)
   expect(conRed.red).toBeDefined()
+})
+
+test('al modelo solo viajan el nombre, el costo y las horas, nunca horarios ni entorno', async () => {
+  let cuerpo: Record<string, Record<string, unknown>> = {}
+  await pedirResumen(r.hoy, r.opciones[0].escenario, (async (_u: string, init: RequestInit) => { cuerpo = JSON.parse(String(init.body)); return Response.json({ texto: 'x', origen: 'plantilla' }) }) as unknown as typeof fetch)
+  for (const e of [cuerpo.hoy, cuerpo.otro]) expect(Object.keys(e).sort()).toEqual(['costoMoverseMes', 'horasMes', 'nombre'])
 })

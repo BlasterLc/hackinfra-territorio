@@ -1,0 +1,25 @@
+import type { Consentimiento, Cual } from '../../../lib/consentimiento'
+import { TUS_DATOS } from '../../../lib/textos-datos'
+
+const NOMBRES: Record<Cual, string> = { postulacion: 'Datos de postulación en este dispositivo', qr: 'Enlace y código QR para el Serviu', voz: 'Voz y chat con ElevenLabs' }
+
+export default function TusDatos({ consentimiento, onRetirar, onBorrar }: { consentimiento: Consentimiento; onRetirar: (c: Cual) => void; onBorrar: () => void }) {
+  const dados = (Object.keys(NOMBRES) as Cual[]).filter(c => consentimiento[c])
+  return (
+    <footer className="no-imprimir">
+      <details>
+        <summary>Tus datos</summary>
+        {TUS_DATOS.map(s => <div key={s.titulo}><h3>{s.titulo}</h3><ul>{s.puntos.map(p => <li key={p}>{p}</li>)}</ul></div>)}
+        <h3>Tus consentimientos</h3>
+        {dados.length === 0 ? <p>No has aceptado ninguno.</p> : (
+          <ul>{dados.map(c => (
+            <li key={c}>{NOMBRES[c]}, aceptado el {new Date(consentimiento[c]!).toLocaleDateString('es-CL')}{' '}
+              <button type="button" onClick={() => onRetirar(c)}>Retirar</button></li>
+          ))}</ul>
+        )}
+        <button type="button" onClick={onBorrar}>Borrar mis datos</button>
+      </details>
+      <p>Prototipo. No dice si calificas ni si hay cupo.</p>
+    </footer>
+  )
+}

@@ -80,7 +80,7 @@ export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno |
   }
 }
 
-export function diferenciaAnual(hoy: Escenario, otro: Escenario): { horas: number; jornadas: number; clp: number | null } | null {
+export function diferenciaAnual(hoy: Pick<Escenario, 'horasMes' | 'costoMoverseMes'>, otro: Pick<Escenario, 'horasMes' | 'costoMoverseMes'>): { horas: number; jornadas: number; clp: number | null } | null {
   if (hoy.horasMes === null || otro.horasMes === null) return null
   const horas = Math.round(((otro.horasMes - hoy.horasMes) / CONFIG.SEMANAS_MES) * CONFIG.SEMANAS_ANIO)
   const clp = hoy.costoMoverseMes === null || otro.costoMoverseMes === null ? null : Math.round((otro.costoMoverseMes - hoy.costoMoverseMes) * 12)

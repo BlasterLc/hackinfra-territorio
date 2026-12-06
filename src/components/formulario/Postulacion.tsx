@@ -1,9 +1,11 @@
+import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
+import Consentir from '../datos/Consentir'
 import type { Ficha, TipoSubsidio } from '../../../lib/tipos'
 import { NOMBRE_SUBSIDIO } from '../../../lib/pasos'
 import { numeroOpcional } from '../../../lib/validar-ficha'
 
 type P = Ficha['postulacion']
-type Props = { ficha: Ficha; onCambio: (f: Ficha) => void }
+type Props = { ficha: Ficha; onCambio: (f: Ficha) => void; consentido: boolean; onConsentir: () => void }
 
 const SINO: [keyof P, string][] = [
   ['subsidioSinAplicar', '¿Tienen un subsidio sin aplicar?'],
@@ -15,7 +17,7 @@ const SINO: [keyof P, string][] = [
 ]
 
 // Todo es opcional y declarado: «No sé» deja el dato vacío, nunca cero.
-export default function Postulacion({ ficha, onCambio }: Props) {
+export default function Postulacion({ ficha, onCambio, consentido, onConsentir }: Props) {
   const p = ficha.postulacion
   const poner = (parte: Partial<P>) => onCambio({ ...ficha, postulacion: { ...p, ...parte } })
   const numero = (k: 'tramoRSH' | 'ahorroUF' | 'ahorroAcreditadoUF', nombre: string) => (
@@ -23,6 +25,7 @@ export default function Postulacion({ ficha, onCambio }: Props) {
       <input type="number" min="0" inputMode="decimal" placeholder="no sé todavía" value={p[k] ?? ''} onChange={e => poner({ [k]: numeroOpcional(e.target.value) })} />
     </label>
   )
+  if (!consentido) return <Consentir titulo="Antes de «Para postular»: tus datos son tuyos" texto={CONSENTIMIENTOS.postulacion} boton="Aceptar y continuar" onAceptar={onConsentir} />
   return (
     <details className="tarjeta">
       <summary>Para postular (opcional)</summary>

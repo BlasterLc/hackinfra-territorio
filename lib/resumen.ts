@@ -1,10 +1,10 @@
 import { diferenciaAnual } from './calculos'
 import { fraseAnual, pesos } from './formato'
-import type { Escenario } from './tipos'
+import type { EscenarioMinimo } from './tipos'
 
-const horas = (e: Escenario) => (e.horasMes === null ? 'sin dato' : `${Math.round(e.horasMes)} horas al mes`)
+const horas = (e: EscenarioMinimo) => (e.horasMes === null ? 'sin dato' : `${Math.round(e.horasMes)} horas al mes`)
 
-export function resumenPlantilla(hoy: Escenario, otro: Escenario): string {
+export function resumenPlantilla(hoy: EscenarioMinimo, otro: EscenarioMinimo): string {
   return `Hoy, moverse cuesta ${pesos(hoy.costoMoverseMes)} al mes y toma ${horas(hoy)}. `
     + `En ${otro.nombre}: moverse cuesta ${pesos(otro.costoMoverseMes)} al mes y toma ${horas(otro)}. `
     + `Diferencia estimada: ${fraseAnual(diferenciaAnual(hoy, otro))}.`

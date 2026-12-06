@@ -4,7 +4,9 @@ import type { Datos } from '../lib/comparar'
 import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
 import { hayAlgoPropio } from '../lib/perfil'
 import { alternarProyecto, cargarFicha, cargarSeleccion, type Paso } from '../lib/estado'
+import { aceptar, cargarConsentimiento, conConsentimiento, retirar, SIN_CONSENTIMIENTO, type Cual } from '../lib/consentimiento'
 import type { Ficha } from '../lib/tipos'
+import TusDatos from './components/datos/TusDatos'
 import Comparar from './components/comparar/Comparar'
 import Cabecera from './components/comun/Cabecera'
 import Formulario from './components/formulario/Formulario'
@@ -24,6 +26,7 @@ export default function App() {
   const [paso, setPaso] = useState<Paso>('modo')
   const [ficha, setFicha] = useState<Ficha>(() => cargarFicha(localStorage.getItem('ficha')))
   const [seleccion, setSeleccion] = useState<string[]>(() => cargarSeleccion(localStorage.getItem('proyectos')))
+  const [consentimiento, setConsentimiento] = useState(() => cargarConsentimiento(localStorage.getItem('consentimiento')))
   const [datos, setDatos] = useState<Datos | null>(null)
   const [fallo, setFallo] = useState(false)
   const esServiu = location.pathname === '/serviu'
@@ -31,6 +34,7 @@ export default function App() {
   // La página del Serviu no toca la ficha guardada en ese equipo.
   useEffect(() => { if (!esServiu) localStorage.setItem('ficha', JSON.stringify(ficha)) }, [ficha])
   useEffect(() => { if (!esServiu) localStorage.setItem('proyectos', JSON.stringify(seleccion)) }, [seleccion])
+  useEffect(() => { if (!esServiu) localStorage.setItem('consentimiento', JSON.stringify(consentimiento)) }, [consentimiento])
   useEffect(() => { cargarDatos().then(setDatos).catch(() => setFallo(true)) }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [paso])
 
@@ -43,8 +47,15 @@ export default function App() {
   }
   const borrar = () => {
     if (!window.confirm('Se borran tu ficha y tus proyectos elegidos de este navegador. ¿Continuar?')) return
-    setFicha(FICHA_VACIA); setSeleccion([]); setModo('formulario'); setPaso('ficha')
+    setFicha(FICHA_VACIA); setSeleccion([]); setConsentimiento(SIN_CONSENTIMIENTO); setModo('formulario'); setPaso('ficha')
   }
+  const consentir = (c: Cual) => setConsentimiento(x => aceptar(x, c, new Date()))
+  const retirarConsentimiento = (c: Cual) => {
+    setConsentimiento(x => retirar(x, c))
+    if (c === 'postulacion') setFicha(f => ({ ...f, postulacion: FICHA_VACIA.postulacion }))
+  }
+  // Los datos de postulación solo cuentan con consentimiento.
+  const fichaVista = conConsentimiento(ficha, consentimiento)
   const espera = fallo ? <p role="alert">No pudimos cargar los datos. Recarga la página.</p> : <p role="status">Cargando datos…</p>
 
   return (
@@ -59,9 +70,9 @@ export default function App() {
             <div className="fila" role="group" aria-label="Cómo quieres contarlo">
               {MODOS.map(([id, nombre]) => <button key={id} type="button" aria-pressed={modo === id} onClick={() => setModo(id)}>{nombre}</button>)}
             </div>
-            {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onBorrar={borrar} /> : (
+            {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onBorrar={borrar} consentido={!!consentimiento.postulacion} onConsentir={() => consentir('postulacion')} /> : (
               <Suspense fallback={<p role="status">Cargando…</p>}>
-                <Conversacion modo={modo} ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onFormulario={() => setModo('formulario')} />
+                <Conversacion modo={modo} consentido={!!consentimiento.voz} onConsentir={() => consentir('voz')} ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onFormulario={() => setModo('formulario')} />
               </Suspense>
             )}
           </>
@@ -78,13 +89,13 @@ export default function App() {
         ))}
 
         {paso === 'perfil' && (!datos ? espera : (
-          <Perfil datos={datos} ficha={ficha} seleccion={seleccion} onFicha={() => setPaso('ficha')} onProyectos={() => setPaso('proyectos')}
+          <Perfil datos={datos} ficha={fichaVista} seleccion={seleccion} onFicha={() => setPaso('ficha')} onProyectos={() => setPaso('proyectos')}
             onComparar={() => setPaso('comparar')} onSiguiente={() => setPaso('siguiente')} onEjemplo={usarEjemplo} onBorrar={borrar} />
         ))}
 
-        {paso === 'siguiente' && <QueHago ficha={ficha} seleccion={seleccion} onFicha={() => setPaso('ficha')} />}
+        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onFicha={() => setPaso('ficha')} />}
       </main>
-      <footer>Prototipo. No dice si calificas ni si hay cupo.</footer>
+      <TusDatos consentimiento={consentimiento} onRetirar={retirarConsentimiento} onBorrar={borrar} />
     </>
   )
 }
