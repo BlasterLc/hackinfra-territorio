@@ -5,9 +5,15 @@ const PASOS: [Paso, string][] = [['ficha', 'Mi familia'], ['proyectos', 'Proyect
 export function Logo() {
   return (
     <span className="logo">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-        <path d="M5 24 C5 12 25 20 25 8" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="5" cy="24" r="4" fill="currentColor" /><circle cx="25" cy="8" r="5" fill="#c2255c" />
+      {/* Marca «Umbral». Fondo claro: arco #0A0A0B y cruce blanco, como el de la cabecera. */}
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="marca-sol" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FF5A2E" /><stop offset="1" stopColor="#FFB21C" /></linearGradient>
+          <clipPath id="marca-puerta"><path d="M8 58V30a16 16 0 0 1 32 0V58Z" /></clipPath>
+        </defs>
+        <path fill="#0A0A0B" d="M8 58V30a16 16 0 0 1 32 0V58Z" />
+        <circle cx="43" cy="24" r="14" fill="url(#marca-sol)" />
+        <circle cx="43" cy="24" r="14" fill="#FFFFFF" clipPath="url(#marca-puerta)" />
       </svg>
       ¿Dónde puedo vivir?
     </span>
