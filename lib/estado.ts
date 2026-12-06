@@ -1,7 +1,8 @@
 import { FICHA_VACIA } from './ejemplo'
 import type { Ficha } from './tipos'
 
-export type Paso = 'modo' | 'ficha' | 'proyectos' | 'comparar' | 'siguiente'
+// Primero el subsidio y la ficha para el Serviu; después la proyección de vida (familia, proyectos, comparar).
+export type Paso = 'modo' | 'subsidio' | 'ficha' | 'familia' | 'proyectos' | 'comparar'
 export const MAXIMO_PROYECTOS = 3
 
 export function alternarProyecto(sel: string[], id: string): string[] {

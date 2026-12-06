@@ -32,3 +32,10 @@ test('con subsidio sin aplicar o tramo hasta 50% el ahorro se revisa', () => {
   expect(estado(con({ tramoRSH: 60, ahorroUF: 0, subsidioSinAplicar: true }), 'ahorro')).toBe('revisar')
   expect(estado(con({ tramoRSH: 40, ahorroUF: 0 }), 'ahorro')).toBe('revisar')
 })
+
+import { A_COMPROBAR, DOCUMENTOS, ETIQUETA_ESTADO } from '../lib/requisitos'
+
+test('documentos y datos a comprobar traen fuente y nunca dicen «calificas»', () => {
+  for (const x of [...DOCUMENTOS, ...A_COMPROBAR]) { expect(x.fuenteUrl).toMatch(/^https:\/\//); expect(x.texto.toLowerCase()).not.toContain('calificas') }
+  expect(Object.keys(ETIQUETA_ESTADO).sort()).toEqual(['cumple', 'falta_dato', 'no_cumple', 'revisar'])
+})

@@ -1,4 +1,4 @@
-# Pitch: ¿Dónde puedo vivir?
+# Pitch: Hogar Ideal
 
 Borrador. Enfoque acordado el 5-dic: **descongestionar y optimizar los sistemas actuales**
 (Minvu, Serviu y municipios) frente al problema habitacional, con las cifras más grandes que

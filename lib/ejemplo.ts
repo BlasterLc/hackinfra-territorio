@@ -26,3 +26,6 @@ export const FAMILIA_EJEMPLO: Ficha = {
 }
 
 export const PROYECTOS_EJEMPLO = ['191127', '191199']
+
+// Datos de postulación ficticios para la demo con la familia de ejemplo.
+export const POSTULACION_EJEMPLO: Ficha['postulacion'] = { tramoRSH: 60, ahorroUF: 60, subsidioSinAplicar: false }

@@ -1,17 +1,8 @@
 import { useState } from 'react'
-import { faltantesMinimos, nuevoIntegrante, numeroOpcional } from '../../../lib/validar-ficha'
+import { faltantesMinimos, nuevoIntegrante } from '../../../lib/validar-ficha'
 import type { Integrante, PropsEntrada, Punto } from '../../../lib/tipos'
+import Monto from '../Monto'
 import Mapa from '../mapa/Mapa'
-
-function Monto({ nombre, valor, onValor }: { nombre: string; valor: number | null; onValor: (n: number | null) => void }) {
-  return (
-    <label className="campo">
-      {nombre}
-      <input type="number" min="0" inputMode="numeric" placeholder="no sé todavía" value={valor ?? ''}
-        onChange={e => onValor(numeroOpcional(e.target.value))} />
-    </label>
-  )
-}
 
 export default function Formulario({ ficha, onCambio, onConfirmar }: PropsEntrada) {
   const [marcando, setMarcando] = useState<string>('hogar')
@@ -89,19 +80,6 @@ export default function Formulario({ ficha, onCambio, onConfirmar }: PropsEntrad
             onValor={n => onCambio({ ...ficha, gastos: { ...ficha.gastos, rendimientoKmL: n || null } })} />
         </details>
 
-        <details>
-          <summary>Datos de postulación (opcional)</summary>
-          <Monto nombre="Tramo del Registro Social de Hogares (%)" valor={ficha.postulacion.tramoRSH}
-            onValor={n => onCambio({ ...ficha, postulacion: { ...ficha.postulacion, tramoRSH: n } })} />
-          <Monto nombre="Ahorro para la vivienda (UF)" valor={ficha.postulacion.ahorroUF}
-            onValor={n => onCambio({ ...ficha, postulacion: { ...ficha.postulacion, ahorroUF: n } })} />
-          <label className="campo">¿Tienen un subsidio sin aplicar?
-            <select value={String(ficha.postulacion.subsidioSinAplicar)}
-              onChange={e => onCambio({ ...ficha, postulacion: { ...ficha.postulacion, subsidioSinAplicar: e.target.value === 'null' ? null : e.target.value === 'true' } })}>
-              <option value="null">No sé</option><option value="true">Sí</option><option value="false">No</option>
-            </select>
-          </label>
-        </details>
 
         {faltan.length > 0 && <p>Falta: {faltan.join(', ')}.</p>}
         <button type="submit" disabled={faltan.length > 0}>Ver proyectos</button>

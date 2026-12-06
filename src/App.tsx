@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
-import { FAMILIA_EJEMPLO, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
+import { FAMILIA_EJEMPLO, POSTULACION_EJEMPLO, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
 import { alternarProyecto, cargarFicha, type Paso } from '../lib/estado'
 import type { Ficha, Proyecto } from '../lib/tipos'
 import VistaBarrio from './components/comparar/VistaBarrio'
+import FichaServiu from './components/ficha/FichaServiu'
 import Formulario from './components/formulario/Formulario'
 import ListaProyectos from './components/mapa/ListaProyectos'
 import Mapa from './components/mapa/Mapa'
+import Subsidio from './components/subsidio/Subsidio'
 
 const PASOS: [Paso, string][] = [
-  ['modo', 'Inicio'], ['ficha', 'Mi familia'], ['proyectos', 'Proyectos'], ['comparar', 'Comparar'], ['siguiente', 'Qué hago ahora'],
+  ['modo', 'Inicio'], ['subsidio', 'Tu subsidio'], ['ficha', 'Tu ficha'],
+  ['familia', 'Tu vida hoy'], ['proyectos', 'Proyectos'], ['comparar', 'Comparar'],
 ]
 
 export default function App() {
@@ -27,12 +30,12 @@ export default function App() {
   }, [])
 
   const elegir = (id: string) => setSeleccion(s => alternarProyecto(s, id))
-  const usarEjemplo = () => { setFicha(FAMILIA_EJEMPLO); setSeleccion(PROYECTOS_EJEMPLO); setPaso('comparar') }
+  const usarEjemplo = () => { setFicha({ ...FAMILIA_EJEMPLO, postulacion: POSTULACION_EJEMPLO }); setSeleccion(PROYECTOS_EJEMPLO); setPaso('subsidio') }
 
   return (
     <main>
-      <h1>¿Dónde puedo vivir?</h1>
-      <nav aria-label="Pasos">
+      <h1>Hogar Ideal</h1>
+      <nav aria-label="Pasos" className="no-imprimir">
         {PASOS.map(([id, nombre]) => (
           <button key={id} type="button" aria-current={paso === id ? 'step' : undefined} onClick={() => setPaso(id)}>{nombre}</button>
         ))}
@@ -40,20 +43,27 @@ export default function App() {
 
       {paso === 'modo' && (
         <section>
-          <p>Compara tu vida hoy con la vida en cada proyecto de vivienda con subsidio.</p>
+          <p>Te ayudamos a encontrar el subsidio que se ajusta a tu familia y a dejar tu ficha lista para el Serviu. Después puedes ver cómo cambiaría tu vida en cada proyecto.</p>
           <h2>¿Cómo quieres contarnos de tu familia?</h2>
           <div className="opciones">
             <button type="button" disabled>Hablando (pronto)</button>
             <button type="button" disabled>Chateando (pronto)</button>
-            <button type="button" onClick={() => setPaso('ficha')}>Formulario</button>
+            <button type="button" onClick={() => setPaso('subsidio')}>Formulario</button>
             <button type="button" onClick={usarEjemplo}>Ver con una familia de ejemplo</button>
           </div>
         </section>
       )}
 
+      {paso === 'subsidio' && <Subsidio ficha={ficha} onCambio={setFicha} onSiguiente={() => setPaso('ficha')} />}
+
       {paso === 'ficha' && (
+        <FichaServiu ficha={ficha} seleccion={seleccion} onAtras={() => setPaso('subsidio')} onSiguiente={() => setPaso('familia')} />
+      )}
+
+      {paso === 'familia' && (
         <section>
-          <h2>Mi familia hoy</h2>
+          <h2>Tu vida hoy</h2>
+          <p>Ahora que tu ficha está lista, cuéntanos cómo te mueves hoy para compararlo con la vida en cada proyecto.</p>
           <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} />
         </section>
       )}
@@ -83,18 +93,11 @@ export default function App() {
             ? <VistaBarrio proyectos={proyectos.filter(p => seleccion.includes(p.id))} />
             : <p>Aún no eliges proyectos. <button type="button" onClick={() => setPaso('proyectos')}>Elegir proyectos</button></p>)}
           <p>Los costos y los tiempos de la comparación están en construcción.</p>
-          <button type="button" onClick={() => setPaso('siguiente')}>Qué hago ahora</button>
+          <button type="button" onClick={() => setPaso('ficha')}>Volver a mi ficha para el Serviu</button>
         </section>
       )}
 
-      {paso === 'siguiente' && (
-        <section>
-          <h2>Qué hago ahora</h2>
-          <p>Los requisitos y la ficha para el Serviu están en construcción.</p>
-        </section>
-      )}
-
-      <footer><small>Prototipo. No dice si calificas ni si hay cupo.</small></footer>
+      <footer className="no-imprimir"><small>Prototipo. No dice si calificas ni si hay cupo.</small></footer>
     </main>
   )
 }
