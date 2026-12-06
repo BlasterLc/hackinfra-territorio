@@ -4,7 +4,7 @@ import { pesos } from '../../../lib/formato'
 type Props = { datos: Datos | null; onEjemplo: () => void; onModo: (m: 'formulario' | 'voz' | 'chat') => void }
 
 const PASITOS = [
-  ['Tu subsidio', 'Tres datos y qué pide el programa, según lo que declaras.'],
+  ['Tu subsidio', 'Tu tramo, ahorro y situación del subsidio, y qué pide el programa.'],
   ['Tu ficha', 'Lo declarado, qué falta y un código QR para el Serviu.'],
   ['Tu vida hoy', 'Dónde viven, quién trabaja o estudia y a qué hora.'],
   ['Proyectos y comparación', 'Hasta 3 proyectos DS19 contra tu día de hoy.'],
@@ -24,7 +24,7 @@ export default function Inicio({ datos, onEjemplo, onModo }: Props) {
         </div>
         <div>
           <h2>Cuéntanos de tu familia</h2>
-          <button type="button" className="modo principal" onClick={() => onModo('formulario')}><strong>Con un formulario</strong><span>Tres datos para empezar.</span></button>
+          <button type="button" className="modo principal" onClick={() => onModo('formulario')}><strong>Con un formulario</strong><span>Tu tramo, ahorro y situación del subsidio.</span></button>
           <button type="button" className="modo" onClick={() => onModo('voz')}><strong>Hablando</strong><span>El audio pasa por ElevenLabs.</span></button>
           <button type="button" className="modo" onClick={() => onModo('chat')}><strong>Chateando</strong><span>El mismo asistente, por escrito.</span></button>
         </div>

@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
 import type { Ficha, TipoSubsidio } from '../../../lib/tipos'
 import { NOMBRE_SUBSIDIO } from '../../../lib/pasos'
-import { numeroOpcional } from '../../../lib/validar-ficha'
+import { filtrarUF, TRAMOS_RSH, ufATexto, ufDeTexto } from '../../../lib/validar-ficha'
 
 type P = Ficha['postulacion']
 type Props = { ficha: Ficha; onCambio: (f: Ficha) => void; consentido: boolean; onConsentir: () => void }
@@ -15,15 +16,22 @@ const SINO: [keyof P, string][] = [
   ['minvuConecta', '¿Están inscritos en Minvu Conecta?'],
 ]
 
-// Todo es opcional y declarado: «No sé» deja el dato vacío, nunca cero.
+function CampoUF({ nombre, valor, onValor }: { nombre: string; valor: number | null | undefined; onValor: (n: number | null) => void }) {
+  const [texto, setTexto] = useState(ufATexto(valor))
+  const [punto, setPunto] = useState(false)
+  return (
+    <label className="campo">{nombre}
+      <input type="text" inputMode="decimal" placeholder="no sé todavía, ej. 12,5" value={texto}
+        onChange={e => { const r = filtrarUF(e.target.value, texto); setTexto(r.texto); setPunto(v => r.punto || (v && r.texto !== "")); onValor(ufDeTexto(r.texto)) }} />
+      {punto && <span className="nota" role="status">Los decimales van con coma (12,5): cambiamos el punto por una coma.</span>}
+    </label>
+  )
+}
+
+// Se piden todas las preguntas para dejar la ficha lo más completa posible; «No sé» deja el dato vacío, nunca cero.
 export default function Postulacion({ ficha, onCambio, consentido, onConsentir }: Props) {
   const p = ficha.postulacion
   const poner = (parte: Partial<P>) => onCambio({ ...ficha, postulacion: { ...p, ...parte } })
-  const numero = (k: 'tramoRSH' | 'ahorroUF' | 'ahorroAcreditadoUF', nombre: string) => (
-    <label className="campo">{nombre}
-      <input type="number" min="0" inputMode="decimal" placeholder="no sé todavía" value={p[k] ?? ''} onChange={e => poner({ [k]: numeroOpcional(e.target.value) })} />
-    </label>
-  )
   const sino = (k: keyof P, texto: string) => (
     <label key={k} className="campo">{texto}
       <select value={String(p[k] ?? null)} onChange={e => poner({ [k]: e.target.value === 'null' ? null : e.target.value === 'true' })}>
@@ -34,22 +42,24 @@ export default function Postulacion({ ficha, onCambio, consentido, onConsentir }
   if (!consentido) return <Consentir titulo="Antes de «Para postular»: tus datos son tuyos" texto={CONSENTIMIENTOS.postulacion} boton="Aceptar y continuar" onAceptar={onConsentir} />
   return (
     <section className="tarjeta">
-      <h2>Tres datos para empezar</h2>
-      <p className="nota">Lo que declares no está verificado. Al Serviu solo viaja el estado de cada requisito, no estos valores.</p>
-      {numero('tramoRSH', 'Tramo del Registro Social de Hogares (%)')}
-      {numero('ahorroUF', 'Ahorro actual para la vivienda (UF)')}
+      <h2>Datos para tu ficha</h2>
+      <p className="nota">Lo que declares no está verificado. Al Serviu solo viaja el estado de cada requisito, no estos valores. Si no sabes un dato, deja «No sé».</p>
+      <label className="campo">Tramo del Registro Social de Hogares
+        <select value={p.tramoRSH ?? ''} onChange={e => poner({ tramoRSH: e.target.value ? Number(e.target.value) : null })}>
+          <option value="">No sé</option>
+          {TRAMOS_RSH.map(t => <option key={t.valor} value={t.valor}>{t.texto}</option>)}
+        </select>
+      </label>
+      <CampoUF nombre="Ahorro actual para la vivienda (UF)" valor={p.ahorroUF} onValor={n => poner({ ahorroUF: n })} />
       {sino('subsidioSinAplicar', '¿Tienen un subsidio sin aplicar?')}
-      <details>
-      <summary>Más datos que el Serviu comprueba (opcional)</summary>
       <label className="campo">Subsidio previo
         <select value={p.tipoSubsidio ?? ''} onChange={e => poner({ tipoSubsidio: (e.target.value || null) as TipoSubsidio | null })}>
           <option value="">No sé</option>
           {(Object.entries(NOMBRE_SUBSIDIO) as [TipoSubsidio, string][]).map(([id, n]) => <option key={id} value={id}>{n}</option>)}
         </select>
       </label>
-      {numero('ahorroAcreditadoUF', 'Ahorro que acreditaron al obtener el subsidio (UF)')}
+      <CampoUF nombre="Ahorro que acreditaron al obtener el subsidio (UF)" valor={p.ahorroAcreditadoUF} onValor={n => poner({ ahorroAcreditadoUF: n })} />
       {SINO.map(([k, texto]) => sino(k, texto))}
-      </details>
     </section>
   )
 }
