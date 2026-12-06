@@ -18,7 +18,7 @@ button, select, input, summary { font: inherit; color: inherit; }
 button, select { min-height: 48px; padding: .5rem 1.1rem; border: 2px solid var(--linea); border-radius: .75rem; background: var(--blanco); font-weight: 700; }
 button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
 button[aria-pressed='true'] { border-color: var(--frambuesa); }
-input:not([type=checkbox]) { min-height: 46px; padding: .4rem .75rem; border: 1px solid #93a79c; border-radius: .6rem; background: var(--blanco); min-width: 0; }
+input:not([type=checkbox]) { min-height: 46px; padding: .4rem .75rem; border: 1px solid #6b7d73; border-radius: .6rem; background: var(--blanco); min-width: 0; }
 input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--pino); }
 .principal { background: var(--pino); border-color: var(--pino); color: #fff; }
 .principal.ancho { width: 100%; min-height: 56px; font-size: 1.05rem; border-radius: .9rem; }
@@ -29,7 +29,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--pino); }
 .logo { display: flex; align-items: center; gap: .6rem; color: var(--pino); font-family: var(--titulos); font-weight: 700; font-size: 1.1rem; }
 .pasos { display: flex; flex-wrap: wrap; gap: .25rem; }
 .pasos button { display: flex; align-items: center; gap: .5rem; border: 0; border-radius: 999px; background: transparent; color: var(--suave); font-weight: 500; min-height: 44px; padding: 0 .9rem; }
-.pasos button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #9aaba1; }
+.pasos button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #6b7d73; }
 .pasos button[aria-current='step'] { background: var(--pino); color: #fff; font-weight: 700; }
 .pasos button[aria-current='step']::before { background: var(--lima); }
 
@@ -52,7 +52,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--pino); }
 .dia { display: flex; flex-direction: column; gap: .4rem; }
 .via { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .5rem; align-items: center; font-size: .85rem; color: var(--suave); }
 .riel { position: relative; height: 18px; background: var(--gris); border-radius: 9px; }
-.riel span { position: absolute; top: 3px; height: 12px; min-width: 4px; border-radius: 6px; background: #8ca096; }
+.riel span { position: absolute; top: 3px; height: 12px; min-width: 4px; border-radius: 6px; background: #6b7d73; }
 .riel.alla span { background: var(--frambuesa); }
 .pie-via { padding-left: 3.7rem; font-size: .85rem; color: var(--suave); }
 .escala { display: flex; justify-content: space-between; padding-left: 3.7rem; font-size: .75rem; color: var(--suave); }
@@ -152,4 +152,20 @@ summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block;
 @media print { .cabecera, .no-imprimir, footer { display: none; } }
 
 .consentir ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
-footer details { margin-bottom: .75rem; } footer h3 { font-size: .95rem; margin: .75rem 0 .25rem; } footer ul { margin: 0; padding-left: 1.2rem; }
+footer details { margin-bottom: .75rem; } footer h2, footer h3 { font-size: .95rem; margin: .75rem 0 .25rem; } footer ul { margin: 0; padding-left: 1.2rem; }
+
+/* Revisión de diseño: áreas táctiles, foco al cambiar de paso, tira de pasos y vista previa de la ficha. */
+.marca::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+.requisito a, .dato a { display: inline-flex; align-items: center; min-height: 24px; }
+main h1:focus { outline: none; }
+.tira { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.tira li { counter-increment: paso; display: flex; align-items: center; gap: .4rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 2rem; padding: .25rem .8rem .25rem .3rem; font-size: .9rem; }
+.tira li::before { content: counter(paso); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--pino); color: #fff; font-weight: 700; font-size: .8rem; }
+.vista-previa { display: none; }
+@media (min-width: 64rem) {
+  .portada.con-vista { max-width: 75rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: start; }
+  .portada.con-vista > .vista-previa { display: block; grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+  .portada.con-vista > :not(.vista-previa) { grid-column: 1; }
+}
+.vista-previa .tarjeta { box-shadow: 0 10px 30px #0b2a1f1f; }
+.vista-previa figcaption { margin-top: .5rem; }

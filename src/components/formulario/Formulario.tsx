@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { faltantesMinimos, nuevoIntegrante, numeroOpcional } from '../../../lib/validar-ficha'
 import type { Integrante, PropsEntrada, Punto } from '../../../lib/tipos'
-import Mapa from '../mapa/Mapa'
+import Mapa from '../mapa/MapaLazy'
 import Lugar from './Lugar'
 
 function Monto({ nombre, valor, onValor }: { nombre: string; valor: number | null; onValor: (n: number | null) => void }) {

@@ -9,8 +9,8 @@ export default function TusDatos({ consentimiento, onRetirar, onBorrar }: { cons
     <footer className="no-imprimir">
       <details>
         <summary>Tus datos</summary>
-        {TUS_DATOS.map(s => <div key={s.titulo}><h3>{s.titulo}</h3><ul>{s.puntos.map(p => <li key={p}>{p}</li>)}</ul></div>)}
-        <h3>Tus consentimientos</h3>
+        {TUS_DATOS.map(s => <div key={s.titulo}><h2>{s.titulo}</h2><ul>{s.puntos.map(p => <li key={p}>{p}</li>)}</ul></div>)}
+        <h2>Tus consentimientos</h2>
         {dados.length === 0 ? <p>No has aceptado ninguno.</p> : (
           <ul>{dados.map(c => (
             <li key={c}>{NOMBRES[c]}, aceptado el {new Date(consentimiento[c]!).toLocaleDateString('es-CL')}{' '}

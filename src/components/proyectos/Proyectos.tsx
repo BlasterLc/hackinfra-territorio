@@ -8,7 +8,7 @@ import { ordenarProyectos, type Criterio } from '../../../lib/orden'
 import { filasRanking, type FilaRanking } from '../../../lib/ranking-vista'
 import type { Entorno, Ficha, Proyecto } from '../../../lib/tipos'
 import { faltantesMinimos } from '../../../lib/validar-ficha'
-import Mapa from '../mapa/Mapa'
+import Mapa from '../mapa/MapaLazy'
 
 type Props = { datos: Datos; ficha: Ficha; seleccion: string[]; onElegir: (id: string) => void; onFicha: () => void; onComparar: () => void }
 

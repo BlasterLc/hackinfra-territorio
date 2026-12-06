@@ -34,7 +34,7 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
             <div>{valoresDeclarados(ficha).map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>
           </section>
           <div className="f3">
-            <Requisitos lista={evaluarRequisitos(ficha)} />
+            <Requisitos lista={evaluarRequisitos(ficha)} plegable />
             <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar datos de postulación</button>
           </div>
           <section className="tarjeta f4">

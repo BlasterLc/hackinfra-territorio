@@ -64,6 +64,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
 
   return (
     <>
+      <h1>Comparar</h1>
       <div className="fila" role="group" aria-label="Proyecto que se compara">
         {opciones.map(x => <button key={x.proyecto.id} type="button" aria-pressed={x === o} onClick={() => setActivo(x.proyecto.id)}>{x.proyecto.nombre}</button>)}
         <button type="button" onClick={onProyectos}>Cambiar proyectos</button>

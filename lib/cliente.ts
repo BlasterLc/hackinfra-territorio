@@ -18,6 +18,12 @@ export async function cargarDatos(fetcher: typeof fetch = fetch): Promise<Datos>
   return { proyectos, precios, salud, colegios, fuentes, red: cruda ? prepararRed(cruda) : undefined }
 }
 
+// La portada solo necesita saber cuántos proyectos hay: no baja la red, los colegios ni el mapa.
+export async function contarProyectos(fetcher: typeof fetch = fetch): Promise<{ proyectos: number; viviendas: number } | null> {
+  const lista = await pedir<{ viviendas: number }[]>('/data/proyectos.json', fetcher)
+  return lista ? { proyectos: lista.length, viviendas: lista.reduce((a, p) => a + p.viviendas, 0) } : null
+}
+
 async function pedir<T>(url: string, fetcher: typeof fetch, init?: RequestInit): Promise<T | null> {
   try {
     const r = await fetcher(url, init)

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { PASOS_FLUJO, type Paso } from '../../../lib/estado'
 
 
@@ -24,6 +24,8 @@ export default function Cabecera({ paso, onPaso }: { paso: Paso; onPaso: (p: Pas
   const [abierto, setAbierto] = useState(false)
   const n = PASOS_FLUJO.findIndex(([id]) => id === paso)
   const ir = (p: Paso) => { setAbierto(false); onPaso(p) }
+  const boton = useRef<HTMLButtonElement>(null)
+  const cerrarConEscape = (e: React.KeyboardEvent) => { if (e.key === 'Escape' && abierto) { setAbierto(false); boton.current?.focus() } }
   return (
     <header className="cabecera">
       <div>
@@ -36,12 +38,12 @@ export default function Cabecera({ paso, onPaso }: { paso: Paso; onPaso: (p: Pas
                 <button key={id} type="button" aria-current={paso === id ? 'step' : undefined} onClick={() => ir(id)}>{nombre}</button>
               ))}
             </nav>
-            <div className="menu-paso">
-              <button type="button" aria-expanded={abierto} onClick={() => setAbierto(a => !a)}>
+            <div className="menu-paso" onKeyDown={cerrarConEscape}>
+              <button ref={boton} type="button" aria-expanded={abierto} aria-controls="menu-pasos" onClick={() => setAbierto(a => !a)}>
                 Paso {n + 1} de {PASOS_FLUJO.length} · {PASOS_FLUJO[n]?.[1]} <span aria-hidden="true">{abierto ? '▴' : '▾'}</span>
               </button>
               {abierto && (
-                <ul>{PASOS_FLUJO.map(([id, nombre]) => (
+                <ul id="menu-pasos">{PASOS_FLUJO.map(([id, nombre]) => (
                   <li key={id}><button type="button" aria-current={paso === id ? 'step' : undefined} onClick={() => ir(id)}>{nombre}</button></li>
                 ))}</ul>
               )}

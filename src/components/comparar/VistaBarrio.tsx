@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Vista } from '../../../lib/mapa'
 import type { Proyecto } from '../../../lib/tipos'
-import Mapa from '../mapa/Mapa'
+import Mapa from '../mapa/MapaLazy'
 
 export default function VistaBarrio({ proyecto: p }: { proyecto: Proyecto }) {
   const [vista, setVista] = useState<Vista>('3d')

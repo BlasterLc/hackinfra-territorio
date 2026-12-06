@@ -1,5 +1,5 @@
 // Consentimientos de la persona, guardados solo en su navegador. Cada uno va aparte y parte sin aceptar.
-import { FICHA_VACIA } from './ejemplo'
+import { FICHA_VACIA, esFamiliaEjemplo } from './ejemplo'
 import type { Ficha } from './tipos'
 
 // Si el texto cambia, se sube la versión y todos los consentimientos se piden de nuevo.
@@ -21,4 +21,4 @@ export const aceptar = (c: Consentimiento, cual: Cual, ahora: Date): Consentimie
 export const retirar = (c: Consentimiento, cual: Cual): Consentimiento => ({ ...c, [cual]: null })
 
 // Sin consentimiento los datos de postulación guardados no se usan para nada.
-export const conConsentimiento = (f: Ficha, c: Consentimiento): Ficha => (c.postulacion ? f : { ...f, postulacion: FICHA_VACIA.postulacion })
+export const conConsentimiento = (f: Ficha, c: Consentimiento): Ficha => (c.postulacion || esFamiliaEjemplo(f) ? f : { ...f, postulacion: FICHA_VACIA.postulacion })

@@ -7,6 +7,16 @@ import type { Punto } from '../../../lib/tipos'
 
 setWorkerUrl(urlTrabajador)
 
+const TEXTOS_MAPA = {
+  'Map.Title': 'Mapa',
+  'Marker.Title': 'Marcador',
+  'NavigationControl.ZoomIn': 'Acercar',
+  'NavigationControl.ZoomOut': 'Alejar',
+  'NavigationControl.ResetBearing': 'Restablecer el norte',
+  'AttributionControl.ToggleAttribution': 'Mostrar la atribución del mapa',
+  'AttributionControl.MapFeedback': 'Comentarios sobre el mapa',
+}
+
 type Props = {
   puntos: { id: string; punto: Punto; etiqueta: string }[]
   seleccion: string[]
@@ -28,7 +38,7 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
   useEffect(() => {
     try {
       const c = centro ?? CENTRO_RM
-      const m = new MapaLibre({ container: caja.current!, style: ESTILO_MAPA, center: [c.lon, c.lat], ...camara(vista, !!centro) })
+      const m = new MapaLibre({ container: caja.current!, style: ESTILO_MAPA, locale: TEXTOS_MAPA, center: [c.lon, c.lat], ...camara(vista, !!centro) })
       m.once('load', () => setCargado(true))
       m.addControl(new NavigationControl({ visualizePitch: true }))
       m.on('click', e => acciones.current.onClicMapa({ lat: e.lngLat.lat, lon: e.lngLat.lng }))
@@ -51,7 +61,7 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     if (fuente) { fuente.setData(pilar(pilarEn)); return }
     m.addSource('pilar', { type: 'geojson', data: pilar(pilarEn) })
     m.addLayer({ id: 'pilar', type: 'fill-extrusion', source: 'pilar',
-      paint: { 'fill-extrusion-color': '#d6336c', 'fill-extrusion-height': 90, 'fill-extrusion-opacity': 0.85 } })
+      paint: { 'fill-extrusion-color': '#c2255c', 'fill-extrusion-height': 90, 'fill-extrusion-opacity': 0.85 } })
   }, [cargado, pilarEn?.lat, pilarEn?.lon])
 
   useEffect(() => {
@@ -60,6 +70,7 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     const marcas = puntos.map(({ id, punto, etiqueta }) => {
       const boton = document.createElement('button')
       boton.type = 'button'
+      boton.tabIndex = -1 // La lista de proyectos cubre la selección con teclado; 80 marcadores serían 80 paradas.
       boton.className = seleccion.includes(id) ? 'marca elegida' : 'marca'
       boton.title = etiqueta
       boton.setAttribute('aria-label', etiqueta)
