@@ -18,6 +18,7 @@ const { hoy, opciones } = comparar(ficha, seleccion, datos, entornoHoy)   // lib
 | Inicio | `FAMILIA_EJEMPLO`, `PROYECTOS_EJEMPLO`, `FICHA_VACIA` (`lib/ejemplo.ts`) |
 | Mi familia | `faltantesMinimos`, `nuevoIntegrante`, `numeroOpcional` (`lib/validar-ficha.ts`); `buscarLugaresApi(texto)` → hasta 3 candidatos que la familia confirma |
 | Proyectos | `datos.proyectos`; `alternarProyecto`, `filtrarPorComuna` (`lib/estado.ts`); `camara`, `limites` (`lib/mapa.ts`) |
+| Ordenar proyectos | `ordenarProyectos(ficha, datos, entornoHoy, 'horas' \| 'costo')` (`lib/orden.ts`) → `puestos` ordenados y `sinDato` aparte; requiere casa y destinos (`faltantesMinimos`) |
 | Comparar | `directoEntre(casa, destino)` (`lib/cliente.ts`) → recorridos cerca de ambos puntos; `datos.fuentes` para citar fuente y fecha; `hoy`, `opciones[i].escenario` (costos, horas, `eventos`, `entorno`, `faltan`), `.frase`, `.plantilla`; `pedirResumen(hoy, escenario)`; `pesos`, `metros` (`lib/formato.ts`); `avance` (`lib/carrera.ts`) |
 | Qué hago ahora | `evaluarRequisitos(ficha)`, `AVISO_PRIORIDAD` (`lib/requisitos.ts`); `resumenServiu`, `urlServiu(location.origin, r)`, `qrSvg(url)` (`lib/ficha-serviu.ts`) |
 | `/serviu` | `decodificar(location.hash.slice(3))`; si es `null`, avisar que el enlace no es válido |
@@ -52,6 +53,8 @@ dirección; no decir «calificas», «hay cupo» ni «te alcanza».
 - Familia de ejemplo: es ficticia y su arriendo es un valor de ejemplo.
 - QR: «quien escanee este código verá este resumen».
 - Voz: «el audio pasa por ElevenLabs».
+
+- Orden de proyectos: titular «según tiempo de viaje estimado» o «según gasto estimado en moverse», nunca «el mejor»; avisar que la estimación es en línea recta y no considera Metro. `sinDato` se muestra aparte, no al final como peor.
 
 ## Rutas
 
