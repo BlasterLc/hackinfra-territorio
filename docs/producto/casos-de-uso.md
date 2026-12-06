@@ -3,6 +3,15 @@
 Escrito el 5-dic a las 23:30 después de leer el repo completo (`main` en `bcfdede`: diseño aprobado, `lib/`, `worker/`,
 `src/`, `tests/`, `docs/`). Es una **propuesta**: lo marcado «cambia el diseño» necesita acuerdo del equipo.
 
+## Reglas asumidas (5-dic, 23:38)
+
+1. **El emparejamiento de subsidios (F11) entra al alcance.** El diseño aprobado debe anotarlo en «Ideas del equipo». Los
+   datos de DS1 y DS49 están en [../requisitos-subsidios](../requisitos-subsidios/README.md); falta pasarlos a código.
+2. **Se permite «compartir mi resumen» con consentimiento expreso.** Es opcional, anónimo y sin RUT, nombres ni dirección.
+   Hace falta guardar el resumen en un servidor, así que «base de datos: ninguna» deja de valer para esa función. Sigue
+   valiendo para todo lo demás: la ficha completa se queda en el navegador.
+3. **Pendiente de decisión:** radar territorial como pantalla o como lámina (ver la respuesta del 5-dic, 23:38).
+
 Niveles que se usan en todo el documento:
 
 | Nivel | Significa |
@@ -47,8 +56,8 @@ La familia es la usuaria principal: una persona que decide por su hogar en la Re
 | F8 | Saber qué requisitos cumple | Lista de requisitos DS19 con estado y enlace a la fuente, nunca «calificas» | Lógica **hecha**; pantalla **domingo** |
 | F9 | Llevar el caso al Serviu | Ficha imprimible y QR con requisitos, proyectos de interés y si tiene subsidio sin aplicar; nunca ubicaciones, horarios ni gastos | Lógica **hecha**; pantalla **domingo** |
 | F10 | Saber el siguiente paso | Inscribirse en Minvu Conecta (Res. Ex. 1.824), aviso de prioridad si tiene subsidio sin aplicar, ir al Serviu | **Domingo** (texto fijo con fuente) |
-| F11 | **Ver qué subsidio le calza más (emparejamiento)** | Programas posibles (DS1 tramos 1 a 4, DS49, DS19) con requisitos por programa y aviso «sin llamado abierto ahora» | **Cambia el diseño.** Datos listos en [../requisitos-subsidios](../requisitos-subsidios/README.md) (PR #7). Domingo solo como lista de requisitos de 3 o 4 programas |
-| F12 | Pedir aviso cuando se abra un llamado | Aviso por correo o celular, o guardado en el navegador | **Después** (exige guardar un contacto, y el diseño no tiene base de datos) |
+| F11 | **Ver qué subsidio le calza más (emparejamiento)** | Programas posibles (DS1 tramos 1 a 4, DS49, DS19) con requisitos por programa y aviso «sin llamado abierto ahora» | **Regla asumida.** Datos listos en [../requisitos-subsidios](../requisitos-subsidios/README.md) (PR #7). Domingo como lista de requisitos de 3 o 4 programas; ranking completo solo si sobra tiempo |
+| F12 | Pedir aviso cuando se abra un llamado, y compartir su resumen anónimo | Casilla de consentimiento; aviso por correo o celular | **Después** del domingo. Exige servidor y revisar la Ley 21.719 |
 
 Lo que la familia nunca ve ni entrega: RUT, ClaveÚnica, nombres, dirección escrita, un «calificas», un «hay cupo» ni un
 «te alcanza». Todo tiempo y costo se rotula «estimado».
