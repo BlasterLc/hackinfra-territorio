@@ -294,3 +294,7 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 
 .en-simple { margin: .4rem 0 .8rem; padding: .6rem .8rem; font-size: 1.05rem; line-height: 1.45; background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; }
 .en-simple b { color: var(--suave); font-weight: 700; }
+
+.pie-franja { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--linea); display: grid; gap: .3rem; line-height: 1.4; }
+.pie-franja p { margin: 0; }
+.pie-franja strong { color: var(--tinta); }
