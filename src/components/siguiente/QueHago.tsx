@@ -31,7 +31,7 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
           )}
           <section className="tarjeta documento f1">
             <h2>Lo que declaraste, para llevar</h2>
-            <p className="nota">Declarado por la familia, no verificado. Esta hoja se imprime con los valores; el código QR no los lleva.</p>
+            <p className="nota">Declarado por ti, sin verificar. El código QR no lleva estos valores.</p>
             <div>{declarados.map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>
             {pendientes.length > 0 && (
               <div className="pendientes">
@@ -56,7 +56,8 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
             <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar datos de postulación</button>
           </div>
           <section className="tarjeta aviso f5"><h2>Antes de postular</h2><p>{AVISO_PRIORIDAD.texto}</p><a href={AVISO_PRIORIDAD.fuenteUrl} target="_blank" rel="noreferrer">Ver resolución en el Diario Oficial</a>
-            <ul>{AVISOS_INFORMATIVOS.map(a => <li key={a.texto}>{a.texto} <a href={a.fuenteUrl} target="_blank" rel="noreferrer" className="nota">Fuente</a></li>)}</ul></section>
+            <details><summary>Otros avisos antes de postular</summary>
+              <ul>{AVISOS_INFORMATIVOS.map(a => <li key={a.texto}>{a.texto} <a href={a.fuenteUrl} target="_blank" rel="noreferrer" className="nota">Fuente</a></li>)}</ul></details></section>
         </div>
         <div className="angosta">
           <div className="f2">
