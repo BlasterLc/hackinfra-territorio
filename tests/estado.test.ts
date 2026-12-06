@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { FAMILIA_EJEMPLO, FICHA_VACIA } from '../lib/ejemplo'
 import { alternarProyecto, cargarFicha, filtrarPorComuna } from '../lib/estado'
-import { camara, limites, pilar } from '../lib/mapa'
+import { camara, formas, limites } from '../lib/mapa'
 import { distanciaMetros } from '../lib/geo'
 
 test('no permite un cuarto proyecto', () => {
@@ -41,9 +41,37 @@ test('en 2D sobre un proyecto se queda a escala de barrio', () => {
   expect(camara('2d', true)).toEqual({ pitch: 0, bearing: 0, zoom: 15 })
 })
 
-test('el pilar es un polígono cerrado y pequeño alrededor del punto', () => {
+const medidas = (anillo: number[][]) => {
+  const lons = anillo.map(a => a[0]), lats = anillo.map(a => a[1])
+  const c = { lat: (Math.min(...lats) + Math.max(...lats)) / 2, lon: (Math.min(...lons) + Math.max(...lons)) / 2 }
+  return {
+    ancho: distanciaMetros({ lat: c.lat, lon: Math.min(...lons) }, { lat: c.lat, lon: Math.max(...lons) }),
+    fondo: distanciaMetros({ lat: Math.min(...lats), lon: c.lon }, { lat: Math.max(...lats), lon: c.lon }),
+  }
+}
+
+test('el edificio esquemático es un prisma de 30×16 m con una losa de otro tono encima', () => {
   const p = { lat: -33.37, lon: -70.73 }
-  const anillo = pilar(p).geometry.coordinates[0]
+  const [cuerpo, techo] = formas([{ tipo: 'edificio', punto: p }]).features
+  const anillo = cuerpo.geometry.coordinates[0]
   expect(anillo[0]).toEqual(anillo.at(-1))
-  for (const [lon, lat] of anillo) expect(distanciaMetros(p, { lat, lon })).toBeCloseTo(15, 0)
+  const m = medidas(anillo)
+  expect(m.ancho).toBeCloseTo(30, 0)
+  expect(m.fondo).toBeCloseTo(16, 0)
+  expect(cuerpo.properties.base).toBe(0)
+  expect(cuerpo.properties.alto).toBeGreaterThanOrEqual(24)
+  expect(cuerpo.properties.alto).toBeLessThanOrEqual(30)
+  expect(techo.properties.base).toBe(cuerpo.properties.alto)
+  expect(techo.properties.alto).toBeGreaterThan(techo.properties.base)
+  expect(techo.properties.color).not.toBe(cuerpo.properties.color)
+})
+
+test('la casita es mucho más baja y chica que el edificio, para distinguir «hoy» de «viviría»', () => {
+  const p = { lat: -33.37, lon: -70.73 }
+  const [e] = formas([{ tipo: 'edificio', punto: p }]).features
+  const [c, t] = formas([{ tipo: 'casita', punto: p }]).features
+  expect(c.properties.alto).toBeLessThanOrEqual(5)
+  expect(t.properties.alto).toBeLessThan(e.properties.alto)
+  expect(medidas(c.geometry.coordinates[0]).ancho).toBeLessThan(15)
+  expect(formas([{ tipo: 'casita', punto: p }, { tipo: 'edificio', punto: p }]).features).toHaveLength(4)
 })

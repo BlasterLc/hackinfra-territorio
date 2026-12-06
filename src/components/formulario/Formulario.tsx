@@ -27,8 +27,8 @@ export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: P
     else cambiar(quien, { destino: p, destinoNombre: nombre })
   }
   const puntos = [
-    ...(ficha.hogar ? [{ id: 'hogar', punto: ficha.hogar, etiqueta: 'Casa' }] : []),
-    ...ficha.integrantes.flatMap(i => (i.destino ? [{ id: i.id, punto: i.destino, etiqueta: `Destino de ${i.etiqueta}` }] : [])),
+    ...(ficha.hogar ? [{ id: 'hogar', punto: ficha.hogar, etiqueta: 'Casa', detalle: ficha.hogarNombre ?? undefined, accion: 'Cambiar este lugar' }] : []),
+    ...ficha.integrantes.flatMap(i => (i.destino ? [{ id: i.id, punto: i.destino, etiqueta: `Destino de ${i.etiqueta}`, detalle: i.destinoNombre ?? undefined, accion: 'Cambiar este lugar' }] : [])),
   ]
   const nombreMarcando = marcando === 'hogar' ? 'su casa' : `el destino de ${ficha.integrantes.find(i => i.id === marcando)?.etiqueta ?? ''}`
   const conAuto = ficha.integrantes.some(i => i.medio === 'auto')
@@ -95,7 +95,7 @@ export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: P
       </div>
       <div className="fijo" ref={mapaRef}>
         <p role="status">Toca el mapa para marcar <strong>{nombreMarcando}</strong>.</p>
-        <Mapa puntos={puntos} seleccion={[marcando]} onElegir={setMarcando} onClicMapa={p => poner(marcando, 'Punto marcado', p)} />
+        <Mapa puntos={puntos} seleccion={[marcando]} onElegir={quien => tocar(quien)} onClicMapa={p => poner(marcando, 'Punto marcado', p)} />
       </div>
     </div>
   )
