@@ -8,8 +8,8 @@ test('las líneas del Metro llevan un borde blanco debajo para que se vean sobre
   expect(m).toMatch(/poner\('metro-lineas-borde', 'metro'\)/)
 })
 
-test('las líneas del Metro se ven desde la vista de toda la región: grosor desde el zoom 8', () => {
-  expect(m).toMatch(/'line-width': \['interpolate', \['linear'\], \['zoom'\], 8, 3\.5/)
+test('las líneas del Metro existen desde la vista de toda la región, finas y tenues, y se hacen plenas al acercarse', () => {
+  expect(m).toMatch(/'line-width': \['interpolate', \['linear'\], \['zoom'\], 8, 2, 11, 4, 14, 6\]/)
 })
 
 test('un botón «Ver el Metro» enciende la capa y acerca a Santiago centro, donde el Metro se ve', () => {

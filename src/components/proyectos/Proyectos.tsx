@@ -107,7 +107,17 @@ export default function Proyectos({ datos: todos, ficha, seleccion, onElegir, on
         </div>
         <div className="angosta">
           <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} capas={capas} />
-          {ranking && <p className="nota">Verde azulado: baja tu tiempo de viaje. Rojo: lo sube. Oscuro: sin estimación. Con borde grueso: elegido. Toca un punto para ver el detalle.</p>}
+          {ranking && (
+            <>
+              <ul className="leyenda-chips" aria-label="Qué significan los puntos del mapa">
+                <li><span className="leyenda mejora" aria-hidden="true" />Baja tu viaje</li>
+                <li><span className="leyenda peor" aria-hidden="true" />Lo sube</li>
+                <li><span className="leyenda neutro" aria-hidden="true" />Sin estimación</li>
+                <li><span className="leyenda elegida" aria-hidden="true" />Elegido</li>
+              </ul>
+              <p className="nota">Toca un punto para ver el detalle.</p>
+            </>
+          )}
         </div>
       </div>
       <div className="barra-comparar">

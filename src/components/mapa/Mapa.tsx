@@ -54,6 +54,9 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
       const c = centro ?? CENTRO_RM
       const m = new MapaLibre({ container: caja.current!, style: ESTILO_MAPA, locale: TEXTOS_MAPA, center: [c.lon, c.lat], ...camara(vista, !!centro) })
       m.once('load', () => setCargado(true))
+      // A zoom regional los marcadores se achican para que no se tapen entre sí.
+      const alejar = () => caja.current?.parentElement?.toggleAttribute('data-lejos', m.getZoom() < 12)
+      m.on('zoom', alejar); m.once('load', alejar)
       m.addControl(new NavigationControl({ visualizePitch: true }))
       m.on('click', e => acciones.current.onClicMapa({ lat: e.lngLat.lat, lon: e.lngLat.lng }))
       mapa.current = m
@@ -78,15 +81,15 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     if (capas.metro?.lineas.length && !m.getSource('metro-lineas')) {
       m.addSource('metro-lineas', { type: 'geojson', data: { type: 'FeatureCollection', features: capas.metro.lineas.map(l => ({ type: 'Feature', properties: { color: l.color, id: l.id }, geometry: { type: 'MultiLineString', coordinates: l.segmentos } })) } })
       m.addSource('metro-estaciones', { type: 'geojson', data: capaPuntos(capas.metro.estaciones.map(e => ({ lat: e.lat, lon: e.lon, color: e.color, linea: e.linea }))) })
-      m.addLayer({ id: 'metro-lineas-borde', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 6, 14, 10] } }, bajo)
-      m.addLayer({ id: 'metro-lineas', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3.5, 11, 4.5, 14, 6] } }, bajo)
+      m.addLayer({ id: 'metro-lineas-borde', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 4, 14, 10] } }, bajo)
+      m.addLayer({ id: 'metro-lineas', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 11, 4, 14, 6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.55, 12, 1] } }, bajo)
       m.addLayer({ id: 'metro-estaciones', type: 'circle', source: 'metro-estaciones', minzoom: 11, layout: { visibility: visible('metro') }, paint: { 'circle-color': '#fff', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 2.5, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 15, 6] } }, bajo)
     }
     for (const k of ['colegios', 'salud'] as const) {
       const lista = capas[k]
       if (!lista?.length || m.getSource(k)) continue
       m.addSource(k, { type: 'geojson', data: capaPuntos(lista) })
-      m.addLayer({ id: k, type: 'circle', source: k, minzoom: 12, layout: { visibility: visible(k) }, paint: { 'circle-color': COLORES[k], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 16, 6], 'circle-opacity': 0.9 } }, bajo)
+      m.addLayer({ id: k, type: 'circle', source: k, minzoom: 13, layout: { visibility: visible(k) }, paint: { 'circle-color': COLORES[k], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 13, 2, 16, 4], 'circle-opacity': 0.6 } }, bajo)
     }
   }, [cargado, capas])
 

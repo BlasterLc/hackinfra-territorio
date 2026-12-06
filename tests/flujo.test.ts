@@ -34,7 +34,8 @@ test('la portada lista los pasos en el mismo orden que el menú', () => {
 test('la leyenda del mapa de Proyectos usa los colores que de verdad se ven', () => {
   const p = leer('src/components/proyectos/Proyectos.tsx')
   expect(p).not.toMatch(/Ámbar|Naranja|Carbón/)
-  expect(p).toContain('Verde azulado: baja tu tiempo de viaje. Rojo: lo sube. Oscuro: sin estimación. Con borde grueso: elegido.')
+  expect(p).toContain('className="leyenda-chips"')
+  expect(p).toContain('Baja tu viaje')
 })
 
 test('ni la alerta ni la mejor opción usan una barra lateral de color', () => {

@@ -298,3 +298,9 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 .pie-franja { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--linea); display: grid; gap: .3rem; line-height: 1.4; }
 .pie-franja p { margin: 0; }
 .pie-franja strong { color: var(--tinta); }
+
+.mapa-caja[data-lejos] .marca:not(.elegida) { width: 14px; height: 14px; border-width: 2px; }
+.leyenda-chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: .4rem 0 0; padding: 0; }
+.leyenda-chips li { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 2rem; font-size: .85rem; }
+.leyenda.mejora { background: var(--gana); } .leyenda.peor { background: var(--pierde); } .leyenda.neutro { background: var(--carbon); }
+.leyenda.elegida { background: #fff; border: 3px solid var(--carbon); box-sizing: border-box; }
