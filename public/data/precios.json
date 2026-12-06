@@ -1,6 +1,1 @@
-{
- "bencinaClpL": null,
- "tarifaClp": null,
- "fecha": "2026-12-05",
- "fuentes": []
-}
+{"bencinaClpL":1528,"tarifaClp":795,"tarifaEstudianteClp":260,"fecha":"2026-12-05","fuentes":["https://api.bencinaenlinea.cl/api/busqueda_estacion_filtro","https://www.encancha.cl/enlahora/movilidad/2026/02/20/confirman-alza-de-25-en-el-transporte-publico-de-santiago-estas-seran-las-nuevas-tarifas-a-contar-de-este-domingo/","docs/traslados/velocidades-frecuencias-tarifas.md"]}
