@@ -20,7 +20,7 @@ export function titularAnual(d: { horas: number; jornadas: number } | null): { d
   if (!d) return { destacado: 'Sin dato', resto: 'de horas al año viajando', detalle: 'Falta información para estimarlo.' }
   if (d.horas === 0) return { destacado: 'Las mismas horas', resto: 'al año viajando', detalle: 'Estimado.' }
   return { destacado: `${Math.abs(d.horas)} horas ${d.horas > 0 ? 'más' : 'menos'}`, resto: 'al año viajando',
-    detalle: `Son ${Math.abs(d.jornadas)} jornadas de 8 horas. Estimado.` }
+    detalle: `Equivale a ${Math.abs(d.jornadas)} días de trabajo de 8 horas. Estimado.` }
 }
 
 export const notaTiempos = (conRed: boolean): string => (conRed
@@ -30,11 +30,15 @@ export const notaTiempos = (conRed: boolean): string => (conRed
 // Las líneas de Metro se escriben L1…L7 (y L4A); lo demás son buses. No fijamos colores de línea: no los confirmamos en una fuente oficial.
 export const tipoRecorrido = (t: string): 'metro' | 'bus' => (/^L\d+[A-Z]?$/.test(t.trim()) ? 'metro' : 'bus')
 
-// Va bajo las dos cifras de Comparar cuando quien estudia podría cambiarse de colegio.
-export const notaSupuesto = 'Estimado. Para el cambio usamos el colegio más cercano que tenemos en datos; no sabemos si hay matrícula.'
+// Letra chica del mapa de Comparar; vive en «Cómo se calcula» para no competir con el resultado.
+export const notaForma = 'Mapa: los edificios vienen de OpenStreetMap. Confirma disponibilidad con la inmobiliaria o el Serviu.'
+export const notaServicios = 'Salud y colegios: la distancia es en línea recta, no el camino a pie. Fuente: Minsal y Mineduc.'
+
+// Va junto al interruptor de cambio de colegio de Comparar cuando quien estudia podría cambiarse de colegio.
+export const notaSupuesto = 'Para el cambio usamos el colegio más cercano que tenemos en datos; no sabemos si hay matrícula.'
 
 // Los requisitos de la app son de DS19: no valen para un proyecto de comité DS49.
-export const AVISO_DS49 = 'Este proyecto es de un comité DS49. Los requisitos de «Tu subsidio» son de DS19 y no valen para postular a un proyecto DS49: consulta al Serviu cómo se entra.'
+export const AVISO_DS49 = 'Este proyecto es de un comité DS49 ya conformado: no es oferta abierta. Los requisitos de «Tu subsidio» son de DS19 y no valen para postular a un proyecto DS49: consulta al Serviu cómo se entra.'
 
 // Comunas de la Región Metropolitana (para decir en cuántas hay proyectos).
 export const COMUNAS_RM = 52

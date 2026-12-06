@@ -54,16 +54,17 @@ test('la suma de horas al año por persona coincide con el titular', () => {
   expect(o.personas.map(p => p.etiqueta)).toEqual(['Adulto 1', 'Estudiante 1'])
 })
 
-test('Comparar muestra las dos cifras con el mismo peso, sin esconder ninguna', () => {
+test('Comparar muestra el caso sin cambio de colegio como titular y el cambio en una línea secundaria, sin control', () => {
   const c = leer('src/components/comparar/Comparar.tsx')
-  expect(c).toMatch(/o\.supuesto \? \(/)
-  expect(c).toContain('sigue en su colegio')
-  expect(c).toContain('se cambia a')
+  expect(c).not.toContain('verCambio')
+  expect(c).toContain('const cambio = o.supuesto ? titularAnual(o.supuesto.diferencia) : null')
+  expect(c).toContain('se cambia a otro colegio')
+  // La línea secundaria lleva la advertencia de matrícula; la nota larga va en «Cómo se calcula».
+  expect(c).toContain('no sabemos si hay matrícula')
   expect(c).toContain('notaSupuesto')
   expect(leer('lib/formato.ts')).toContain('no sabemos si hay matrícula')
-  const l = leer('src/components/comparar/LineaDia.tsx')
-  expect(l).toContain('horas al año')
-  expect(l).toContain('supuesto')
+  // Las horas al año viven solo en el titular: la línea del día no las repite.
+  expect(leer('src/components/comparar/LineaDia.tsx')).not.toContain('horas al año')
 })
 
 test('las barras suman una tercera, «Allá con cambio de colegio», solo cuando hay ese escenario', async () => {

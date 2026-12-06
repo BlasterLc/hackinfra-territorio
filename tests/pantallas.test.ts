@@ -42,7 +42,7 @@ test('el rango del día cubre todos los viajes en horas completas', () => {
 })
 
 test('el titular anual separa la cifra destacada', () => {
-  expect(titularAnual({ horas: -300, jornadas: -37 })).toEqual({ destacado: '300 horas menos', resto: 'al año viajando', detalle: 'Son 37 jornadas de 8 horas. Estimado.' })
+  expect(titularAnual({ horas: -300, jornadas: -37 })).toEqual({ destacado: '300 horas menos', resto: 'al año viajando', detalle: 'Equivale a 37 días de trabajo de 8 horas. Estimado.' })
   expect(titularAnual({ horas: 145, jornadas: 18 }).destacado).toBe('145 horas más')
   expect(titularAnual({ horas: 0, jornadas: 0 }).destacado).toBe('Las mismas horas')
   expect(titularAnual(null).destacado).toBe('Sin dato')

@@ -19,7 +19,6 @@ export function filasComparacion(hoy: Escenario, opciones: Pick<Opcion, 'escenar
     // El escenario no separa «otros»: es lo que queda del total.
     fila('Cuentas y otros gastos', e => (e.faltan.includes('otros gastos') || e.totalMes === null ? SIN : pesos(e.totalMes - (e.costoMoverseMes ?? 0) - (e.viviendaMes ?? 0)))),
     fila('Total al mes con lo ingresado', e => (comparable ? plata(e.totalMes) : 'No comparable: falta vivienda')),
-    fila('Horas al mes viajando', e => (e.horasMes === null ? SIN : `${Math.round(e.horasMes)} h`)),
     fila('Salud más cercana', e => lugar(e.entorno?.salud)),
     fila('Colegios a 1 km (gratuitos)', e => (e.entorno?.colegios1km ? `${e.entorno.colegios1km.total} (${e.entorno.colegios1km.gratuitos})` : SIN)),
     fila('Paradero', e => (e.entorno?.fueraDeRed ? 'Sin paradero Red a 800 m' : lugar(e.entorno?.paradero))),
