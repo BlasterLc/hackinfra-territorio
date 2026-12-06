@@ -130,6 +130,9 @@ summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block;
 .tabla-movil dd { margin: 0; }
 .enlace { border: 0; background: none; text-decoration: underline; min-height: 44px; }
 .portada { display: flex; flex-direction: column; gap: 1.1rem; max-width: 46rem; padding-top: 1rem; }
+.modo { position: relative; }
+.modo[aria-checked='true'] { border-color: var(--pino); background: #eef6e0; }
+.modo[aria-checked='true']::after { content: '✓'; position: absolute; top: .75rem; right: 1rem; font-weight: 800; color: var(--pino); }
 .eleccion { display: flex; flex-direction: column; gap: .75rem; max-width: 36rem; }
 @media (max-width: 40rem) {
   .pasos { display: none; }

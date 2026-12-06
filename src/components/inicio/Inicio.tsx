@@ -2,19 +2,31 @@ import { useState } from 'react'
 import type { Datos } from '../../../lib/comparar'
 import { pesos } from '../../../lib/formato'
 
-type Props = { datos: Datos | null; onEjemplo: () => void; onModo: (m: 'formulario' | 'voz' | 'chat') => void }
+type Modo = 'formulario' | 'voz' | 'chat'
+type Props = { datos: Datos | null; onEjemplo: () => void; onModo: (m: Modo) => void }
 
 // Portada corta: un mensaje y un llamado. Cómo contar el caso se elige al empezar.
 export default function Inicio({ datos, onEjemplo, onModo }: Props) {
   const [eligiendo, setEligiendo] = useState(false)
+  const [modo, setModo] = useState<Modo | null>(null)
   const viviendas = datos ? pesos(datos.proyectos.reduce((a, p) => a + p.viviendas, 0)).slice(1) : null
   if (eligiendo) {
+    const OPCIONES: [Modo, string, string][] = [
+      ['formulario', 'Con un formulario', 'Tu tramo, ahorro y situación del subsidio.'],
+      ['voz', 'Hablando', 'Lo usarás en «Tu vida hoy», después de revisar tu subsidio. El audio pasa por ElevenLabs.'],
+      ['chat', 'Chateando', 'Lo usarás en «Tu vida hoy», después de revisar tu subsidio. Lo que escribes pasa por ElevenLabs.'],
+    ]
     return (
       <div className="eleccion">
-        <h1>¿Cómo quieres contarnos de tu familia?</h1>
-        <button type="button" className="modo principal" onClick={() => onModo('formulario')}><strong>Con un formulario</strong><span>Tu tramo, ahorro y situación del subsidio.</span></button>
-        <button type="button" className="modo" onClick={() => onModo('voz')}><strong>Hablando</strong><span>Lo usarás en «Tu vida hoy», después de revisar tu subsidio. El audio pasa por ElevenLabs.</span></button>
-        <button type="button" className="modo" onClick={() => onModo('chat')}><strong>Chateando</strong><span>Lo usarás en «Tu vida hoy», después de revisar tu subsidio. Lo que escribes pasa por ElevenLabs.</span></button>
+        <h1 id="como-contar">¿Cómo quieres contarnos de tu familia?</h1>
+        <div role="radiogroup" aria-labelledby="como-contar" className="eleccion">
+          {OPCIONES.map(([id, titulo, detalle]) => (
+            <button key={id} type="button" role="radio" aria-checked={modo === id} className="modo" onClick={() => setModo(id)}>
+              <strong>{titulo}</strong><span>{detalle}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="principal ancho" disabled={!modo} onClick={() => modo && onModo(modo)}>Continuar</button>
         <button type="button" className="enlace" onClick={() => setEligiendo(false)}>← Volver</button>
       </div>
     )
