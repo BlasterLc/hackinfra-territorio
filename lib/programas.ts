@@ -51,7 +51,7 @@ function ds49(p: P): ResultadoPrograma {
   if (p.ahorroUF != null && p.ahorroUF < 10) return no('El ahorro mínimo del DS49 es 10 UF.')
   const faltan = [p.tramoRSH == null && F.rsh, p.ahorroUF == null && F.ahorro, p.duenoVivienda == null && F.dueno].filter(Boolean) as string[]
   if (faltan.length) return resultado({ ...base, estado: 'falta_dato', motivo: 'Falta saber: ' + faltan.join(', ') + '.', faltan })
-  return resultado({ ...base, estado: 'cumple', faltan: [], motivo: 'Cumple lo declarado: RSH hasta 40%, ahorro de 10 UF o más y sin vivienda. El Serviu confirma el núcleo familiar y la cuenta de ahorro.' })
+  return resultado({ ...base, estado: 'cumple', faltan: [], motivo: 'Cumple lo declarado: RSH hasta 40%, ahorro de 10 UF o más y sin vivienda. El llamado de agosto de 2025 no se realizó: confirma en el Serviu si hay un llamado abierto, el núcleo familiar y la cuenta de ahorro.' })
 }
 
 // ---------- DS1 ----------
@@ -106,10 +106,10 @@ function ds1(p: P): ResultadoPrograma {
   const falta = evals.filter(x => x.e.r === 'falta')
 
   if (si.length) {
-    const lista = si.length === 1 ? `tramo ${si[0]}` : `tramos ${si.slice(0, -1).join(', ')} y ${si[si.length - 1]}`
+    const lista = si.length === 1 ? `el tramo ${si[0]}` : `los tramos ${si.slice(0, -1).join(', ')} y ${si[si.length - 1]}`
     const sinUsar = p.subsidioSinAplicar === true || (p.tipoSubsidio != null && p.tipoSubsidio !== 'ninguno')
-    if (sinUsar) return resultado({ ...base, estado: 'revisar', faltan: [], motivo: `Cumple lo declarado para el ${lista}, pero un subsidio recibido y no usado no aparece en la norma que leímos: confirma en el Serviu.` })
-    return resultado({ ...base, estado: 'cumple', faltan: [], motivo: `Cumple lo declarado para el ${lista}. El Serviu confirma cada requisito.` })
+    if (sinUsar) return resultado({ ...base, estado: 'revisar', faltan: [], motivo: `Cumple lo declarado para ${lista}, pero un subsidio recibido y no usado no aparece en la norma que leímos: confirma en el Serviu.` })
+    return resultado({ ...base, estado: 'cumple', faltan: [], motivo: `Cumple lo declarado para ${lista}. El Serviu confirma cada requisito.` })
   }
   if (falta.length) {
     const faltan = unicos(falta.flatMap(x => x.e.faltan))
