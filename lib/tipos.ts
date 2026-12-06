@@ -1,0 +1,30 @@
+// Contrato común: cambiarlo exige avisar a los tres computadores.
+export type Punto = { lat: number; lon: number }
+export type Medio = 'auto' | 'transporte'
+export type Integrante = { id: string; etiqueta: string; rol: 'trabajo' | 'estudio'
+  destino: Punto | null; destinoNombre: string | null; diasSemana: number; medio: Medio
+  horaEntrada: string; horaSalida: string; puedeCambiarColegio: boolean }  // horas 'HH:MM'
+export type Ficha = { hogar: Punto | null; hogarNombre: string | null; integrantes: Integrante[]
+  gastos: { viviendaActual: number | null; otros: number | null; rendimientoKmL: number | null }
+  viviendaPorProyecto: Record<string, number | null>
+  postulacion: { tramoRSH: number | null; ahorroUF: number | null; subsidioSinAplicar: boolean | null } }
+export type Establecimiento = { nombre: string; tipo: string; publico: boolean; punto: Punto }
+export type Colegio = { nombre: string; pago: string; gratuito: boolean | null; punto: Punto }
+export type Entorno = {
+  salud: { nombre: string; tipo: string; publico: boolean; metros: number } | null
+  colegios1km: { total: number; gratuitos: number } | null
+  colegioCercano: { nombre: string; pago: string; punto: Punto; metros: number } | null
+  paradero: { nombre: string; metros: number; recorridos: string[] } | null
+  metro: { nombre: string; metros: number } | null
+  riesgo: string[] | null }               // [] = sin zona marcada; null = sin dato
+export type Proyecto = { id: string; nombre: string; comuna: string; punto: Punto; anio: number
+  estadoObra: string; viviendas: number; tipoVivienda: string; entorno: Entorno }
+export type Precios = { bencinaClpL: number | null; tarifaClp: number | null; fecha: string; fuentes: string[] }
+export type Trayecto = { km: number; minutos: number; modo: 'pie' | 'auto' | 'transporte' }
+export type Evento = { hora: string; texto: string; integranteId: string }
+export type Escenario = { id: string; nombre: string; costoMoverseMes: number | null; viviendaMes: number | null
+  totalMes: number | null; kmSemana: number | null; horasMes: number | null
+  eventos: Evento[]; entorno: Entorno | null; faltan: string[] }
+export type Requisito = { id: string; texto: string; fuenteUrl: string
+  estado: 'cumple' | 'no_cumple' | 'falta_dato' | 'revisar' }
+export type PropsEntrada = { ficha: Ficha; onCambio: (f: Ficha) => void; onConfirmar: () => void }
