@@ -22,13 +22,22 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
   return (
     <>
       <div><h1>Tu ficha</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
-      <div className="columnas">
+      <div className="columnas ficha-pantalla">
         <div className="ancha">
           {prioridad && (
-            <section className="tarjeta prioridad"><span className="chip marcado">{prioridad.titulo}</span><p>{prioridad.texto}</p>
+            <section className="tarjeta prioridad f0"><span className="chip marcado">{prioridad.titulo}</span><p>{prioridad.texto}</p>
               <a href={prioridad.url} target="_blank" rel="noreferrer">Ver la resolución</a></section>
           )}
-          <section className="tarjeta">
+          <section className="tarjeta f1">
+            <h2>Lo que declaraste, para llevar</h2>
+            <p className="nota">Declarado por la familia, no verificado. Esta hoja se imprime con los valores; el código QR no los lleva.</p>
+            <div>{valoresDeclarados(ficha).map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>
+          </section>
+          <div className="f3">
+            <Requisitos lista={evaluarRequisitos(ficha)} />
+            <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar datos de postulación</button>
+          </div>
+          <section className="tarjeta f4">
             <h2>Tus siguientes pasos</h2>
             <div>
               {pasosSiguientes().map((p, n) => (
@@ -39,17 +48,11 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
               ))}
             </div>
           </section>
-          <Requisitos lista={evaluarRequisitos(ficha)} />
-          <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar datos de postulación</button>
-          <section className="tarjeta">
-            <h2>Lo que declaraste, para llevar</h2>
-            <p className="nota">Declarado por la familia, no verificado. Esta hoja se imprime con los valores; el código QR no los lleva.</p>
-            <div>{valoresDeclarados(ficha).map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>
-          </section>
-          <section className="tarjeta aviso"><h2>Antes de postular</h2><p>{AVISO_PRIORIDAD.texto}</p><a href={AVISO_PRIORIDAD.fuenteUrl} target="_blank" rel="noreferrer">Ver resolución en el Diario Oficial</a>
+          <section className="tarjeta aviso f5"><h2>Antes de postular</h2><p>{AVISO_PRIORIDAD.texto}</p><a href={AVISO_PRIORIDAD.fuenteUrl} target="_blank" rel="noreferrer">Ver resolución en el Diario Oficial</a>
             <ul>{AVISOS_INFORMATIVOS.map(a => <li key={a.texto}>{a.texto} <a href={a.fuenteUrl} target="_blank" rel="noreferrer" className="nota">Fuente</a></li>)}</ul></section>
         </div>
         <div className="angosta">
+          <div className="f2">
           {!qrConsentido ? (
             <Consentir titulo="Tu ficha para el Serviu" texto={CONSENTIMIENTOS.qr} boton="Aceptar y generar el código" onAceptar={onConsentirQr} />
           ) : (
@@ -67,7 +70,8 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
             <p role="status" className="nota">{copiado}</p>
           </section>
           )}
-          <section className="tarjeta no-imprimir">
+          </div>
+          <section className="tarjeta no-imprimir f6">
             <h2>Después: tu vida en cada proyecto</h2>
             <p className="nota">Mira cómo cambiaría tu día si vivieras en uno de los proyectos.</p>
             <button type="button" className="principal ancho" onClick={onVida}>Seguir con tu vida hoy →</button>

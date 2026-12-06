@@ -43,3 +43,12 @@ test('en el teléfono la lista de proyectos muestra pocos y el botón de compara
   expect(t).toContain('barra-comparar')
   expect(leer('src/estilos.css')).toMatch(/\.barra-comparar \{[^}]*position: sticky/)
 })
+
+test('«Tu ficha» muestra primero lo declarado y el QR, y después requisitos y siguientes pasos, también en el teléfono', () => {
+  const t = leer('src/components/siguiente/QueHago.tsx')
+  expect(t.indexOf('Lo que declaraste')).toBeLessThan(t.indexOf('Tus siguientes pasos'))
+  expect(t.indexOf('Lo que declaraste')).toBeLessThan(t.indexOf('<Requisitos'))
+  const css = leer('src/estilos.css')
+  expect(css).toMatch(/\.ficha-pantalla > div \{ display: contents/)
+  for (const [clase, orden] of [['f1', 1], ['f2', 2], ['f3', 3], ['f4', 4]] as const) expect(css).toMatch(new RegExp(`\\.${clase} \\{ order: ${orden}`))
+})

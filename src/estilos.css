@@ -115,6 +115,8 @@ summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block;
 .charla { display: flex; flex-direction: column; gap: .5rem; max-height: 22rem; overflow: auto; }
 .charla p { padding: .6rem .85rem; border-radius: .9rem; background: var(--gris); align-self: flex-start; max-width: 85%; }
 .charla p.user { align-self: flex-end; background: var(--pino); color: #fff; }
+/* «Tu ficha» en teléfono: lo declarado y el QR primero */
+.f0 { order: 0; } .f1 { order: 1; } .f2 { order: 2; } .f3 { order: 3; } .f4 { order: 4; } .f5 { order: 5; } .f6 { order: 6; }
 /* Barra de pasos en teléfono */
 .menu-paso { display: none; position: relative; }
 .menu-paso ul { list-style: none; margin: .4rem 0 0; padding: .4rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 1rem; display: grid; gap: .2rem; }
@@ -136,6 +138,8 @@ summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block;
   .campo { flex-direction: column; align-items: stretch; }
   .campo select, .campo input { width: 100%; }
   .lista { max-height: none; }
+  .ficha-pantalla { flex-direction: column; flex-wrap: nowrap; }
+  .ficha-pantalla > div { display: contents; }
   .tabla-ancha { display: none; }
   .tabla-movil { display: flex; flex-direction: column; gap: .9rem; }
   th, td { padding: .55rem .4rem; font-size: .85rem; }
