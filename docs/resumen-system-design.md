@@ -77,7 +77,7 @@ Un solo despliegue: Vite + React + TypeScript, servido por un Worker.
 | Resumen | `lib/resumen.ts` | Plantilla; el modelo reescribe y se valida |
 | Cliente | `lib/cliente.ts` | Acceso a datos estáticos y `/api` |
 | Backend | `worker/` | Enrutado y secretos |
-| Vista | `src/` | Pasos: inicio, familia, proyectos, comparar, siguiente |
+| Vista | `src/` | Pasos: inicio, tu subsidio, tu ficha, tu vida hoy, proyectos, comparar, mi perfil |
 
 ## 5. API
 
@@ -107,7 +107,7 @@ riesgo).
 ## 7. Flujo principal
 
 1. El navegador carga los JSON estáticos.
-2. La familia llena la ficha; los lugares se buscan en `/api/lugares` y se confirman.
+2. La familia declara primero sus datos de postulación («Tu subsidio») y ve su ficha para el Serviu; después llena su vida de hoy; los lugares se buscan en `/api/lugares` y se confirman.
 3. Elige hasta 3 proyectos.
 4. `entornoDe(hogar)` consulta `/api/entorno`; `comparar()` arma los escenarios en el navegador.
 5. `/api/resumen` redacta; si el modelo inventa cifras o usa frases prohibidas, queda la plantilla.
@@ -118,7 +118,7 @@ riesgo).
 
 | Pieza | Estado |
 |---|---|
-| Lógica en `lib/` y rutas `/api` | Hechas; 167 pruebas pasan |
+| Lógica en `lib/` y rutas `/api` | Hechas; 175 pruebas pasan |
 | Despliegue en Cloudflare | Hecho |
 | Mi ficha: lo guardado en el navegador, sin cuenta | Hecho |
 | Requisitos según lo que comprueba el Serviu (subsidio previo, ahorro acreditado, propiedad, cédula, ClaveÚnica, Minvu Conecta) y hoja con valores para imprimir | Hecho |
