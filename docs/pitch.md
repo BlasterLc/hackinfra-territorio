@@ -89,11 +89,19 @@ ni el costo de vivir ahí, y ninguno cita fuentes.
 - **¿Hay cupo?** No hay fuente abierta: «confirma con la inmobiliaria o el Serviu».
 - **¿De dónde salen los casi 100 mil?** Dos cifras de la misma presentación del Minvu ante la
   Cámara (15-sep-2026): 44.243 de vivienda y 54.342 de mejoramiento.
-- **¿Por qué solo DS19? ¿Y el DS1 y el DS49?** Elegimos el DS19 porque es el programa con proyectos
+- **¿Es un buscador de subsidios?** No, y la landing no lo promete. La app responde «dónde puedo vivir»:
+  compara proyectos reales por cómo cambia tu día (horas, costo, salud y colegios) y deja la ficha lista
+  para el Serviu. Los requisitos que muestra son los de un programa, el DS19, «según lo que declaras»;
+  no elige el subsidio ni dice si calificas. Esto se dice aquí y en la pantalla «Tu subsidio», no en el
+  titular de la portada.
+- **¿Por qué el DS19? ¿Y el DS1 y el DS49?** Elegimos el DS19 porque es el programa con proyectos
   concretos y públicos (listado Minvu, 82 en la RM): ahí «dónde vivir» tiene respuesta en un mapa.
-  El DS1 y el DS49 funcionan distinto (la familia busca su propia vivienda), así que no hay una lista de
-  lugares que comparar. Decirlo: «cubrimos un programa y lo hacemos bien; la app dice qué no cubre y
-  deriva al Serviu». Crecer es sumar otro listado oficial con su fuente; no cambia la lógica.
+  El DS1 funciona distinto (la familia busca su propia vivienda), así que no hay una lista de lugares que
+  comparar. El DS49 aparece como una segunda capa etiquetada: 108 proyectos de comités ya conformados,
+  que no son oferta abierta y no entran en «mejor opción». Para ellos **no evaluamos requisitos**
+  (los de DS19 no les aplican) y la pantalla debe decirlo. Decirlo: «cubrimos un programa y lo hacemos
+  bien; la app dice qué no cubre y deriva al Serviu». Crecer es sumar otro listado oficial con su fuente;
+  no cambia la lógica.
 - **¿Y los datos personales?** Quedan en el navegador; el audio en modo voz pasa por ElevenLabs y
   lo avisamos.
 
