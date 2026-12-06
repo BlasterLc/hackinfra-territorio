@@ -186,7 +186,9 @@ main h1:focus { outline: none; }
 
 .pendientes { border-top: 1px solid var(--linea); padding-top: .75rem; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
 .pendientes p { margin: 0; }
-.requisito .mas { margin: .15rem 0; } .requisito .mas summary { color: var(--suave); font-size: .9rem; font-weight: 400; min-height: 24px; }
+.requisito .mas { margin: .15rem 0; } .requisito .mas summary { color: var(--suave); font-size: .9rem; font-weight: 400; min-height: 44px; display: flex; align-items: center; }
+.requisito a { display: inline-flex; align-items: center; min-height: 44px; }
+footer summary { min-height: 44px; display: flex; align-items: center; }
 .requisito .mas p { margin: .25rem 0 0; }
 
 /* Documento: la ficha se ve como una hoja. El sello reemplaza la pastilla verde. */

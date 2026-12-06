@@ -11,7 +11,7 @@ const Lista = ({ lista }: { lista: Requisito[] }) => (
         <div>
           <b>{r.corto}</b>
           <details className="mas"><summary>Más detalle</summary><p className="nota">{r.texto}</p></details>
-          <a href={r.fuenteUrl} target="_blank" rel="noreferrer" className="nota">Ver fuente</a>
+          <a href={r.fuenteUrl} target="_blank" rel="noreferrer" className="nota" aria-label={`Ver fuente de: ${r.corto}`}>Ver fuente</a>
         </div>
         <span className={`chip ${r.estado}`}>{ESTADO[r.estado]}</span>
       </div>
