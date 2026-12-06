@@ -83,7 +83,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
           )}
         </div>
         <div className="ancha">
-          <VistaBarrio proyecto={o.proyecto} />
+          <VistaBarrio proyecto={o.proyecto} datos={datos} />
           <div className="cifras">
             {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
           </div>

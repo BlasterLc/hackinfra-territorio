@@ -71,7 +71,7 @@ export const TUS_DATOS: { titulo: string; puntos: string[] }[] = [
   ] },
   { titulo: 'Qué sale de tu equipo', puntos: [
     'Las coordenadas de tu casa, y del destino de quien trabaja, se envían a nuestro servidor (Cloudflare), que consulta paraderos de Red Movilidad (vía Croma) y áreas de riesgo (Minvu). Nosotros no las guardamos.',
-    'Lo que buscas en «dónde viven» y en los destinos se consulta con esos mismos servicios.',
+    'Lo que buscas en «dónde viven» y en los destinos (una calle con su comuna, una estación o un lugar) se consulta con esos mismos servicios y con OpenStreetMap. Quitamos el número de la calle antes de consultar y redondeamos el punto a unos 100 metros.',
     'El mapa base (OpenFreeMap) recibe qué zona estás mirando.',
     'Para redactar el resumen enviamos solo el nombre del proyecto, el costo mensual de moverse y las horas al mes; un modelo (Velum) reescribe ese texto.',
     'Si usas voz o chat, lo que dices o escribes pasa por ElevenLabs.',

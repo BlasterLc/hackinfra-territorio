@@ -3,7 +3,7 @@ import { FICHA_VACIA, esFamiliaEjemplo } from './ejemplo'
 import type { Ficha } from './tipos'
 
 // Si el texto cambia, se sube la versión y todos los consentimientos se piden de nuevo.
-export const VERSION_TEXTO = 3
+export const VERSION_TEXTO = 4
 export type Cual = 'postulacion' | 'qr' | 'voz' | 'dictado'
 export type Consentimiento = { v: number } & Record<Cual, string | null>
 export const SIN_CONSENTIMIENTO: Consentimiento = { v: VERSION_TEXTO, postulacion: null, qr: null, voz: null, dictado: null }

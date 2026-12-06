@@ -4,6 +4,7 @@ import { notaTiempos } from '../../../lib/formato'
 import type { Datos } from '../../../lib/comparar'
 import { escenario } from '../../../lib/calculos'
 import { MAXIMO_PROYECTOS, filtrarPorComuna } from '../../../lib/estado'
+import { tonoDe } from '../../../lib/mapa'
 import { ordenarProyectos, type Criterio } from '../../../lib/orden'
 import { filasRanking, type FilaRanking } from '../../../lib/ranking-vista'
 import type { Entorno, Ficha, Proyecto } from '../../../lib/tipos'
@@ -29,9 +30,14 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
     return () => { vivo = false }
   }, [ficha.hogar?.lat, ficha.hogar?.lon])
 
-  const puntos = useMemo(() => datos.proyectos.map(p => ({ id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}` })), [datos])
   const orden = useMemo(() => (completa && criterio ? ordenarProyectos(ficha, datos, entornoHoy, criterio) : null), [ficha, datos, entornoHoy, criterio, completa])
   const ranking = orden && criterio ? filasRanking(orden, escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios, datos.red), criterio, comuna) : null
+  const filas = new Map([...(ranking?.puestos ?? []), ...(ranking?.sinDato ?? [])].map(r => [r.proyecto.id, r]))
+  const puntos = useMemo(() => datos.proyectos.map(p => {
+    const r = filas.get(p.id)
+    return { id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}`, tono: tonoDe(r?.cambio),
+      detalle: [`${p.viviendas} viviendas · ${p.estadoObra}`, r?.cambio?.texto].filter(Boolean).join(' · ') }
+  }), [datos, ranking])
   const comunas = [...new Set(datos.proyectos.map(p => p.comuna))].sort((a, b) => a.localeCompare(b, 'es'))
   const lleno = seleccion.length >= MAXIMO_PROYECTOS
 
@@ -81,7 +87,8 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
           )}
         </div>
         <div className="angosta">
-          <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} />
+          <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} conPopup />
+          {ranking && <p className="nota">Ámbar: baja tu tiempo de viaje. Gris: lo sube. Carbón: sin estimación. Naranja: elegido. Toca un punto para ver el detalle.</p>}
         </div>
       </div>
       <div className="barra-comparar">
