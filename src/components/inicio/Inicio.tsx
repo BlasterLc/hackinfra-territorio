@@ -8,8 +8,8 @@ export default function Inicio({ conteo, onEjemplo, onEmpezar }: Props) {
 
   return (
     <div className="portada con-vista">
-      <h1>Encuentra el subsidio que se ajusta a <em>tu familia</em> y deja tu ficha lista</h1>
-      <p style={{ fontSize: '1.2rem' }}>Te mostramos qué pide el programa, qué se cumple según lo que declaras y qué falta. Después puedes ver cómo cambiaría tu día en cada proyecto.</p>
+      <h1>Mira cómo cambia <em>tu día</em> en un proyecto con subsidio y deja tu ficha lista</h1>
+      <p style={{ fontSize: '1.2rem' }}>Elige hasta tres proyectos y compara tu viaje de hoy con el de allá. Además te mostramos qué pide el programa, qué se cumple según lo que declaras y qué falta.</p>
       <div className="fila">
         <button type="button" className="llamado" onClick={onEmpezar}>Empezar</button>
         <button type="button" className="enlace" onClick={onEjemplo}>Ver un ejemplo</button>
@@ -18,7 +18,7 @@ export default function Inicio({ conteo, onEjemplo, onEmpezar }: Props) {
         <li>Tu subsidio</li><li>Tu vida hoy</li><li>Compara proyectos</li><li>Tu ficha</li>
       </ol>
       <p className="nota">
-        {conteo && `${conteo.proyectos - conteo.ds49} proyectos DS19 y ${conteo.ds49} de comités DS49 en la Región Metropolitana, ${viviendas} viviendas declaradas. `}
+        {conteo && `${conteo.proyectos} proyectos de vivienda con subsidio en la Región Metropolitana, ${viviendas} viviendas declaradas. `}
         Datos de Minvu, Minsal, Mineduc y Red Movilidad, con enlace y fecha. No dice si calificas ni si hay cupo, y no pide RUT ni ClaveÚnica.
       </p>
       <figure className="vista-previa" aria-label="Así se ve tu ficha, con una familia de ejemplo">

@@ -15,9 +15,12 @@ test('los datos de postulación ya no se piden dentro del formulario de vida', (
   expect(readFileSync('src/components/formulario/Formulario.tsx', 'utf8')).not.toContain('Postulacion')
 })
 
-test('la portada habla del subsidio y la ficha antes que de la comparación', () => {
+test('la portada habla de cómo cambia tu día y de la ficha, sin nombrar programas', () => {
   const t = readFileSync('src/components/inicio/Inicio.tsx', 'utf8')
-  expect(t).toContain('Encuentra el subsidio')
+  expect(t).toContain('Mira cómo cambia <em>tu día</em> en un proyecto con subsidio y deja tu ficha lista')
+  expect(t).not.toContain('Encuentra el subsidio')
   expect(t).not.toContain('¿Cómo cambiaría')
+  // El programa (DS19, DS49) se explica en el pitch, no en la landing.
+  expect(t).not.toMatch(/DS ?\d+/)
 })
 
