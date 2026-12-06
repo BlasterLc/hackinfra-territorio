@@ -42,7 +42,7 @@ test('el rango del día cubre todos los viajes en horas completas', () => {
 })
 
 test('el titular anual separa la cifra destacada', () => {
-  expect(titularAnual({ horas: -300, jornadas: -37 })).toEqual({ destacado: '300 horas menos', resto: 'al año viajando', detalle: 'Son 37 jornadas de 8 horas. Estimado.' })
+  expect(titularAnual({ horas: -300, jornadas: -37 })).toEqual({ destacado: '300 horas menos', resto: 'al año viajando', detalle: 'Equivale a 37 días de trabajo de 8 horas. Estimado.' })
   expect(titularAnual({ horas: 145, jornadas: 18 }).destacado).toBe('145 horas más')
   expect(titularAnual({ horas: 0, jornadas: 0 }).destacado).toBe('Las mismas horas')
   expect(titularAnual(null).destacado).toBe('Sin dato')
@@ -84,7 +84,7 @@ test('el puesto no cambia al filtrar por comuna y los sin dato van aparte', () =
   expect(andes.puesto).toBeGreaterThan(1)
   expect(andes.detalle).toBe('87 h al mes viajando')
   // Sin suponer cambio de colegio (y con tiempos en línea recta): más horas, no menos.
-  expect(andes.cambio).toEqual({ texto: '124 h más al año', mejora: false })
+  expect(andes.cambio).toEqual({ texto: '124 h más al año que hoy', mejora: false })
   expect(solo.puestos.every(x => x.proyecto.comuna === 'Quilicura')).toBe(true)
   expect(todo.sinDato.length).toBeGreaterThan(0)
   expect(todo.sinDato[0]).toMatchObject({ puesto: null, detalle: 'Sin dato', cambio: null })

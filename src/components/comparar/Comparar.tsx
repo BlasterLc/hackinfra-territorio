@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
-import { barrasResultado } from '../../../lib/barras'
+import { CONFIG } from '../../../lib/config'
 import { lineaDelDia } from '../../../lib/dia'
-import { AVISO_DS49, etiquetaPrograma, metros, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
+import { AVISO_DS49, notaForma, notaServicios, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
-import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
+import type { Entorno, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
 import LineaDia from './LineaDia'
 import Recorridos from './Recorridos'
@@ -44,79 +44,62 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
   const directoHoy = useDirecto(ficha.hogar, trabajo?.destino ?? null)
   const directoAlla = useDirecto(o?.proyecto.punto ?? null, trabajo?.destino ?? null)
 
-  const [resumenes, setResumenes] = useState<Record<string, string>>({})
-  const clave = o && entornoHoy ? `${o.proyecto.id}|${o.escenario.horasMes}|${o.escenario.costoMoverseMes}|${hoy.horasMes}|${hoy.costoMoverseMes}` : ''
-  useEffect(() => {
-    if (clave && !resumenes[clave]) pedirResumen(hoy, o.escenario).then(r => setResumenes(s => ({ ...s, [clave]: r.texto })))
-  }, [clave])
-
   const faltan = faltantesMinimos(ficha)
   if (faltan.length) return <section className="tarjeta"><h2>Faltan datos</h2><p>Falta: {faltan.join(', ')}.</p><button type="button" className="principal" onClick={onFicha}>Completar mi ficha</button></section>
   if (!o) return <section className="tarjeta"><h2>Aún no eliges proyectos</h2><button type="button" className="principal" onClick={onProyectos}>Elegir proyectos</button></section>
 
   const t = titularAnual(o.diferencia)
-  const barras = barrasResultado(hoy.horasMes, o.escenario.horasMes, o.supuesto ? o.supuesto.horasMes : undefined)
-  const salud = (e: Escenario) => (e.entorno?.salud ? metros(e.entorno.salud.metros) : 'Sin dato')
-  const colegios = (e: Escenario) => (e.entorno?.colegios1km ? `${e.entorno.colegios1km.total} · ${e.entorno.colegios1km.gratuitos} gratuitos` : 'Sin dato')
-  const horas = (e: Escenario) => (e.horasMes === null ? 'Sin dato' : `${Math.round(e.horasMes)} h`)
+  const [resumenes, setResumenes] = useState<Record<string, string>>({})
+  const clave = o && entornoHoy ? `${o.proyecto.id}|${o.escenario.horasMes}|${o.escenario.costoMoverseMes}|${hoy.horasMes}|${hoy.costoMoverseMes}` : ''
+  useEffect(() => {
+    if (clave && !resumenes[clave]) pedirResumen(hoy, o.escenario).then(r => setResumenes(x => ({ ...x, [clave]: r.texto })))
+  }, [clave])
+
+  const tono = o.diferencia && o.diferencia.horas < 0 ? 'gana' : o.diferencia && o.diferencia.horas > 0 ? 'pierde' : undefined
+  const cambio = o.supuesto ? titularAnual(o.supuesto.diferencia) : null
+  const alAnio = (h: number | null) => (h === null ? null : Math.round((h / CONFIG.SEMANAS_MES) * CONFIG.SEMANAS_ANIO))
+  const anioHoy = alAnio(hoy.horasMes)
+  const anioAlla = alAnio(o.escenario.horasMes)
+  const quien = o.supuesto ? o.supuesto.etiquetas.join(' y ') : ''
+  const total = (e: typeof hoy) => (e.viviendaMes !== null && e.costoMoverseMes !== null && e.totalMes !== null ? pesos(e.totalMes) : null)
+  const totalHoy = total(hoy)
+  const totalAlla = total(o.escenario)
   const plata = (n: number | null) => (n === null ? 'Sin dato' : pesos(n))
-  const cifras: [string, (e: Escenario) => string][] = [
-    ['Moverse al mes', e => plata(e.costoMoverseMes)], ['Horas al mes viajando', horas], ['Salud más cercana', salud], ['Colegios a 1 km', colegios],
-  ]
   const faltaTodo = [...new Set([...hoy.faltan, ...o.escenario.faltan])]
 
   return (
     <>
-      <h1>Comparar</h1>
+      <h1>Comparar dónde vivir</h1>
       <div className="fila" role="group" aria-label="Proyecto que se compara">
         {opciones.map(x => <button key={x.proyecto.id} type="button" aria-pressed={x === o} onClick={() => setActivo(x.proyecto.id)}>{x.proyecto.nombre}</button>)}
-        <button type="button" onClick={onProyectos}>Cambiar proyectos</button>
+        <button type="button" className="enlace" onClick={onProyectos}>Cambiar proyectos</button>
       </div>
 
       <div className="columnas">
         <div>
           <section className="titular">
-            <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}{etiquetaPrograma(o.proyecto) ? ` (${etiquetaPrograma(o.proyecto)}: no es oferta abierta)` : ''}</small>
-            <div className="barras-resultado" role="img" aria-label={`Horas al mes viajando. ${barras.map(b => `${b.etiqueta}: ${b.valor}`).join('. ')}.`}>
-              {barras.map(b => (
-                <div key={b.etiqueta} className={`barra ${b.tono}`} aria-hidden="true">
-                  <b>{b.etiqueta}</b><div><i style={{ width: `${b.pct ?? 0}%` }} /></div><span>{b.valor}</span>
-                </div>
-              ))}
-            </div>
-            {o.supuesto ? (
-              <>
-                <div className="resultado"><small>Si {o.supuesto.etiquetas.join(' y ')} sigue en su colegio</small><h2>{t.destacado} {t.resto}</h2></div>
-                <div className="resultado"><small>Si se cambia a {o.supuesto.colegio}</small><h2>{titularAnual(o.supuesto.diferencia).destacado} {titularAnual(o.supuesto.diferencia).resto}</h2></div>
-                <p>{notaSupuesto}</p>
-              </>
-            ) : (
-              <>
-                <h2>{t.destacado} {t.resto}</h2>
-                <p>{t.detalle}</p>
-              </>
-            )}
+            <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
+            <h2 className={tono}>{t.destacado} {t.resto}{tono ? ' que hoy' : ''}</h2>
+            {anioHoy !== null && anioAlla !== null && <p>Toda tu familia, ida y vuelta: hoy {anioHoy} h al año y allá {anioAlla} h. Estimado.</p>}
+            {o.supuesto && cambio && <p className="nota">Si {quien} se cambia a otro colegio: <b>{cambio.destacado} {cambio.resto}</b> (no sabemos si hay matrícula).</p>}
           </section>
+          <p className="en-simple" aria-live="polite"><b>En simple: </b>{resumenes[clave] ?? o.plantilla}</p>
           {o.proyecto.programa === 'DS49' && <section className="tarjeta aviso" role="note"><p>{AVISO_DS49}</p></section>}
-          <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} personas={o.personas} />
+          <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />
         </div>
         <div className="ancha">
           <VistaBarrio proyecto={o.proyecto} datos={datos} hogar={ficha.hogar} />
+          <label className="campo">Arriendo o dividendo al mes ($)
+            <input type="number" min="0" inputMode="numeric" placeholder="no sé todavía" value={ficha.viviendaPorProyecto[o.proyecto.id] ?? ''}
+              onChange={e => onCambio({ ...ficha, viviendaPorProyecto: { ...ficha.viviendaPorProyecto, [o.proyecto.id]: numeroOpcional(e.target.value) } })} />
+          </label>
           <div className="cifras">
-            {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
+            <div className="cifra"><span>Moverse al mes</span><strong>{plata(o.escenario.costoMoverseMes)}</strong><span>Hoy: {plata(hoy.costoMoverseMes)}</span></div>
+            {totalHoy && totalAlla && <div className="cifra"><span>Total al mes</span><strong>{totalAlla}</strong><span>Hoy: {totalHoy}</span></div>}
           </div>
+          {faltaTodo.length > 0 && <p className="nota">Sin dato todavía: {faltaTodo.join('; ')}.</p>}
         </div>
       </div>
-
-      <section className="tarjeta">
-        <h2>En simple</h2>
-        <p aria-live="polite">{resumenes[clave] ?? o.plantilla}</p>
-        <label className="campo">Arriendo o dividendo estimado en {o.proyecto.nombre}, al mes ($)
-          <input type="number" min="0" inputMode="numeric" placeholder="no sé todavía" value={ficha.viviendaPorProyecto[o.proyecto.id] ?? ''}
-            onChange={e => onCambio({ ...ficha, viviendaPorProyecto: { ...ficha.viviendaPorProyecto, [o.proyecto.id]: numeroOpcional(e.target.value) } })} />
-        </label>
-        {faltaTodo.length > 0 && <p className="nota">Sin dato todavía: {faltaTodo.join('; ')}.</p>}
-      </section>
 
       <details className="tarjeta detalle">
         <summary>Ver cómo llegaría, la tabla y las fuentes</summary>
@@ -151,6 +134,14 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         </div>
         <p className="nota">*No significa sin riesgo.{hoy.entorno?.fueraDeRed || o.escenario.entorno?.fueraDeRed ? ' Sin paradero Red a 800 m no estimamos costo ni horas en transporte; puede haber otro transporte.' : ''}</p>
 
+        <h2>Cómo se calcula</h2>
+        <ul className="nota">
+          <li>{notaTiempos(!!datos.red)}</li>
+          {o.supuesto && <li>{notaSupuesto}</li>}
+          <li>{notaForma}</li>
+          <li>{notaServicios}</li>
+        </ul>
+
         {datos.fuentes && (
           <>
             <h2>De dónde sale cada dato</h2>
@@ -158,8 +149,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
           </>
         )}
       </details>
-      <button type="button" className="principal ancho" onClick={onSiguiente}>Ver mi ficha para el Serviu →</button>
-      <p className="nota">{notaTiempos(!!datos.red)}</p>
+      <div className="barra-cta"><button type="button" className="principal ancho" onClick={onSiguiente}>Ver mi ficha para el Serviu →</button></div>
     </>
   )
 }

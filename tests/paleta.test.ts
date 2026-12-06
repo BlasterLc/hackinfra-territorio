@@ -57,10 +57,9 @@ test('barrasResultado: Hoy neutro, el color de Allá lo pone el resultado', () =
   expect(sin[1].tono).toBe('neutro')
 })
 
-test('Comparar reemplaza la losa de cifra gigante por dos barras y una frase', () => {
+test('Comparar reemplaza la losa de cifra gigante por una frase; las horas no se repiten en barras', () => {
   const c = leer('src/components/comparar/Comparar.tsx')
-  expect(c).toContain('barrasResultado')
-  expect(c).toContain('className="barras-resultado"')
+  expect(c).not.toContain('barras-resultado')
   expect(c).not.toContain('<h2><span>{t.destacado}</span>')
   expect(css).not.toMatch(/\.titular \{[^}]*background: var\(--carbon\)/)
   expect(css).not.toMatch(/\.titular h2 span \{[^}]*clamp\(2\.8rem/)
