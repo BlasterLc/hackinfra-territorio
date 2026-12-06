@@ -43,6 +43,8 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
   const abierto = useRef<Popup | null>(null)
   const tiene = (k: Clave) => (k === 'metro' ? !!capas?.metro?.lineas.length : !!capas?.[k]?.length)
   const disponibles = (Object.keys(ROTULOS) as Clave[]).filter(tiene)
+  // En el teléfono el mapa es chico: las capas parten cerradas y se abren con un botón.
+  const [abiertas, setAbiertas] = useState(() => typeof matchMedia === 'function' && matchMedia('(min-width: 41rem)').matches)
   const [encendidas, setEncendidas] = useState<Record<Clave, boolean>>({ metro: true, colegios: false, salud: false })
   const acciones = useRef({ onElegir, onClicMapa })
   acciones.current = { onElegir, onClicMapa }
@@ -177,16 +179,23 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
       <div ref={caja} className="mapa" />
       <button type="button" className="recentrar" onClick={recentrar}>Volver a encuadrar</button>
       {disponibles.length > 0 && (
-        <fieldset className="capas">
-          <legend>Mostrar en el mapa</legend>
-          {disponibles.map(k => (
-            <label key={k}>
-              <input type="checkbox" checked={encendidas[k]} onChange={e => setEncendidas(c => ({ ...c, [k]: e.target.checked }))} />
-              <span className={`punto-capa ${k}`} aria-hidden="true" />{ROTULOS[k]}
-            </label>
-          ))}
-          {encendidas.colegios || encendidas.salud ? <small>Colegios y salud aparecen al acercarte.</small> : null}
-        </fieldset>
+        <div className="capas-caja">
+          <button type="button" className="capas-boton" aria-expanded={abiertas} aria-controls="lista-capas" onClick={() => setAbiertas(a => !a)}>
+            Capas <span aria-hidden="true">{abiertas ? '▴' : '▾'}</span>
+          </button>
+          {abiertas && (
+            <fieldset className="capas" id="lista-capas">
+              <legend>Mostrar en el mapa</legend>
+              {disponibles.map(k => (
+                <label key={k}>
+                  <input type="checkbox" checked={encendidas[k]} onChange={e => setEncendidas(c => ({ ...c, [k]: e.target.checked }))} />
+                  <span className={`punto-capa ${k}`} aria-hidden="true" />{ROTULOS[k]}
+                </label>
+              ))}
+              {encendidas.colegios || encendidas.salud ? <small>Colegios y salud aparecen al acercarte.</small> : null}
+            </fieldset>
+          )}
+        </div>
       )}
     </div>
   )
