@@ -10,6 +10,7 @@ import TusDatos from './components/datos/TusDatos'
 import Comparar from './components/comparar/Comparar'
 import Cabecera from './components/comun/Cabecera'
 import Formulario from './components/formulario/Formulario'
+import Agregado from './components/agregado/Agregado'
 import Inicio from './components/inicio/Inicio'
 import Perfil from './components/perfil/Perfil'
 import Proyectos from './components/proyectos/Proyectos'
@@ -75,7 +76,7 @@ export default function App() {
     <>
       <Cabecera paso={paso} onPaso={setPaso} />
       <main>
-        {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onEmpezar={() => setPaso('subsidio')} />}
+        {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onEmpezar={() => setPaso('subsidio')} onAgregado={() => setPaso('agregado')} />}
 
         {paso === 'subsidio' && <Subsidio ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('ficha')} />}
 
@@ -103,6 +104,7 @@ export default function App() {
             onFicha={() => setPaso('ficha')} onProyectos={() => setPaso('proyectos')} onSiguiente={() => setPaso('siguiente')} />
         ))}
 
+        {paso === 'agregado' && <Agregado onVolver={() => setPaso('modo')} />}
         {paso === 'perfil' && (!datos ? espera : (
           <Perfil datos={datos} ficha={fichaVista} seleccion={seleccion} onFicha={() => setPaso('ficha')} onProyectos={() => setPaso('proyectos')}
             onComparar={() => setPaso('comparar')} onSiguiente={() => setPaso('siguiente')} onEjemplo={usarEjemplo} onBorrar={borrar} />

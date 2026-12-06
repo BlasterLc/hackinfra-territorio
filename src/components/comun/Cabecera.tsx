@@ -40,7 +40,7 @@ export default function Cabecera({ paso, onPaso }: { paso: Paso; onPaso: (p: Pas
             </nav>
             <div className="menu-paso" onKeyDown={cerrarConEscape}>
               <button ref={boton} type="button" aria-expanded={abierto} aria-controls="menu-pasos" onClick={() => setAbierto(a => !a)}>
-                Paso {n + 1} de {PASOS_FLUJO.length} · {PASOS_FLUJO[n]?.[1]} <span aria-hidden="true">{abierto ? '▴' : '▾'}</span>
+                {n < 0 ? 'Ir a un paso' : `Paso ${n + 1} de ${PASOS_FLUJO.length} · ${PASOS_FLUJO[n][1]}`} <span aria-hidden="true">{abierto ? '▴' : '▾'}</span>
               </button>
               {abierto && (
                 <ul id="menu-pasos">{PASOS_FLUJO.map(([id, nombre]) => (

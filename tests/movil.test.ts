@@ -6,7 +6,7 @@ const leer = (p: string) => readFileSync(p, 'utf8')
 test('en el teléfono la barra de pasos es «Paso N de 6» con un menú, no seis botones cortados', () => {
   const t = leer('src/components/comun/Cabecera.tsx')
   expect(t).toContain('aria-expanded')
-  expect(t).toMatch(/Paso \{/)
+  expect(t).toMatch(/Paso \$\{n \+ 1\} de \$\{PASOS_FLUJO\.length\}/)
   expect(leer('src/estilos.css')).toMatch(/\.menu-paso/)
 })
 

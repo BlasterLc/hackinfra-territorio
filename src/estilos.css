@@ -244,3 +244,10 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 
 .escala-problema { font-size: 1.05rem; max-width: 40rem; margin: 0; }
 .escala-problema strong { font-family: var(--titulos); font-size: 1.15em; }
+
+.titular-agr { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.agr-lista { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.agr-valor { font-size: .9rem; color: var(--suave); }
+.agr-barra { height: .5rem; background: var(--gris); border-radius: 4px; margin-top: .25rem; }
+.agr-barra span { display: block; height: 100%; border-radius: 4px; }
+.agr-barra .gana { background: var(--gana); } .agr-barra .pierde { background: var(--pierde); }

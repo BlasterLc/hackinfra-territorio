@@ -1,7 +1,7 @@
 import { FICHA_VACIA } from './ejemplo'
 import type { Ficha, Proyecto } from './tipos'
 
-export type Paso = 'modo' | 'subsidio' | 'ficha' | 'proyectos' | 'comparar' | 'siguiente' | 'perfil'
+export type Paso = 'modo' | 'agregado' | 'subsidio' | 'ficha' | 'proyectos' | 'comparar' | 'siguiente' | 'perfil'
 // Subsidio, proyección de vida y, al final, la ficha para el Serviu: así el código ya lleva los proyectos elegidos.
 // Los ids antiguos se mantienen.
 export const PASOS_FLUJO: [Paso, string][] = [
