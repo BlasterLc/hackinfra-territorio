@@ -1,12 +1,13 @@
 // Ordena todos los proyectos para una familia. Es el mismo cálculo de la comparación, uno por proyecto.
-import { diferenciaAnual, escenario } from './calculos'
+import { diferenciaAnual, escenario, sinCambioDeColegio } from './calculos'
 import type { Datos } from './comparar'
 import type { Entorno, Escenario, Ficha, Proyecto } from './tipos'
 
 export type Criterio = 'horas' | 'costo'
 export type Puesto = { proyecto: Proyecto; escenario: Escenario; diferencia: ReturnType<typeof diferenciaAnual> }
 
-export function ordenarProyectos(ficha: Ficha, datos: Datos, entornoHoy: Entorno | null, criterio: Criterio): { puestos: Puesto[]; sinDato: Puesto[] } {
+export function ordenarProyectos(fichaCompleta: Ficha, datos: Datos, entornoHoy: Entorno | null, criterio: Criterio): { puestos: Puesto[]; sinDato: Puesto[] } {
+  const ficha = sinCambioDeColegio(fichaCompleta)  // el mismo supuesto que el titular de Comparar: sin cambio de colegio
   const hoy = escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios, datos.red)
   const todos = datos.proyectos.map(proyecto => {
     const e = escenario(ficha, proyecto, datos.precios, datos.red)

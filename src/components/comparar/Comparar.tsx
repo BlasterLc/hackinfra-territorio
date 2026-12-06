@@ -3,7 +3,7 @@ import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
 import { barrasResultado } from '../../../lib/barras'
 import { lineaDelDia } from '../../../lib/dia'
-import { metros, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
+import { frasesSupuesto, metros, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
 import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
@@ -86,11 +86,9 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
             </div>
             <h2>{t.destacado} {t.resto}</h2>
             <p>{t.detalle}</p>
+            {o.supuesto && <p>{frasesSupuesto(o.supuesto.etiquetas, o.supuesto.colegio, o.supuesto.horasExtra)}</p>}
           </section>
-          <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />
-          {ficha.integrantes.some(i => i.rol === 'estudio' && i.puedeCambiarColegio) && o.proyecto.entorno.colegioCercano && (
-            <p className="nota">Allá se supone que quien puede cambiar de colegio va a {o.proyecto.entorno.colegioCercano.nombre}. No sabemos si tiene matrícula.</p>
-          )}
+          <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} personas={o.personas} />
         </div>
         <div className="ancha">
           <VistaBarrio proyecto={o.proyecto} datos={datos} hogar={ficha.hogar} />
