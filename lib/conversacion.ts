@@ -51,7 +51,7 @@ export function resumenFicha(f: Ficha): [string, string][] {
     ...f.integrantes.map((i): [string, string] =>
       [i.etiqueta, `${i.destinoNombre ?? 'Sin destino'} · ${i.horaEntrada} a ${i.horaSalida} · ${i.medio === 'auto' ? 'auto' : 'transporte público'}`]),
     ['Vivienda al mes', f.gastos.viviendaActual === null ? 'Sin dato' : pesos(f.gastos.viviendaActual)],
-    ['Otros gastos', f.gastos.otros === null ? 'Sin dato' : pesos(f.gastos.otros)],
+    ['Cuentas y otros gastos', f.gastos.otros === null ? 'Sin dato' : pesos(f.gastos.otros)],
     ['Registro Social de Hogares', tramoRSH === null ? 'Sin dato' : `${tramoRSH}%`],
     ['Ahorro', ahorroUF === null ? 'Sin dato' : `${ahorroUF} UF`],
     ['Subsidio sin aplicar', s === null ? 'Sin dato' : s ? 'Sí' : 'No'],
