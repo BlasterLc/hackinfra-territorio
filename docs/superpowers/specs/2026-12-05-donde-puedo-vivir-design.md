@@ -206,7 +206,7 @@ y su contexto (dónde viven, estudian, consultorios cerca).
 
 | Parte | Elección |
 |---|---|
-| App | Next.js con TypeScript, publicada en Vercel |
+| App | Vite + React + TypeScript, publicada en Cloudflare Workers (archivos estáticos + rutas `/api`). Sin AWS (decidido el 5-dic) |
 | Mapa | MapLibre GL con fondo de OpenFreeMap |
 | Cruces geográficos | Funciones propias de distancia; riesgo consultado al servicio del Minvu (sin Turf) |
 | Datos | JSON generado antes y versionado en el repo |

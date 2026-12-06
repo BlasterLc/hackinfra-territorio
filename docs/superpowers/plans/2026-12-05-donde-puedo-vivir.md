@@ -4,9 +4,11 @@
 
 **Goal:** Una app pública donde una familia cuenta su situación (formulario, voz o chat) y compara su día hoy y en hasta 3 proyectos DS19 de la RM.
 
-**Architecture:** Next.js sin base de datos. Scripts generan JSON estático en `public/data/`; los cálculos son funciones puras en `lib/`; las rutas de servidor solo hablan con Croma, Minvu, ElevenLabs y Velum. Los tres modos de ingreso llenan el mismo tipo `Ficha`.
+**Architecture:** App de una página en React, servida por un Worker de Cloudflare, sin base de datos. Scripts generan JSON estático en `public/data/`; los cálculos son funciones puras en `lib/`; las rutas de servidor solo hablan con Croma, Minvu, ElevenLabs y Velum. Los tres modos de ingreso llenan el mismo tipo `Ficha`.
 
-**Tech Stack:** Next.js 16, TypeScript estricto, Vitest 5, MapLibre GL 6 (fondo `https://tiles.openfreemap.org/styles/liberty`), `@elevenlabs/react` 1.x, `qrcode`, Python 3 (solo biblioteca estándar) y `node-unrar-js` para datos, Vercel.
+**Tech Stack:** Vite 8, React 19, `@cloudflare/vite-plugin`, Wrangler 4, TypeScript estricto, Vitest 5, MapLibre GL 6 (fondo `https://tiles.openfreemap.org/styles/liberty`), `@elevenlabs/react` 1.x, `qrcode`, Python 3 (solo biblioteca estándar) y `node-unrar-js` para datos. Sin AWS.
+
+Diagrama del flujo: `docs/diagramas/flujo-app.html`.
 
 **Spec:** `docs/superpowers/specs/2026-12-05-donde-puedo-vivir-design.md`
 
@@ -14,9 +16,9 @@
 
 | Computador | Frente | Tareas | Rama | Archivos propios |
 |---|---|---|---|---|
-| A | Base, interfaz, comparación | A1 a A5 | `interfaz` (A1 va directo a `main`) | `app/` (salvo `app/api`), `components/{mapa,formulario,comparacion}` |
-| B | Datos, cálculos, requisitos | B1 a B4 | `datos` | `scripts/`, `public/data/`, `lib/{geo,calculos,entorno,requisitos}.ts`, `app/api/entorno` |
-| C | Voz, chat, ficha Serviu | C1 a C5 | `voz` | `components/{voz,chat,serviu}`, `lib/{ficha,ficha-serviu}.ts`, `app/api/{lugares,voz,resumen}`, `app/serviu` |
+| A | Base, interfaz, comparación | A1 a A5 | `interfaz` (A1 va directo a `main`) | `src/` (salvo carpetas de C), `src/components/{mapa,formulario,comparacion}` |
+| B | Datos, cálculos, requisitos | B1 a B4 | `datos` | `scripts/`, `public/data/`, `lib/{geo,calculos,entorno,requisitos}.ts`, `worker/rutas/entorno.ts` |
+| C | Voz, chat, ficha Serviu | C1 a C5 | `voz` | `src/components/{voz,chat,serviu}`, `lib/{ficha,ficha-serviu}.ts`, `worker/rutas/{lugares,voz,resumen}.ts` |
 
 **Para partir en cada computador:** clonar, copiar `.env` recibido en privado, `npm install`, abrir el agente y decir: «Lee el spec y el plan; ejecuta las tareas del frente X con superpowers:executing-plans».
 
@@ -41,7 +43,7 @@
 - Riesgo sin categorías: «sin zona marcada en el plan regulador (no significa sin riesgo)».
 - El código calcula; ningún modelo calcula ni inventa cifras.
 - Serviu: no decir que nos apoya ni que nos pidió algo.
-- Llaves solo en `.env` y en Vercel, usadas solo en rutas de servidor: `CROMA_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID`, `VELUM_API_KEY`, `VELUM_BASE_URL`, `VELUM_MODEL`.
+- Llaves solo en `.env` (local) y como secretos del Worker (`npx wrangler secret put`), usadas solo en `worker/`: `CROMA_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID`, `VELUM_API_KEY`, `VELUM_BASE_URL`, `VELUM_MODEL`.
 - No guardar en el repo `MRUN` ni `RUT_SOSTENEDOR` de Mineduc.
 - Créditos Croma: toda consulta de script se cachea en `data/cache/` y no se repite.
 - Commits pequeños, sin atribución a asistentes (nada de `Co-Authored-By` ni «Generated with»). `git pull --rebase` antes de subir; fusionar a `main` al terminar cada tarea.
@@ -60,7 +62,9 @@
 
 ### Task A1: Base del proyecto y contrato común (bloquea a B y C)
 
-**Files:** Create: `package.json`, `tsconfig.json`, `next.config.ts`, `app/layout.tsx`, `app/page.tsx`, `lib/tipos.ts`, `lib/config.ts`, `lib/ejemplo.ts`, `public/data/proyectos.json`, `public/data/precios.json`, `.env.example`. Test: `tests/contrato.test.ts`
+**Files:** Create: `package.json`, `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, `wrangler.jsonc`, `index.html`, `src/{main.tsx,App.tsx}`, `worker/{index,env}.ts`, `worker/rutas/{entorno,lugares,voz,resumen}.ts`, `lib/tipos.ts`, `lib/config.ts`, `lib/ejemplo.ts`, `public/data/proyectos.json`, `public/data/precios.json`, `.env.example`. Test: `tests/contrato.test.ts`, `tests/worker.test.ts`
+
+**Rutas (contrato):** `worker/env.ts` exporta `Env` (las llaves, todas opcionales) y `type Ruta = (req: Request, env: Env) => Promise<Response>`. `worker/index.ts` reparte `/api/entorno`, `/api/lugares`, `/api/voz/sesion` y `/api/resumen`; cada archivo de `worker/rutas/` exporta por defecto una `Ruta` que parte respondiendo 501. B y C solo editan sus archivos de ruta.
 
 **Interfaces — Produces** (`lib/tipos.ts`, primer commit, antes del resto):
 
@@ -112,13 +116,13 @@ test('la familia de ejemplo y sus proyectos existen', () => {
   for (const id of PROYECTOS_EJEMPLO) expect(ids).toContain(id)
 })
 ```
-- [ ] **Step 3:** Instalar `next react react-dom maplibre-gl` y de desarrollo `typescript vitest @types/react @types/node`; scripts `dev`, `build`, `test`. Crear archivos.
+- [ ] **Step 3:** Instalar `react react-dom maplibre-gl` y de desarrollo `vite @vitejs/plugin-react @cloudflare/vite-plugin wrangler typescript vitest @types/react @types/react-dom @types/node`; scripts `dev`, `build`, `test`, `deploy`. Crear archivos.
 - [ ] **Step 4:** `npm test` pasa y `npm run build` termina sin errores.
-- [ ] **Step 5:** Commit y push a `main`. Importar el repo en vercel.com (inicio de sesión manual del dueño; no hay CLI instalada) y comprobar que la URL pública carga.
+- [ ] **Step 5:** Commit y push a `main`. Con la sesión iniciada por el dueño (`npx wrangler login`), `npm run deploy` y comprobar que la URL pública carga.
 
 ### Task A2: Flujo, estado y proyectos
 
-**Files:** Create: `lib/estado.ts`, `components/mapa/Mapa.tsx`, `components/mapa/ListaProyectos.tsx`; Modify: `app/page.tsx`. Test: `tests/estado.test.ts`
+**Files:** Create: `lib/estado.ts`, `src/components/mapa/Mapa.tsx`, `src/components/mapa/ListaProyectos.tsx`; Modify: `src/App.tsx`. Test: `tests/estado.test.ts`
 
 **Interfaces — Produces:** `type Paso = 'modo'|'ficha'|'proyectos'|'comparar'|'siguiente'`; `alternarProyecto(sel: string[], id: string): string[]` (máximo 3); `cargarFicha(texto: string | null): Ficha`; `<Mapa puntos={{id,punto,etiqueta}[]} seleccion={string[]} onElegir={(id)=>void} onClicMapa={(p:Punto)=>void}/>`.
 
@@ -128,7 +132,7 @@ test('la familia de ejemplo y sus proyectos existen', () => {
 
 ### Task A3: Formulario por niveles
 
-**Files:** Create: `components/formulario/Formulario.tsx`, `lib/validar-ficha.ts`. Test: `tests/validar-ficha.test.ts`
+**Files:** Create: `src/components/formulario/Formulario.tsx`, `lib/validar-ficha.ts`. Test: `tests/validar-ficha.test.ts`
 
 **Interfaces — Consumes:** `PropsEntrada`, `Mapa`. **Produces:** `faltantesMinimos(f: Ficha): string[]`; `<Formulario {...PropsEntrada}/>`.
 
@@ -138,7 +142,7 @@ test('la familia de ejemplo y sus proyectos existen', () => {
 
 ### Task A4: Comparación y «un día en tu nueva vida»
 
-**Files:** Create: `components/comparacion/{UnDia,Tabla,Comparacion}.tsx`, `lib/formato.ts`. Test: `tests/formato.test.ts`
+**Files:** Create: `src/components/comparacion/{UnDia,Tabla,Comparacion}.tsx`, `lib/formato.ts`. Test: `tests/formato.test.ts`
 
 **Interfaces — Consumes:** `escenario`, `diferenciaAnual` (B1), `entornoBasico` (B2), `/api/entorno` (B3). Hasta que existan, usar `Escenario` fijos del mismo tipo. **Produces:** `pesos(n: number | null): string`; `metros(n: number | null): string`; `fraseAnual(d: {horas:number; jornadas:number} | null): string`.
 
@@ -148,7 +152,7 @@ test('la familia de ejemplo y sus proyectos existen', () => {
 
 ### Task A5: Carrera de mañanas (solo tras el flujo completo)
 
-**Files:** Create: `components/comparacion/Carrera.tsx`, `lib/carrera.ts`. Test: `tests/carrera.test.ts`
+**Files:** Create: `src/components/comparacion/Carrera.tsx`, `lib/carrera.ts`. Test: `tests/carrera.test.ts`
 
 **Interfaces — Produces:** `avance(minutosViaje: number, minutoActual: number): number` en `[0,1]`.
 
@@ -217,7 +221,7 @@ Fuentes (comprobadas):
 
 ### Task B3: Transporte y riesgo
 
-**Files:** Create: `scripts/datos/paraderos.py`, `lib/croma.ts`, `app/api/entorno/route.ts`; Modify: `public/data/proyectos.json`. Test: `tests/croma.test.ts`
+**Files:** Create: `scripts/datos/paraderos.py`, `lib/croma.ts`; Modify: `worker/rutas/entorno.ts`, Modify: `public/data/proyectos.json`. Test: `tests/croma.test.ts`
 
 **Interfaces — Produces:** `paraderosCerca(p: Punto, fetcher?: typeof fetch): Promise<Pick<Entorno,'paradero'|'metro'>>`; `GET /api/entorno?lat&lon` → `{paradero, metro, riesgo}`; fuera del rectángulo de la RM → 400.
 
@@ -246,7 +250,7 @@ Croma: `POST https://api.croma.run/cl/red-movilidad/stops-search/v1`, `Authoriza
 
 ### Task C2: Herramientas comunes y búsqueda de lugares
 
-**Files:** Create: `lib/ficha.ts`, `app/api/lugares/route.ts`, `lib/lugares.ts`. Test: `tests/ficha.test.ts`
+**Files:** Create: `lib/ficha.ts`, `lib/lugares.ts`; Modify: `worker/rutas/lugares.ts`. Test: `tests/ficha.test.ts`
 
 **Interfaces — Produces:** `type Llamada = { nombre: 'agregar_integrante'|'fijar_lugar'|'fijar_gasto'|'fijar_postulacion'; args: Record<string, unknown> }`; `aplicarHerramienta(f: Ficha, c: Llamada): { ficha: Ficha; mensaje: string; ok: boolean }`; `buscarLugares(q: string, fetcher?: typeof fetch): Promise<{ nombre: string; punto: Punto }[]>` (máximo 3, misma ruta de Croma con `query`); `GET /api/lugares?q=` → `{candidatos}`.
 
@@ -257,7 +261,7 @@ Args: `agregar_integrante {rol, medio, diasSemana, horaEntrada, horaSalida}` (et
 
 ### Task C3: Voz y chat
 
-**Files:** Create: `components/voz/Voz.tsx`, `components/chat/Chat.tsx`, `components/voz/ResumenFicha.tsx`, `app/api/voz/sesion/route.ts`. Test: `tests/voz.test.ts`
+**Files:** Create: `src/components/voz/Voz.tsx`, `src/components/chat/Chat.tsx`, `src/components/voz/ResumenFicha.tsx`; Modify: `worker/rutas/voz.ts`. Test: `tests/voz.test.ts`
 
 **Interfaces — Consumes:** `PropsEntrada`, `aplicarHerramienta`, `/api/lugares`. **Produces:** `<Voz/>`, `<Chat/>` con `PropsEntrada`; `GET /api/voz/sesion` → `{url}` firmada, 503 si faltan llaves.
 
@@ -267,7 +271,7 @@ Args: `agregar_integrante {rol, medio, diasSemana, horaEntrada, horaSalida}` (et
 
 ### Task C4: Ficha para el Serviu con QR
 
-**Files:** Create: `lib/ficha-serviu.ts`, `components/serviu/FichaServiu.tsx`, `app/serviu/page.tsx`. Test: `tests/ficha-serviu.test.ts`
+**Files:** Create: `lib/ficha-serviu.ts`, `src/components/serviu/{FichaServiu,PaginaServiu}.tsx`. Test: `tests/ficha-serviu.test.ts`
 
 **Interfaces — Consumes:** `evaluarRequisitos`, `AVISO_PRIORIDAD` (B4). **Produces:** `type ResumenServiu = { v: 1; requisitos: { id: string; estado: Requisito['estado'] }[]; proyectos: string[]; subsidioSinAplicar: boolean | null }`; `codificar(r: ResumenServiu): string`; `decodificar(s: string): ResumenServiu | null`; `<FichaServiu ficha seleccion/>`.
 
@@ -277,7 +281,7 @@ Args: `agregar_integrante {rol, medio, diasSemana, horaEntrada, horaSalida}` (et
 
 ### Task C5: Resumen en lenguaje simple (y audio si sobra tiempo)
 
-**Files:** Create: `lib/resumen.ts`, `app/api/resumen/route.ts`. Test: `tests/resumen.test.ts`
+**Files:** Create: `lib/resumen.ts`; Modify: `worker/rutas/resumen.ts`. Test: `tests/resumen.test.ts`
 
 **Interfaces — Produces:** `resumenPlantilla(hoy: Escenario, otro: Escenario): string`; `cifrasValidas(texto: string, permitido: string): boolean` (todo número de `texto` aparece en `permitido`); `POST /api/resumen {hoy, otro}` → `{texto, origen:'modelo'|'plantilla'}`.
 
@@ -288,7 +292,7 @@ Args: `agregar_integrante {rol, medio, diasSemana, horaEntrada, horaSalida}` (et
 
 ### Task Z: Integración y entrega
 
-- [ ] A conecta `Voz`, `Chat`, `FichaServiu` y el resumen en `app/page.tsx`.
+- [ ] A conecta `Voz`, `Chat`, `FichaServiu` y el resumen en `src/App.tsx`, y la ruta `/serviu` con `PaginaServiu`.
 - [ ] `npm test` y `npm run build` limpios en `main`.
 - [ ] Recorrido del criterio de término del spec en teléfono y computador, sobre la URL pública.
 - [ ] README: problema, solución, fuentes con fecha, cómo ejecutar.
