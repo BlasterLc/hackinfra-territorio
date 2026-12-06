@@ -5,6 +5,7 @@ import type { Datos } from '../../../lib/comparar'
 import { escenario } from '../../../lib/calculos'
 import { MAXIMO_PROYECTOS, filtrarPorComuna, proyectosVisibles } from '../../../lib/estado'
 import { tonoDe } from '../../../lib/mapa'
+import { metroDe } from '../../../lib/metro'
 import { ordenarProyectos, type Criterio } from '../../../lib/orden'
 import { filasRanking, mejorOpcion, type FilaRanking } from '../../../lib/ranking-vista'
 import type { Entorno, Ficha, Proyecto } from '../../../lib/tipos'
@@ -36,6 +37,11 @@ export default function Proyectos({ datos: todos, ficha, seleccion, onElegir, on
   const orden = useMemo(() => (completa && criterio ? ordenarProyectos(ficha, datos, entornoHoy, criterio) : null), [ficha, datos, entornoHoy, criterio, completa])
   const ranking = orden && criterio ? filasRanking(orden, escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios, datos.red), criterio, comuna) : null
   const filas = new Map([...(ranking?.puestos ?? []), ...(ranking?.sinDato ?? [])].map(r => [r.proyecto.id, r]))
+  const capas = useMemo(() => ({
+    metro: datos.red ? metroDe(datos.red.cruda) : undefined,
+    colegios: datos.colegios.filter(c => c.regular !== false).map(c => c.punto),
+    salud: datos.salud.map(s => s.punto),
+  }), [datos.red, datos.colegios, datos.salud])
   const puntos = useMemo(() => datos.proyectos.map(p => {
     const r = filas.get(p.id)
     return { id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}`, tono: tonoDe(r?.cambio), accion: seleccion.includes(p.id) ? 'Quitar de mi comparación' : 'Elegir este proyecto',
@@ -100,7 +106,7 @@ export default function Proyectos({ datos: todos, ficha, seleccion, onElegir, on
           )}
         </div>
         <div className="angosta">
-          <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} />
+          <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} capas={capas} />
           {ranking && <p className="nota">Verde azulado: baja tu tiempo de viaje. Rojo: lo sube. Oscuro: sin estimación. Con borde grueso: elegido. Toca un punto para ver el detalle.</p>}
         </div>
       </div>
