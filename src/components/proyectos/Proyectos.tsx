@@ -35,9 +35,9 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
   const filas = new Map([...(ranking?.puestos ?? []), ...(ranking?.sinDato ?? [])].map(r => [r.proyecto.id, r]))
   const puntos = useMemo(() => datos.proyectos.map(p => {
     const r = filas.get(p.id)
-    return { id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}`, tono: tonoDe(r?.cambio),
+    return { id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}`, tono: tonoDe(r?.cambio), accion: seleccion.includes(p.id) ? 'Quitar de mi comparación' : 'Elegir este proyecto',
       detalle: [`${p.viviendas} viviendas · ${p.estadoObra}`, r?.cambio?.texto].filter(Boolean).join(' · ') }
-  }), [datos, ranking])
+  }), [datos, ranking, seleccion])
   const comunas = [...new Set(datos.proyectos.map(p => p.comuna))].sort((a, b) => a.localeCompare(b, 'es'))
   const lleno = seleccion.length >= MAXIMO_PROYECTOS
 
@@ -96,7 +96,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
           )}
         </div>
         <div className="angosta">
-          <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} conPopup />
+          <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} />
           {ranking && <p className="nota">Verde azulado: baja tu tiempo de viaje. Rojo: lo sube. Oscuro: sin estimación. Con borde grueso: elegido. Toca un punto para ver el detalle.</p>}
         </div>
       </div>

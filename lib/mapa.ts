@@ -11,13 +11,29 @@ export function camara(vista: Vista, cerca = false): { pitch: number; bearing: n
 
 const METROS_POR_GRADO = 111_195
 
-// Marca la ubicación del proyecto; no representa el edificio futuro.
-export function pilar({ lat, lon }: { lat: number; lon: number }, radio = 15) {
-  const anillo = Array.from({ length: 12 }, (_, i) => {
-    const a = (i / 12) * 2 * Math.PI
-    return [lon + (radio * Math.cos(a)) / (METROS_POR_GRADO * Math.cos((lat * Math.PI) / 180)), lat + (radio * Math.sin(a)) / METROS_POR_GRADO]
+export type Forma = { tipo: 'edificio' | 'casita'; punto: Punto }
+
+// Medidas en metros de las formas esquemáticas (NO son el edificio real ni su altura): cuerpo, y una losa/techo de otro tono encima.
+const FORMAS = {
+  edificio: { ancho: 30, fondo: 16, alto: 30, losa: 2, colores: ['#3d4f6b', '#0f1b2d'] },
+  casita: { ancho: 10, fondo: 8, alto: 4, losa: 2.5, colores: ['#6f829f', '#0f1b2d'] },
+} as const
+
+function rectangulo({ lat, lon }: Punto, ancho: number, fondo: number): number[][] {
+  const dx = ancho / 2 / (METROS_POR_GRADO * Math.cos((lat * Math.PI) / 180)), dy = fondo / 2 / METROS_POR_GRADO
+  return [[lon - dx, lat - dy], [lon + dx, lat - dy], [lon + dx, lat + dy], [lon - dx, lat + dy], [lon - dx, lat - dy]]
+}
+
+// Cada forma son dos prismas (cuerpo y techo) para fill-extrusion; la altura y el color van en las propiedades.
+export function formas(lista: Forma[]) {
+  const features = lista.flatMap(({ tipo, punto }) => {
+    const f = FORMAS[tipo]
+    const prisma = (ancho: number, fondo: number, base: number, alto: number, color: string) =>
+      ({ type: 'Feature' as const, properties: { tipo, base, alto, color }, geometry: { type: 'Polygon' as const, coordinates: [rectangulo(punto, ancho, fondo)] } })
+    const sobresale = tipo === 'casita' ? 2 : 1
+    return [prisma(f.ancho, f.fondo, 0, f.alto, f.colores[0]), prisma(f.ancho + sobresale, f.fondo + sobresale, f.alto, f.alto + f.losa, f.colores[1])]
   })
-  return { type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [[...anillo, anillo[0]]] } }
+  return { type: 'FeatureCollection' as const, features }
 }
 
 export function limites(puntos: { lat: number; lon: number }[]): [[number, number], [number, number]] | null {

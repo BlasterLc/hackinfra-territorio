@@ -240,3 +240,4 @@ main h1:focus { outline: none; }
 .recorrido.metro { border-radius: 4px; background: var(--blanco); box-shadow: inset 0 0 0 2px var(--carbon); }
 .recorrido-sep { color: var(--suave); font-size: .75rem; }
 .tarjeta.aviso > button { align-self: flex-start; }
+.rotulo-3d { pointer-events: none; padding: .15rem .5rem; border-radius: 6px; background: var(--carbon); color: #fff; font-size: .8rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px #0006; }

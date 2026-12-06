@@ -2,7 +2,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { Map as MapaLibre, type GeoJSONSource, Marker, NavigationControl, Popup, setWorkerUrl } from 'maplibre-gl'
 import urlTrabajador from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
-import { CENTRO_RM, ESTILO_MAPA, camara, limites, pilar, type Vista } from '../../../lib/mapa'
+import { CENTRO_RM, ESTILO_MAPA, camara, formas as formasGeo, limites, type Forma, type Vista } from '../../../lib/mapa'
 import type { Punto } from '../../../lib/tipos'
 
 setWorkerUrl(urlTrabajador)
@@ -18,21 +18,21 @@ const TEXTOS_MAPA = {
 }
 
 type Props = {
-  puntos: { id: string; punto: Punto; etiqueta: string; detalle?: string; tono?: 'mejora' | 'peor' | 'neutro' | 'salud' | 'colegio' }[]
+  puntos: { id: string; punto: Punto; etiqueta: string; detalle?: string; tono?: 'mejora' | 'peor' | 'neutro' | 'salud' | 'colegio'; accion?: string }[]
   seleccion: string[]
   onElegir: (id: string) => void
   onClicMapa: (p: Punto) => void
   vista?: Vista
   centro?: Punto
-  pilarEn?: Punto
-  conPopup?: boolean // Al tocar un punto se abre un cuadro con el detalle y el botón para elegir, en vez de elegir en silencio.
+  formas?: (Forma & { rotulo: string })[] // Prismas esquemáticos (no el edificio real) con su rótulo.
 }
 
-export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro, pilarEn, conPopup = false }: Props) {
+export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro, formas }: Props) {
   const caja = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapaLibre | null>(null)
   const [fallo, setFallo] = useState(false)
   const [cargado, setCargado] = useState(false)
+  const abierto = useRef<Popup | null>(null)
   const acciones = useRef({ onElegir, onClicMapa })
   acciones.current = { onElegir, onClicMapa }
 
@@ -55,45 +55,66 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     mapa.current?.flyTo({ center: [c.lon, c.lat], ...camara(vista, !!centro) })
   }, [vista, centro?.lat, centro?.lon])
 
+  const clave = JSON.stringify(formas ?? [])
   useEffect(() => {
     const m = mapa.current
-    if (!m || !cargado || !pilarEn) return
-    const fuente = m.getSource('pilar') as GeoJSONSource | undefined
-    if (fuente) { fuente.setData(pilar(pilarEn)); return }
-    m.addSource('pilar', { type: 'geojson', data: pilar(pilarEn) })
-    m.addLayer({ id: 'pilar', type: 'fill-extrusion', source: 'pilar',
-      paint: { 'fill-extrusion-color': '#0f1b2d', 'fill-extrusion-height': 90, 'fill-extrusion-opacity': 0.85 } })
-  }, [cargado, pilarEn?.lat, pilarEn?.lon])
+    if (!m || !cargado || !formas?.length) return
+    const datos = formasGeo(formas)
+    const fuente = m.getSource('formas') as GeoJSONSource | undefined
+    if (fuente) { fuente.setData(datos); return }
+    m.addSource('formas', { type: 'geojson', data: datos })
+    m.addLayer({ id: 'formas', type: 'fill-extrusion', source: 'formas',
+      paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'alto'], 'fill-extrusion-opacity': 0.92 } })
+  }, [cargado, clave])
+
+  useEffect(() => {
+    const m = mapa.current
+    if (!m || !formas?.length) return
+    const rotulos = formas.map(f => {
+      const el = document.createElement('div')
+      el.className = 'rotulo-3d'
+      el.textContent = f.rotulo
+      return new Marker({ element: el, anchor: 'bottom', offset: [0, f.tipo === 'edificio' ? -34 : -14] }).setLngLat([f.punto.lon, f.punto.lat]).addTo(m)
+    })
+    return () => rotulos.forEach(x => x.remove())
+  }, [clave])
 
   useEffect(() => {
     const m = mapa.current
     if (!m) return
-    const marcas = puntos.map(({ id, punto, etiqueta, detalle, tono }) => {
+    const marcas = puntos.map(({ id, punto, etiqueta, detalle, tono, accion }) => {
       const boton = document.createElement('button')
       boton.type = 'button'
       boton.tabIndex = -1 // La lista de proyectos cubre la selección con teclado; 80 marcadores serían 80 paradas.
       boton.className = seleccion.includes(id) ? 'marca elegida' : `marca ${tono ?? 'neutro'}`
       boton.title = etiqueta
-      boton.setAttribute('aria-label', etiqueta)
+      boton.setAttribute('aria-label', detalle ? `${etiqueta}. ${detalle}` : etiqueta)
       const marca = new Marker({ element: boton }).setLngLat([punto.lon, punto.lat]).addTo(m)
       boton.addEventListener('click', e => {
         e.stopPropagation()
-        if (!conPopup) { acciones.current.onElegir(id); return }
+        abierto.current?.remove()
         const caja = document.createElement('div')
         caja.className = 'popup-proyecto'
         const titulo = document.createElement('strong'); titulo.textContent = etiqueta
-        const texto = document.createElement('p'); texto.textContent = detalle ?? ''
-        const elegir = document.createElement('button'); elegir.type = 'button'
-        elegir.textContent = seleccion.includes(id) ? 'Quitar de mi comparación' : 'Elegir este proyecto'
+        caja.append(titulo)
+        if (detalle) { const texto = document.createElement('p'); texto.textContent = detalle; caja.append(texto) }
         const popup = new Popup({ offset: 16, closeButton: true, maxWidth: '16rem' }).setDOMContent(caja).setLngLat([punto.lon, punto.lat])
-        elegir.addEventListener('click', () => { acciones.current.onElegir(id); popup.remove() })
-        caja.append(titulo, texto, elegir)
+        if (accion) {
+          const hacer = document.createElement('button'); hacer.type = 'button'; hacer.textContent = accion
+          hacer.addEventListener('click', () => { acciones.current.onElegir(id); popup.remove() })
+          caja.append(hacer)
+        }
+        // Escape cierra el cuadro y devuelve el foco al círculo que lo abrió.
+        const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { popup.remove(); boton.focus() } }
+        document.addEventListener('keydown', tecla)
+        popup.on('close', () => { document.removeEventListener('keydown', tecla); if (abierto.current === popup) abierto.current = null })
+        abierto.current = popup
         popup.addTo(m)
       })
       return marca
     })
-    return () => marcas.forEach(x => x.remove())
-  }, [puntos, seleccion, conPopup])
+    return () => { marcas.forEach(x => x.remove()); abierto.current?.remove() }
+  }, [puntos, seleccion])
 
   // En 2D, sin un centro pedido, se encuadran los puntos que ya existen al abrir el mapa.
   // No se repite al agregar puntos: moverlo mientras la familia marca lugares desorienta.
