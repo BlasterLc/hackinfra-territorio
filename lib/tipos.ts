@@ -19,7 +19,7 @@ export type Entorno = {
   riesgo: string[] | null }               // [] = sin zona marcada; null = sin dato
 export type Proyecto = { id: string; nombre: string; comuna: string; punto: Punto; anio: number
   estadoObra: string; viviendas: number; tipoVivienda: string; entorno: Entorno }
-export type Precios = { bencinaClpL: number | null; tarifaClp: number | null; fecha: string; fuentes: string[] }
+export type Precios = { bencinaClpL: number | null; tarifaClp: number | null; tarifaEstudianteClp?: number | null; fecha: string; fuentes: string[] }
 export type Trayecto = { km: number; minutos: number; modo: 'pie' | 'auto' | 'transporte' }
 export type Evento = { hora: string; texto: string; integranteId: string }
 export type Escenario = { id: string; nombre: string; costoMoverseMes: number | null; viviendaMes: number | null
