@@ -9,6 +9,7 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
+    "@elevenlabs/react": "^1.25.1",
     "maplibre-gl": "^6.21.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",

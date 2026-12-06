@@ -112,6 +112,9 @@ footer { max-width: 75rem; margin: 0 auto; padding: 0 1rem 2rem; font-size: .85r
 summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block; }
 .columnas > .fijo { flex: 1 1 24rem; position: sticky; top: 1rem; }
 @media (max-width: 62rem) { .columnas > .fijo { position: static; } }
+.charla { display: flex; flex-direction: column; gap: .5rem; max-height: 22rem; overflow: auto; }
+.charla p { padding: .6rem .85rem; border-radius: .9rem; background: var(--gris); align-self: flex-start; max-width: 85%; }
+.charla p.user { align-self: flex-end; background: var(--pino); color: #fff; }
 @media (max-width: 40rem) {
   .pasos { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
   .pasos button { white-space: nowrap; padding: 0 .65rem; gap: .35rem; font-size: .85rem; }

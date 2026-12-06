@@ -1,7 +1,7 @@
 import type { Datos } from '../../../lib/comparar'
 import { pesos } from '../../../lib/formato'
 
-type Props = { datos: Datos | null; onEjemplo: () => void; onFormulario: () => void }
+type Props = { datos: Datos | null; onEjemplo: () => void; onModo: (m: 'formulario' | 'voz' | 'chat') => void }
 
 const PASITOS = [
   ['Tu familia', 'Dónde viven, quién trabaja o estudia y a qué hora.'],
@@ -10,7 +10,7 @@ const PASITOS = [
   ['Da el siguiente paso', 'Requisitos con su fuente y una ficha con código QR para el Serviu.'],
 ]
 
-export default function Inicio({ datos, onEjemplo, onFormulario }: Props) {
+export default function Inicio({ datos, onEjemplo, onModo }: Props) {
   const miles = (n: number) => pesos(n).slice(1)
   return (
     <>
@@ -24,9 +24,9 @@ export default function Inicio({ datos, onEjemplo, onFormulario }: Props) {
         </div>
         <div>
           <h2>Cuéntanos de tu familia</h2>
-          <button type="button" className="modo principal" onClick={onFormulario}><strong>Con un formulario</strong><span>Marca los lugares en el mapa.</span></button>
-          <button type="button" className="modo" disabled><strong>Hablando</strong><span>Pronto. El audio pasará por ElevenLabs.</span></button>
-          <button type="button" className="modo" disabled><strong>Chateando</strong><span>Pronto.</span></button>
+          <button type="button" className="modo principal" onClick={() => onModo('formulario')}><strong>Con un formulario</strong><span>Marca los lugares en el mapa.</span></button>
+          <button type="button" className="modo" onClick={() => onModo('voz')}><strong>Hablando</strong><span>El audio pasa por ElevenLabs.</span></button>
+          <button type="button" className="modo" onClick={() => onModo('chat')}><strong>Chateando</strong><span>El mismo asistente, por escrito.</span></button>
         </div>
       </div>
       <div className="pasitos">

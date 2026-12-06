@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { cargarDatos } from '../lib/cliente'
 import type { Datos } from '../lib/comparar'
 import { FAMILIA_EJEMPLO, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
@@ -12,7 +12,13 @@ import Proyectos from './components/proyectos/Proyectos'
 import Serviu from './components/serviu/Serviu'
 import QueHago from './components/siguiente/QueHago'
 
+// El paquete de voz solo se descarga si alguien lo usa.
+const Conversacion = lazy(() => import('./components/voz/Conversacion'))
+type Modo = 'formulario' | 'voz' | 'chat'
+const MODOS: [Modo, string][] = [['formulario', 'Formulario'], ['voz', 'Hablando'], ['chat', 'Chateando']]
+
 export default function App() {
+  const [modo, setModo] = useState<Modo>('formulario')
   const [paso, setPaso] = useState<Paso>('modo')
   const [ficha, setFicha] = useState<Ficha>(() => cargarFicha(localStorage.getItem('ficha')))
   const [seleccion, setSeleccion] = useState<string[]>([])
@@ -35,12 +41,19 @@ export default function App() {
     <>
       <Cabecera paso={paso} onPaso={setPaso} />
       <main>
-        {paso === 'modo' && <Inicio datos={datos} onEjemplo={usarEjemplo} onFormulario={() => setPaso('ficha')} />}
+        {paso === 'modo' && <Inicio datos={datos} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('ficha') }} />}
 
         {paso === 'ficha' && (
           <>
-            <div><h1>Mi familia hoy</h1><p className="nota">Lo mínimo toma menos de un minuto.</p></div>
-            <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} />
+            <div><h1>Mi familia hoy</h1><p className="nota">Puedes cambiar entre formulario, voz y chat sin perder lo anotado.</p></div>
+            <div className="fila" role="group" aria-label="Cómo quieres contarlo">
+              {MODOS.map(([id, nombre]) => <button key={id} type="button" aria-pressed={modo === id} onClick={() => setModo(id)}>{nombre}</button>)}
+            </div>
+            {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} /> : (
+              <Suspense fallback={<p role="status">Cargando…</p>}>
+                <Conversacion modo={modo} ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onFormulario={() => setModo('formulario')} />
+              </Suspense>
+            )}
           </>
         )}
 
