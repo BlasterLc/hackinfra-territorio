@@ -103,6 +103,15 @@ fieldset { border: 1px solid var(--linea); border-radius: 1rem; background: var(
 legend { font-family: var(--titulos); font-weight: 700; padding: 0 .4rem; }
 p button { margin-right: .4rem; }
 footer { max-width: 75rem; margin: 0 auto; padding: 0 1rem 2rem; font-size: .85rem; color: var(--suave); }
+.lugar { display: flex; flex-direction: column; gap: .5rem; }
+.lugar input { flex: 1 1 12rem; }
+.candidatos { display: flex; flex-direction: column; gap: .35rem; } .candidatos button { text-align: left; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; }
+.campos label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; color: var(--suave); }
+.campos input { color: var(--tinta); font-size: 1rem; }
+summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block; }
+.columnas > .fijo { flex: 1 1 24rem; position: sticky; top: 1rem; }
+@media (max-width: 62rem) { .columnas > .fijo { position: static; } }
 @media (max-width: 40rem) {
   .pasos { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
   .pasos button { white-space: nowrap; padding: 0 .65rem; gap: .35rem; font-size: .85rem; }
