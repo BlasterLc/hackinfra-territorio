@@ -21,7 +21,7 @@ def titulo(s):
 
 def entorno(punto, pid):
     cerca = lambda lista: sorted(({**x, 'metros': round(metros(punto, x['punto']))} for x in lista), key=lambda x: x['metros'])
-    s, c = cerca(salud), cerca(colegios)
+    s, c = cerca(salud), cerca([x for x in colegios if x['regular']])
     a1km = [x for x in c if x['metros'] <= 1000]
     elegido = next((x for x in c if x['gratuito']), c[0] if c else None)
     return {

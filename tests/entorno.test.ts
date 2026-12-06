@@ -18,3 +18,12 @@ test('cuenta colegios a 1 km y prefiere el gratuito más cercano', () => {
   expect(r.colegioCercano?.nombre).toBe('Gratis')
   expect(r.salud?.metros).toBeGreaterThan(5000)
 })
+
+test('las escuelas especiales, de adultos o solo parvularias no cuentan', () => {
+  const r = entornoBasico(A, { salud: [], colegios: [
+    { nombre: 'Especial', pago: 'GRATUITO', gratuito: true, regular: false, punto: A },
+    { nombre: 'Básica', pago: 'GRATUITO', gratuito: true, regular: true, punto: a500 },
+  ] })
+  expect(r.colegioCercano?.nombre).toBe('Básica')
+  expect(r.colegios1km).toEqual({ total: 1, gratuitos: 1 })
+})

@@ -9,7 +9,7 @@ export type Ficha = { hogar: Punto | null; hogarNombre: string | null; integrant
   viviendaPorProyecto: Record<string, number | null>
   postulacion: { tramoRSH: number | null; ahorroUF: number | null; subsidioSinAplicar: boolean | null } }
 export type Establecimiento = { nombre: string; tipo: string; publico: boolean; punto: Punto }
-export type Colegio = { nombre: string; pago: string; gratuito: boolean | null; punto: Punto }
+export type Colegio = { nombre: string; pago: string; gratuito: boolean | null; regular?: boolean; punto: Punto }
 export type Entorno = {
   salud: { nombre: string; tipo: string; publico: boolean; metros: number } | null
   colegios1km: { total: number; gratuitos: number } | null

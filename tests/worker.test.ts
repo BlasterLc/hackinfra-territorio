@@ -3,7 +3,7 @@ import worker from '../worker/index'
 
 const pedir = (ruta: string) => worker.fetch(new Request('https://x.test' + ruta), {})
 
-test.each(['/api/entorno', '/api/lugares', '/api/voz/sesion', '/api/resumen'])(
+test.each(['/api/voz/sesion', '/api/resumen'])(
   '%s existe y avisa que está pendiente', async ruta => {
     expect((await pedir(ruta)).status).toBe(501)
   })

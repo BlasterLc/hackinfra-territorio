@@ -7,7 +7,8 @@ const conDistancia = <T extends { punto: Punto }>(p: Punto, lista: T[]) =>
 // Distancias en línea recta.
 export function entornoBasico(p: Punto, datos: { salud: Establecimiento[]; colegios: Colegio[] }): Pick<Entorno, 'salud' | 'colegios1km' | 'colegioCercano'> {
   const s = conDistancia(p, datos.salud)[0]
-  const colegios = conDistancia(p, datos.colegios)
+  // Solo enseñanza regular de niños y jóvenes.
+  const colegios = conDistancia(p, datos.colegios.filter(c => c.regular !== false))
   const cerca = colegios.filter(c => c.metros <= 1000)
   const elegido = colegios.find(c => c.gratuito) ?? colegios[0]
   return {
