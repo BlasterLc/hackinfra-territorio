@@ -9,9 +9,10 @@ import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
 import Mapa from '../mapa/MapaLazy'
 
-type Props = PropsEntrada & { dictado: boolean; modo: 'voz' | 'chat'; onFormulario: () => void; consentido: boolean; onConsentir: () => void }
+// El dictado de los datos del subsidio se ofrece aquí, donde se usa, y solo si ya aceptó usar esos datos.
+type Props = PropsEntrada & { dictado: boolean; puedeDictar: boolean; onDictado: (si: boolean) => void; modo: 'voz' | 'chat'; onFormulario: () => void; consentido: boolean; onConsentir: () => void }
 
-function Panel({ dictado, modo, ficha, onCambio, onConfirmar, onFormulario, consentido, onConsentir }: Props) {
+function Panel({ dictado, puedeDictar, onDictado, modo, ficha, onCambio, onConfirmar, onFormulario, consentido, onConsentir }: Props) {
   const actual = useRef(ficha)
   actual.current = ficha
   const dictadoRef = useRef(dictado)
@@ -75,6 +76,17 @@ function Panel({ dictado, modo, ficha, onCambio, onConfirmar, onFormulario, cons
         <section className="tarjeta">
           <h2>{modo === 'voz' ? 'Cuéntanos hablando' : 'Cuéntanos chateando'}</h2>
           <p className="nota">{modo === 'voz' ? 'El audio pasa por ElevenLabs.' : 'Lo que escribes pasa por ElevenLabs.'} No digas RUT, nombres ni tu dirección.</p>
+          {consentido && !conectado && puedeDictar && (
+            <div className="dictar">
+              <h3>¿Quieres dictar también los datos del subsidio?</h3>
+              <ul>{CONSENTIMIENTOS.dictado.resumen.map(l => <li key={l}>{l}</li>)}</ul>
+              <label className="casilla"><input type="checkbox" checked={dictado} onChange={e => onDictado(e.target.checked)} /> {CONSENTIMIENTOS.dictado.casilla}</label>
+              <details>
+                <summary>Qué datos y qué pasa con ellos</summary>
+                {CONSENTIMIENTOS.dictado.detalle.map(l => <p key={l} className="nota">{l}</p>)}
+              </details>
+            </div>
+          )}
           {!consentido ? (
             <>
               <Consentir titulo="Antes de empezar" texto={CONSENTIMIENTOS.voz} boton="Aceptar y continuar" onAceptar={onConsentir} />

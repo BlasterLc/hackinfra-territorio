@@ -60,7 +60,7 @@ test('la vista del barrio deja mostrar u ocultar colegios y salud cerca del proy
 })
 
 test('las casillas con texto usan la clase casilla: texto al lado, sin saltar de línea', () => {
-  for (const f of ['src/components/datos/Consentir.tsx', 'src/components/subsidio/Subsidio.tsx', 'src/components/formulario/Formulario.tsx', 'src/components/comparar/VistaBarrio.tsx']) {
+  for (const f of ['src/components/datos/Consentir.tsx', 'src/components/voz/Conversacion.tsx', 'src/components/formulario/Formulario.tsx', 'src/components/comparar/VistaBarrio.tsx']) {
     expect(leer(f)).toMatch(/<label className="casilla"><input type="checkbox"/)
   }
   const css = leer('src/estilos.css')

@@ -125,11 +125,9 @@ test('«Tus siguientes pasos» va antes de los requisitos en la ficha', () => {
   expect(q).toContain('agruparValores')
 })
 
-test('quien se arrepiente de voz o chat puede pasar al formulario desde el aviso y desde el consentimiento', () => {
-  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('onFormulario')
-  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('Mejor uso el formulario')
+test('quien se arrepiente de voz o chat puede pasar al formulario desde el consentimiento, donde se decide', () => {
   expect(leer('src/components/voz/Conversacion.tsx')).toContain('Mejor uso el formulario')
-  expect(leer('src/App.tsx')).toMatch(/onFormulario=\{\(\) => \{ setModo\('formulario'\)/)
+  expect(leer('src/App.tsx')).toMatch(/onFormulario=\{\(\) => setModo\('formulario'\)\}/)
 })
 
 test('la elección de cómo contar el día a día avisa que el subsidio es un formulario corto primero', () => {
