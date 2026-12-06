@@ -19,7 +19,11 @@ export default function TusDatos({ consentimiento, onRetirar, onBorrar }: { cons
         )}
         <button type="button" onClick={onBorrar}>Borrar mis datos</button>
       </details>
-      <p>Prototipo. No dice si calificas ni si hay cupo.</p>
+      <div className="pie-franja">
+        <p><strong>Llave en mano</strong> · Prototipo hecho para Hack Infra Futuro.</p>
+        <p>No es una herramienta oficial del Minvu ni del Serviu. No dice si calificas ni si hay cupo: el Serviu confirma cada requisito.</p>
+        <p>Datos de Minvu, Minsal, Mineduc y Red Movilidad. Mapa de OpenStreetMap.</p>
+      </div>
     </footer>
   )
 }
