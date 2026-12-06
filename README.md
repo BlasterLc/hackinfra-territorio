@@ -9,7 +9,9 @@ Proyecto para Hack Infra Futuro (5-6 dic 2026).
 
 ## Estado
 
-Idea elegida: **¿Dónde puedo vivir?** Diseño aprobado y plan listo. **Entrega: domingo 13:00.**
+Idea elegida: **¿Dónde puedo vivir?** **Entrega: domingo 13:00.**
+
+**Sitio:** <https://donde-puedo-vivir.donde-puedo-vivir.workers.dev>
 
 - **[Plan de trabajo por computador](docs/superpowers/plans/2026-12-05-donde-puedo-vivir.md)**
 - [Diagrama del flujo](docs/diagramas/flujo-app.html) (descargar y abrir en el navegador)

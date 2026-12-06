@@ -1,12 +1,12 @@
 # ¿Dónde puedo vivir?: resumen base para el system design
 
-Estado del repo al 6-dic-2026 (madrugada), commit de código `bcfdede`. Hack Infra Futuro, track Sociedad,
+Estado del repo al 6-dic-2026 (madrugada), commit de código `2c6c830`. Hack Infra Futuro, track Sociedad,
 Ciudades y Territorio. Entrega: domingo 6-dic, 13:00.
 
-- Sitio publicado: <https://donde-puedo-vivir.donde-puedo-vivir.workers.dev> (incluye el mapa 3D;
-  aún no el orden de proyectos, que no tiene pantalla).
-- Maqueta de pantallas, sin construir: <https://claude.ai/artifact/1v2XbgVzfqfKr5azyRxhF9>
-  (privada: quien la creó debe compartirla para que el equipo la vea).
+- Sitio publicado: <https://donde-puedo-vivir.donde-puedo-vivir.workers.dev> (incluye todas
+  las pantallas descritas abajo).
+- Maqueta de pantallas: <https://claude.ai/artifact/1v2XbgVzfqfKr5azyRxhF9>
+
 
 ## 1. Problema y usuario
 
@@ -56,7 +56,7 @@ flowchart LR
   API --> MV[Minvu ArcGIS: riesgo]
   API --> VE[Velum: resumen]
   API --> EL[ElevenLabs: URL firmada]
-  UI -. audio de voz, sin conectar .-> EL
+  UI -- voz y chat --> EL
   UI --> OF[OpenFreeMap: mapa base]
 ```
 
@@ -70,7 +70,8 @@ Un solo despliegue: Vite + React + TypeScript, servido por un Worker.
 | Cálculos | `lib/calculos.ts`, `geo.ts`, `comparar.ts`, `orden.ts`, `config.ts` | Trayectos, costos, horas, eventos del día y orden de los 82 proyectos |
 | Entorno | `lib/entorno.ts`, `croma.ts`, `riesgo.ts`, `lugares.ts`, `directo.ts` | Salud, colegios, paraderos, riesgo, búsqueda de lugares |
 | Postulación | `lib/requisitos.ts`, `ficha-serviu.ts` | Requisitos DS19 y enlace con QR |
-| Agente | `lib/ficha.ts` | Aplica y valida las herramientas de voz y chat |
+| Agente | `lib/ficha.ts`, `conversacion.ts` | Aplica y valida las herramientas de voz y chat |
+| Textos de pantalla | `lib/dia.ts`, `tabla.ts`, `ranking-vista.ts`, `pasos.ts` | Línea del día, tabla, lista ordenada y siguientes pasos |
 | Resumen | `lib/resumen.ts` | Plantilla; el modelo reescribe y se valida |
 | Cliente | `lib/cliente.ts` | Acceso a datos estáticos y `/api` |
 | Backend | `worker/` | Enrutado y secretos |
@@ -114,15 +115,15 @@ riesgo).
 
 | Pieza | Estado |
 |---|---|
-| Lógica en `lib/` y rutas `/api` | Hechas; 112 pruebas pasan |
+| Lógica en `lib/` y rutas `/api` | Hechas; 128 pruebas pasan |
 | Despliegue en Cloudflare | Hecho |
-| Orden de proyectos según la familia | Lógica hecha; falta la pantalla |
-| Inicio, formulario, mapa y lista de proyectos | Hechos |
-| Comparar | Parcial: solo el barrio en mapa 2D/3D |
-| Un día en tu vida, tabla de costos, carrera de mañanas | Falta la pantalla |
-| Requisitos, ficha Serviu, ruta `/serviu` | Falta la pantalla |
-| Voz | Agente creado, URL firmada y probado por texto; falta la vista y la prueba con micrófono |
-| Chat | Sin implementar |
+| Inicio, formulario con búsqueda de lugares | Hechos |
+| Proyectos con mapa y orden por tiempo o gasto | Hechos |
+| Comparar: titular anual, un día hoy y allá, mapa 3D, tabla, fuentes | Hecho |
+| Qué hago ahora: pasos, requisitos, QR, ruta `/serviu` con marca de prioridad | Hecho |
+| Chat | Probado de principio a fin hasta confirmar un destino |
+| Voz | Conecta y saluda; falta probar hablando con un micrófono real |
+| Carrera de mañanas animada | Sin pantalla |
 
 ## 9. Límites y riesgos
 
