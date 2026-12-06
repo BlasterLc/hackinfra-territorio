@@ -19,9 +19,10 @@ test('la familia de ejemplo tiene datos declarados', () => {
   expect(hayDatosDeclarados(FAMILIA_EJEMPLO.postulacion)).toBe(true)
 })
 
-test('«Tu subsidio» muestra los requisitos solo cuando hay datos y, antes, una línea que explica cuándo aparecen', () => {
-  const s = leer('src/components/subsidio/Subsidio.tsx')
-  expect(s).toContain('hayDatosDeclarados(fichaVista.postulacion)')
-  expect(s).toContain('Aquí verás qué pide el programa a medida que respondas.')
-  expect(s).toMatch(/hayDatosDeclarados\(fichaVista\.postulacion\) \? \([\s\S]*<details className="tarjeta" open=\{ancho\}>/)
+test('«Tu subsidio» muestra los programas solo cuando hay datos y, antes, una línea que explica cuándo aparecen', () => {
+  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('<Programas ficha={fichaVista}')
+  const t = leer('src/components/subsidio/Programas.tsx')
+  expect(t).toContain('!hayDatosDeclarados(ficha.postulacion)')
+  expect(t).toContain('Aquí verás a qué programas podrías postular a medida que respondas.')
+  expect(t.indexOf('!hayDatosDeclarados')).toBeLessThan(t.indexOf('evaluarProgramas(ficha).map'))
 })

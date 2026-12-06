@@ -62,6 +62,8 @@ export function aplicarHerramienta(f: Ficha, c: Llamada): Resultado {
     const p = tomar({
       tramoRSH: v => entre(v, 0, 100), ahorroUF: uf, ahorroAcreditadoUF: uf, tipoSubsidio: v => typeof v === 'string' && v in NOMBRE_SUBSIDIO,
       subsidioSinAplicar: bool, duenoVivienda: bool, subsidioAntes: bool, cedulaVigente: bool, claveUnica: bool, minvuConecta: bool,
+      edad: v => entre(v, 0, 120) && Number.isInteger(v), cuentaAhorro12m: bool, personasNucleo: v => entre(v, 1, 30) && Number.isInteger(v),
+      ingresoMensualCLP: v => entre(v, 0, 999_999_999),
     })
     return p && Object.keys(p).length ? si({ ...f, postulacion: { ...f.postulacion, ...p } }, 'Dato anotado.') : no('El dato no es válido.')
   }

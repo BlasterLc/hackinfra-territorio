@@ -276,3 +276,9 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 .contraste-cols > div + div { border-left: 1px solid var(--linea); padding-left: 1rem; }
 .contraste ul { margin: 0; padding-left: 1.1rem; }
 @media (max-width: 36rem) { .contraste-cols { grid-template-columns: 1fr; } .contraste-cols > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); padding-top: .75rem; } }
+
+/* ¿A qué programa postulo? */
+.programas { display: flex; flex-direction: column; gap: .9rem; }
+.programa { background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; padding: 1.1rem 1.25rem; border-top: 4px solid var(--carbon); }
+.programa-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.programa h3 { margin: 0; font-size: 1.05rem; }

@@ -27,6 +27,7 @@ export const FAMILIA_EJEMPLO: Ficha = {
   postulacion: {
     tramoRSH: 60, ahorroUF: 100, subsidioSinAplicar: false, tipoSubsidio: 'ninguno', ahorroAcreditadoUF: null,
     duenoVivienda: false, subsidioAntes: false, cedulaVigente: true, claveUnica: true, minvuConecta: true,
+    edad: 38, cuentaAhorro12m: true,
   },
 }
 

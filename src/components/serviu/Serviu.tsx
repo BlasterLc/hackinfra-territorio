@@ -1,10 +1,13 @@
 import { decodificar } from '../../../lib/ficha-serviu'
 import { contrasteVentanilla } from '../../../lib/contraste'
 import { marcaPrioridad } from '../../../lib/pasos'
+import { NOMBRE_PROGRAMA } from '../../../lib/programas'
 import { CATALOGO_REQUISITOS } from '../../../lib/requisitos'
 import type { Datos } from '../../../lib/comparar'
 import { Logo } from '../comun/Cabecera'
 import Requisitos from '../siguiente/Requisitos'
+
+const ESTADO_PROGRAMA = { cumple: 'Cumple según lo declarado', no_cumple: 'No cumple', falta_dato: 'Falta dato', revisar: 'Por revisar' } as const
 
 // Solo muestra lo que viaja en el enlace. Los textos salen del código, nunca del enlace.
 export default function Serviu({ fragmento, datos }: { fragmento: string; datos: Datos | null }) {
@@ -38,6 +41,15 @@ export default function Serviu({ fragmento, datos }: { fragmento: string; datos:
                 <div className="dato"><span>Subsidio sin aplicar</span><span>{r.subsidioSinAplicar === null ? 'No sabe' : r.subsidioSinAplicar ? 'Sí' : 'No'}</span></div>
               </div>
             </section>
+            {r.programas.length > 0 && (
+              <section className="tarjeta" aria-labelledby="progs-t">
+                <h2 id="progs-t">Programas según lo declarado</h2>
+                <div>
+                  {r.programas.map(x => <div key={x.id} className="dato"><span>{NOMBRE_PROGRAMA[x.id]}</span><span className={`chip ${x.estado}`}>{ESTADO_PROGRAMA[x.estado]}</span></div>)}
+                </div>
+                <p className="nota">Estado según lo que declaró la familia, sin valores. Se confirma en la ventanilla.</p>
+              </section>
+            )}
             <section className="tarjeta contraste" aria-labelledby="contraste-t">
               <h2 id="contraste-t">Qué cambia en la ventanilla, en este caso</h2>
               <div className="contraste-cols">

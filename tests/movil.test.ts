@@ -27,10 +27,10 @@ test('la lista de proyectos no tiene alto fijo en el teléfono', () => {
   expect(leer('src/estilos.css')).toMatch(/@media \(max-width: 40rem\)[\s\S]*\.lista \{ max-height: none/)
 })
 
-test('en «Tu subsidio» el botón para seguir va antes de la lista de requisitos', () => {
+test('en «Tu subsidio» el botón para seguir va antes de la lista de programas', () => {
   const t = leer('src/components/subsidio/Subsidio.tsx')
   expect(t.indexOf('Seguir con tu vida hoy')).toBeGreaterThan(-1)
-  expect(t.indexOf('Seguir con tu vida hoy')).toBeLessThan(t.indexOf('<Requisitos'))
+  expect(t.indexOf('Seguir con tu vida hoy')).toBeLessThan(t.indexOf('<Programas'))
 })
 
 test('los menús y campos ocupan todo el ancho en el teléfono', () => {

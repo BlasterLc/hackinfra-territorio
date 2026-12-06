@@ -1,13 +1,10 @@
-import { evaluarRequisitos, hayDatosDeclarados } from '../../../lib/requisitos'
 import type { Ficha } from '../../../lib/tipos'
 import Postulacion from '../formulario/Postulacion'
-import Requisitos from '../siguiente/Requisitos'
+import Programas from './Programas'
 
 type Props = { ficha: Ficha; fichaVista: Ficha; onCambio: (f: Ficha) => void; consentido: boolean; onConsentir: () => void; onFicha: () => void }
 
-// Primer paso: pocos datos y, al lado, qué pide el programa según lo declarado.
-const ancho = typeof matchMedia === 'function' && matchMedia('(min-width: 41rem)').matches
-
+// Primer paso: pocos datos y, debajo, a qué programa podría postular según lo declarado.
 export default function Subsidio({ ficha, fichaVista, onCambio, consentido, onConsentir, onFicha }: Props) {
   return (
     <>
@@ -18,12 +15,7 @@ export default function Subsidio({ ficha, fichaVista, onCambio, consentido, onCo
           {consentido && (
             <>
               <button type="button" className="principal ancho" onClick={onFicha}>Seguir con tu vida hoy →</button>
-              {hayDatosDeclarados(fichaVista.postulacion) ? (
-                <details className="tarjeta" open={ancho}>
-                  <summary>Qué pide el programa, según lo que declaraste</summary>
-                  <Requisitos lista={evaluarRequisitos(fichaVista)} />
-                </details>
-              ) : <p className="nota">Aquí verás qué pide el programa a medida que respondas.</p>}
+              <Programas ficha={fichaVista} onSeguir={onFicha} />
             </>
           )}
         </div>

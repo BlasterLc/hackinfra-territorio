@@ -10,7 +10,9 @@ export type Ficha = { hogar: Punto | null; hogarNombre: string | null; integrant
   postulacion: { tramoRSH: number | null; ahorroUF: number | null; subsidioSinAplicar: boolean | null
     // Los de abajo son opcionales: una ficha guardada antes no los trae y se lee como «no sé».
     tipoSubsidio?: TipoSubsidio | null; ahorroAcreditadoUF?: number | null; duenoVivienda?: boolean | null
-    subsidioAntes?: boolean | null; cedulaVigente?: boolean | null; claveUnica?: boolean | null; minvuConecta?: boolean | null } }
+    subsidioAntes?: boolean | null; cedulaVigente?: boolean | null; claveUnica?: boolean | null; minvuConecta?: boolean | null
+    // Para «¿A qué programa postulo?»: edad del postulante, cuenta de ahorro con 12 meses, ingreso mensual (CLP) y personas del núcleo.
+    edad?: number | null; cuentaAhorro12m?: boolean | null; ingresoMensualCLP?: number | null; personasNucleo?: number | null } }
 export type TipoSubsidio = 'ninguno' | 'ds49-individual' | 'ds49-colectivo' | 'ds1-t1' | 'ds1-t2' | 'ds1-t3' | 'otro'
 export type Establecimiento = { nombre: string; tipo: string; publico: boolean; punto: Punto }
 export type Colegio = { nombre: string; pago: string; gratuito: boolean | null; regular?: boolean; punto: Punto }

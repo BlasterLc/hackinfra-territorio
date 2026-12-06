@@ -14,6 +14,7 @@ const SINO: [keyof P, string][] = [
   ['subsidioAntes', '¿Han usado antes un subsidio para comprar o construir?'],
   ['cedulaVigente', '¿Tienen la cédula de identidad vigente?'],
   ['claveUnica', '¿Tienen ClaveÚnica? (no pedimos la clave)'],
+  ['cuentaAhorro12m', '¿Su cuenta de ahorro para la vivienda tiene 12 meses o más?'],
   ['minvuConecta', '¿Están inscritos en Minvu Conecta?'],
 ]
 
@@ -25,6 +26,17 @@ function CampoUF({ nombre, valor, onValor }: { nombre: string; valor: number | n
       <input type="text" inputMode="decimal" placeholder="no sé todavía, ej. 12,5" value={texto}
         onChange={e => { const r = filtrarUF(e.target.value, texto); setTexto(r.texto); setPunto(v => r.punto || (v && r.texto !== "")); onValor(ufDeTexto(r.texto)) }} />
       {punto && <span className="nota" role="status">Los decimales van con coma (12,5): cambiamos el punto por una coma.</span>}
+    </label>
+  )
+}
+
+// Número entero: vacío o inválido es «no sé», nunca 0.
+function CampoEntero({ nombre, valor, max, ayuda, onValor }: { nombre: string; valor: number | null | undefined; max: number; ayuda?: string; onValor: (n: number | null) => void }) {
+  return (
+    <label className="campo">{nombre}
+      <input type="text" inputMode="numeric" placeholder="no sé todavía" value={valor == null ? '' : String(valor)}
+        onChange={e => { const t = e.target.value.replace(/\D/g, '').slice(0, 9); const n = t ? Number(t) : null; onValor(n !== null && n <= max ? n : n === null ? null : max) }} />
+      {ayuda && <span className="nota">{ayuda}</span>}
     </label>
   )
 }
@@ -53,6 +65,13 @@ export default function Postulacion({ ficha, onCambio, consentido, onConsentir }
         </select>
       </label>
       <CampoUF nombre="Ahorro actual para la vivienda (UF)" valor={p.ahorroUF} onValor={n => poner({ ahorroUF: n })} />
+      <CampoEntero nombre="Edad de quien postula" valor={p.edad} max={120} onValor={n => poner({ edad: n })} />
+      {p.tramoRSH === 100 && (
+        <>
+          <CampoEntero nombre="Ingreso mensual del grupo familiar (pesos)" valor={p.ingresoMensualCLP} max={999_999_999} ayuda="Solo se pide con RSH sobre 90%: el tramo 3 del DS1 pone un tope de ingreso." onValor={n => poner({ ingresoMensualCLP: n })} />
+          <CampoEntero nombre="Personas del núcleo familiar" valor={p.personasNucleo} max={30} onValor={n => poner({ personasNucleo: n })} />
+        </>
+      )}
       {sino('subsidioSinAplicar', '¿Tienen un subsidio sin aplicar?')}
       <label className="campo">Subsidio previo
         <select value={p.tipoSubsidio ?? ''} onChange={e => poner({ tipoSubsidio: (e.target.value || null) as TipoSubsidio | null })}>
