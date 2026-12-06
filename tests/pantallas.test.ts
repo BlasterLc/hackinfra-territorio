@@ -17,7 +17,9 @@ import salud from '../public/data/salud.json'
 
 const datos = { proyectos: proyectos as unknown as Proyecto[], precios: precios as Precios, salud, colegios }
 const casa = { ...entornoBasico(FAMILIA_EJEMPLO.hogar!, datos), paradero: null, metro: null, riesgo: null }
-const r = comparar(FAMILIA_EJEMPLO, PROYECTOS_EJEMPLO, datos, casa)
+// Par fijo para estas pruebas: sus cifras no dependen de qué proyectos muestre el ejemplo.
+const PAR_DE_PRUEBA = ['191127', '191199']
+const r = comparar(FAMILIA_EJEMPLO, PAR_DE_PRUEBA, datos, casa)
 const fila = (filas: ReturnType<typeof filasComparacion>, t: string) => filas.find(f => f.titulo === t)!.valores
 
 test('la línea del día tiene ida y vuelta de cada integrante, hoy y allá', () => {
@@ -49,7 +51,7 @@ test('el titular anual separa la cifra destacada', () => {
 test('el total solo aparece cuando todas las columnas tienen vivienda', () => {
   expect(fila(filasComparacion(r.hoy, r.opciones), 'Total al mes con lo ingresado')).toEqual(['No comparable: falta vivienda', 'No comparable: falta vivienda', 'No comparable: falta vivienda'])
   const f = { ...FAMILIA_EJEMPLO, viviendaPorProyecto: { '191127': 200000, '191199': 180000 } }
-  const c = comparar(f, PROYECTOS_EJEMPLO, datos, casa)
+  const c = comparar(f, PAR_DE_PRUEBA, datos, casa)
   expect(fila(filasComparacion(c.hoy, c.opciones), 'Total al mes con lo ingresado')).toEqual(['$345.682', '$245.682', '$225.682'])
 })
 
