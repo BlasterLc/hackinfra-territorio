@@ -128,9 +128,9 @@ test('quien se arrepiente de voz o chat puede pasar al formulario desde el conse
   expect(leer('src/App.tsx')).toMatch(/onFormulario=\{\(\) => setModo\('formulario'\)\}/)
 })
 
-test('la portada muestra cómo se ve la ficha, y los avisos con relleno son una caja suave', () => {
+test('la portada muestra cómo se ve el resultado, y los avisos con relleno son una caja suave', () => {
   const i = leer('src/components/inicio/Inicio.tsx')
-  expect(i).toContain('Así se ve tu ficha')
+  expect(i).toContain('Así se ve el resultado')
   expect(i).not.toContain('hero-horas')
   expect(leer('src/estilos.css')).toMatch(/\.tarjeta\.aviso[^{]*\{[^}]*border-radius: 12px/)
 })

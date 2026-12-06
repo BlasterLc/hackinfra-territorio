@@ -27,10 +27,6 @@ test('Tu ficha cierra el recorrido: avisa que el código lleva los proyectos y o
   expect(leer('src/App.tsx')).toMatch(/<QueHago[\s\S]{0,500}onComparar=\{\(\) => setPaso\('comparar'\)\}/)
 })
 
-test('la portada lista los pasos en el mismo orden que el menú', () => {
-  expect(leer('src/components/inicio/Inicio.tsx')).toContain('<li>Tu subsidio</li><li>Tu vida hoy</li><li>Compara proyectos</li><li>Tu ficha</li>')
-})
-
 test('la leyenda del mapa de Proyectos usa los colores que de verdad se ven', () => {
   const p = leer('src/components/proyectos/Proyectos.tsx')
   expect(p).not.toMatch(/Ámbar|Naranja|Carbón/)

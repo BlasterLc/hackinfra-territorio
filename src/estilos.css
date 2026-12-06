@@ -181,7 +181,7 @@ main h1:focus { outline: none; }
 .tira { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; counter-reset: paso; }
 .tira li { counter-increment: paso; display: flex; align-items: center; gap: .4rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 2rem; padding: .25rem .8rem .25rem .3rem; font-size: .9rem; }
 .tira li::before { content: counter(paso); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--carbon); color: #fff; font-weight: 700; font-size: .8rem; }
-.vista-previa { display: none; }
+.vista-previa { margin: .5rem 0 1rem; }
 @media (min-width: 64rem) {
   .portada.con-vista { max-width: 75rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: start; }
   .portada.con-vista > .vista-previa { display: block; grid-column: 2; grid-row: 1 / span 6; margin: 0; }
@@ -307,3 +307,10 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 .leyenda-chips li { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 2rem; font-size: .85rem; }
 .leyenda.mejora { background: var(--gana); } .leyenda.peor { background: var(--pierde); } .leyenda.neutro { background: var(--carbon); }
 .leyenda.elegida { background: #fff; border: 3px solid var(--carbon); box-sizing: border-box; }
+
+.proyecto-ej { margin: 0; font-size: .95rem; }
+.barras-ejemplo { display: grid; gap: .6rem; }
+.barra-fila { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: .6rem; font-variant-numeric: tabular-nums; }
+.barra-fila .pista { background: var(--gris); border-radius: 4px; height: 1.1rem; overflow: hidden; }
+.barra-hoy { height: 100%; background: var(--neutro); } .barra-alla { height: 100%; background: var(--gana); }
+.resultado-ej { margin: 0; padding: .6rem .8rem; background: var(--gana-fondo); color: var(--gana-texto); border-radius: 8px; font-weight: 700; }
