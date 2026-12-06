@@ -10,7 +10,10 @@ function escenarioValido(v: unknown): v is EscenarioMinimo {
 
 const resumen: Ruta = async (req, env) => {
   if (req.method !== 'POST') return Response.json({ error: 'usa POST' }, { status: 405 })
-  const cuerpo = (await req.json().catch(() => null)) as { hoy?: unknown; otro?: unknown } | null
+  const texto = await req.text()
+  if (texto.length > 8000) return Response.json({ error: 'cuerpo demasiado grande' }, { status: 413 })
+  let cuerpo: { hoy?: unknown; otro?: unknown } | null = null
+  try { cuerpo = JSON.parse(texto) } catch { /* cuerpo ilegible: se responde 400 abajo */ }
   if (!escenarioValido(cuerpo?.hoy) || !escenarioValido(cuerpo?.otro)) return Response.json({ error: 'faltan los escenarios' }, { status: 400 })
   return Response.json(await redactar(resumenPlantilla(cuerpo.hoy, cuerpo.otro), env))
 }

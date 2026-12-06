@@ -7,5 +7,10 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Por IP y por ruta. Generosos: en la sala del evento muchos equipos comparten la misma IP.
+  "ratelimits": [
+    { "name": "LIMITE_API", "namespace_id": "4101", "simple": { "limit": 120, "period": 60 } },
+    { "name": "LIMITE_COSTOSO", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } }
+  ]
 }
