@@ -4,7 +4,8 @@ import { fraseAnual } from './formato'
 import { resumenPlantilla } from './resumen'
 import type { Colegio, Entorno, Escenario, Establecimiento, Ficha, Precios, Proyecto } from './tipos'
 
-export type Datos = { proyectos: Proyecto[]; precios: Precios; salud: Establecimiento[]; colegios: Colegio[] }
+export type Fuente = { nombre: string; url: string; consultado: string; nota?: string }
+export type Datos = { proyectos: Proyecto[]; precios: Precios; salud: Establecimiento[]; colegios: Colegio[]; fuentes?: Record<string, Fuente> }
 export type Opcion = { proyecto: Proyecto; escenario: Escenario; diferencia: ReturnType<typeof diferenciaAnual>; frase: string; plantilla: string }
 
 export function comparar(ficha: Ficha, seleccion: string[], datos: Datos, entornoHoy: Entorno | null): { hoy: Escenario; opciones: Opcion[] } {

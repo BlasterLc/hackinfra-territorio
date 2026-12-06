@@ -13,7 +13,7 @@ test('paradero con distancia y recorridos', async () => {
   expect((await paraderosCerca(P, 'k', f)).paradero).toEqual({ nombre: 'Santa Inés', metros: 183, recorridos: ['G32'] })
 })
 
-test.each([['401', responde({}, 401)], ['red caída', caido], ['vacío', stops()]])('%s: sin dato', async (_, f) => {
+test.each([['401', responde({}, 401)], ['red caída', caido]])('%s: sin dato', async (_, f) => {
   expect(await paraderosCerca(P, 'k', f)).toEqual({ paradero: null, metro: null })
 })
 
@@ -51,4 +51,8 @@ test('los andenes de una misma estación cuentan como un solo lugar', async () =
   const s = (name: string) => ({ name, latitude: -33.53, longitude: -70.66 })
   const f = stops(s('La Cisterna'), s('La Cisterna Dirección Hospital El Pino'), s('La Cisterna Dirección Vespucio Norte'), s('Cisterna Sur'))
   expect((await buscarLugares('La Cisterna', 'k', f)).map(c => c.nombre)).toEqual(['La Cisterna', 'Cisterna Sur'])
+})
+
+test('respuesta vacía: sin dato y marcado fuera de Red', async () => {
+  expect(await paraderosCerca(P, 'k', stops())).toEqual({ paradero: null, metro: null, fueraDeRed: true })
 })

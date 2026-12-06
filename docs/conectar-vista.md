@@ -18,7 +18,7 @@ const { hoy, opciones } = comparar(ficha, seleccion, datos, entornoHoy)   // lib
 | Inicio | `FAMILIA_EJEMPLO`, `PROYECTOS_EJEMPLO`, `FICHA_VACIA` (`lib/ejemplo.ts`) |
 | Mi familia | `faltantesMinimos`, `nuevoIntegrante`, `numeroOpcional` (`lib/validar-ficha.ts`); `buscarLugaresApi(texto)` → hasta 3 candidatos que la familia confirma |
 | Proyectos | `datos.proyectos`; `alternarProyecto`, `filtrarPorComuna` (`lib/estado.ts`); `camara`, `limites` (`lib/mapa.ts`) |
-| Comparar | `hoy`, `opciones[i].escenario` (costos, horas, `eventos`, `entorno`, `faltan`), `.frase`, `.plantilla`; `pedirResumen(hoy, escenario)`; `pesos`, `metros` (`lib/formato.ts`); `avance` (`lib/carrera.ts`) |
+| Comparar | `directoEntre(casa, destino)` (`lib/cliente.ts`) → recorridos cerca de ambos puntos; `datos.fuentes` para citar fuente y fecha; `hoy`, `opciones[i].escenario` (costos, horas, `eventos`, `entorno`, `faltan`), `.frase`, `.plantilla`; `pedirResumen(hoy, escenario)`; `pesos`, `metros` (`lib/formato.ts`); `avance` (`lib/carrera.ts`) |
 | Qué hago ahora | `evaluarRequisitos(ficha)`, `AVISO_PRIORIDAD` (`lib/requisitos.ts`); `resumenServiu`, `urlServiu(location.origin, r)`, `qrSvg(url)` (`lib/ficha-serviu.ts`) |
 | `/serviu` | `decodificar(location.hash.slice(3))`; si es `null`, avisar que el enlace no es válido |
 
@@ -43,6 +43,9 @@ dirección; no decir «calificas», «hay cupo» ni «te alcanza».
 
 - Todo tiempo, distancia y costo es **estimado**: línea recta × factor de calle y velocidad media; no considera rutas, Metro ni tráfico.
 - Dato ausente: «sin dato», nunca 0. Mostrar la lista `faltan`.
+- `entorno.fueraDeRed`: sin paradero Red a 800 m; el costo y las horas en transporte salen «sin dato» y no hay horarios. No significa que no exista otro transporte.
+- Recorridos directos: «pasan cerca de ambos puntos; confirma el sentido». `[]` = ninguno; `null` = sin dato.
+- Cada dato se muestra con `datos.fuentes[...]` (nombre, enlace y fecha de consulta).
 - Riesgo `[]`: «sin zona marcada en el plan regulador (no significa sin riesgo)»; `null`: «sin dato».
 - Proyectos: «confirma disponibilidad con la inmobiliaria o el Serviu».
 - Requisitos: mostrar cada estado con su `fuenteUrl`; nunca un veredicto global.
@@ -55,6 +58,7 @@ dirección; no decir «calificas», «hay cupo» ni «te alcanza».
 | Ruta | Respuesta | Sin llave o con el servicio caído |
 |---|---|---|
 | `GET /api/entorno?lat&lon` | `{paradero, metro, riesgo}`; 400 fuera de la RM | campos `null` |
+| `GET /api/directo?lat&lon&dlat&dlon` | `{recorridos}`; 400 fuera de la RM | `null` |
 | `GET /api/lugares?q` | `{candidatos}` | lista vacía |
 | `POST /api/resumen {hoy, otro}` | `{texto, origen}` | plantilla |
 | `GET /api/voz/sesion` | `{url}` | 503 o 502 |
@@ -66,5 +70,5 @@ Llaves en `.env` local y, al publicar, con `npx wrangler secret put NOMBRE`.
 ```bash
 python3 scripts/datos/salud.py && node scripts/datos/colegios.mjs && python3 scripts/datos/colegios.py
 python3 scripts/datos/precios.py && python3 scripts/datos/proyectos.py
-python3 scripts/datos/paraderos.py && python3 scripts/datos/proyectos.py
+python3 scripts/datos/paraderos.py && python3 scripts/datos/proyectos.py && python3 scripts/datos/fuentes.py
 ```

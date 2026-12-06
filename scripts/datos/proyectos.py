@@ -29,6 +29,8 @@ def entorno(punto, pid):
         'colegios1km': {'total': len(a1km), 'gratuitos': sum(x['gratuito'] is True for x in a1km)} if c else None,
         'colegioCercano': {k: elegido[k] for k in ('nombre', 'pago', 'punto', 'metros')} if elegido else None,
         'paradero': None, 'metro': None, 'riesgo': None, **extra.get(pid, {}),
+        # La clave está en la caché solo si la consulta respondió: ausente de la caché no marca nada.
+        'fueraDeRed': 'paradero' in extra.get(pid, {}) and extra[pid]['paradero'] is None and extra[pid].get('metro') is None,
     }
 
 lista = []

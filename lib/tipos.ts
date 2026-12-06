@@ -16,7 +16,8 @@ export type Entorno = {
   colegioCercano: { nombre: string; pago: string; punto: Punto; metros: number } | null
   paradero: { nombre: string; metros: number; recorridos: string[] } | null
   metro: { nombre: string; metros: number } | null
-  riesgo: string[] | null }               // [] = sin zona marcada; null = sin dato
+  riesgo: string[] | null
+  fueraDeRed?: boolean }      // true = consultado y sin paradero Red a 800 m: transporte «sin dato»               // [] = sin zona marcada; null = sin dato
 export type Proyecto = { id: string; nombre: string; comuna: string; punto: Punto; anio: number
   estadoObra: string; viviendas: number; tipoVivienda: string; entorno: Entorno }
 export type Precios = { bencinaClpL: number | null; tarifaClp: number | null; tarifaEstudianteClp?: number | null; fecha: string; fuentes: string[] }

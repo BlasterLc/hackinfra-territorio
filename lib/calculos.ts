@@ -17,7 +17,7 @@ export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno |
   const origen = proyecto ? proyecto.punto : ficha.hogar
   const faltan = new Set<string>()
   const eventos: Evento[] = []
-  let costo = 0, km = 0, horas = 0, viajeros = 0, costoIncompleto = false
+  let costo = 0, km = 0, horas = 0, viajeros = 0, costoIncompleto = false, horasIncompletas = false
   if (!origen) faltan.add('dónde viven')
 
   for (const i of ficha.integrantes) {
@@ -29,6 +29,12 @@ export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno |
     const t = trayecto(origen, meta, i.medio)
     const viajesMes = 2 * i.diasSemana * CONFIG.SEMANAS_MES
     km += 2 * i.diasSemana * t.km
+    // Sin paradero Red cerca no hay base para estimar el viaje en transporte público.
+    if (t.modo === 'transporte' && destino.entorno?.fueraDeRed) {
+      costoIncompleto = horasIncompletas = true
+      faltan.add('transporte público: sin paradero Red a 800 m')
+      continue
+    }
     horas += (viajesMes * t.minutos) / 60
     if (t.modo === 'auto') {
       if (precios.bencinaClpL === null) { costoIncompleto = true; faltan.add('precio de bencina') }
@@ -55,7 +61,7 @@ export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno |
   return {
     id: destino.id, nombre: proyecto ? proyecto.nombre : 'Hoy', costoMoverseMes, viviendaMes,
     totalMes: conDato.length ? conDato.reduce((a, b) => a + b, 0) : null,
-    kmSemana: viajeros ? km : null, horasMes: viajeros ? horas : null,
+    kmSemana: viajeros ? km : null, horasMes: viajeros && !horasIncompletas ? horas : null,
     eventos: eventos.sort((a, b) => a.hora.localeCompare(b.hora)),
     entorno: destino.entorno, faltan: [...faltan],
   }

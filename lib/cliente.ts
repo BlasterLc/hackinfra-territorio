@@ -7,12 +7,12 @@ import type { Entorno, Escenario, Punto } from './tipos'
 
 // Los datos estáticos sí lanzan: sin ellos no hay app y la vista debe avisarlo.
 export async function cargarDatos(fetcher: typeof fetch = fetch): Promise<Datos> {
-  const [proyectos, precios, salud, colegios] = await Promise.all(['proyectos', 'precios', 'salud', 'colegios'].map(async n => {
+  const [proyectos, precios, salud, colegios, fuentes] = await Promise.all(['proyectos', 'precios', 'salud', 'colegios', 'fuentes'].map(async n => {
     const r = await fetcher(`/data/${n}.json`)
     if (!r.ok) throw new Error(`no se pudo cargar ${n}`)
     return r.json()
   }))
-  return { proyectos, precios, salud, colegios }
+  return { proyectos, precios, salud, colegios, fuentes }
 }
 
 async function pedir<T>(url: string, fetcher: typeof fetch, init?: RequestInit): Promise<T | null> {
@@ -25,8 +25,8 @@ async function pedir<T>(url: string, fetcher: typeof fetch, init?: RequestInit):
 }
 
 export async function entornoDe(p: Punto, datos: Pick<Datos, 'salud' | 'colegios'>, fetcher: typeof fetch = fetch): Promise<Entorno> {
-  const vivo = await pedir<Pick<Entorno, 'paradero' | 'metro' | 'riesgo'>>(`/api/entorno?lat=${p.lat}&lon=${p.lon}`, fetcher)
-  return { ...entornoBasico(p, datos), paradero: vivo?.paradero ?? null, metro: vivo?.metro ?? null, riesgo: vivo?.riesgo ?? null }
+  const vivo = await pedir<Pick<Entorno, 'paradero' | 'metro' | 'riesgo' | 'fueraDeRed'>>(`/api/entorno?lat=${p.lat}&lon=${p.lon}`, fetcher)
+  return { ...entornoBasico(p, datos), paradero: vivo?.paradero ?? null, metro: vivo?.metro ?? null, riesgo: vivo?.riesgo ?? null, fueraDeRed: vivo?.fueraDeRed ?? false }
 }
 
 export async function buscarLugaresApi(q: string, fetcher: typeof fetch = fetch): Promise<Candidato[]> {
@@ -37,6 +37,11 @@ export async function pedirResumen(hoy: Escenario, otro: Escenario, fetcher: typ
   const r = await pedir<{ texto: string; origen: 'modelo' | 'plantilla' }>('/api/resumen', fetcher,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hoy, otro }) })
   return r ?? { texto: resumenPlantilla(hoy, otro), origen: 'plantilla' }
+}
+
+// null = sin dato. La lista no garantiza el sentido del recorrido.
+export async function directoEntre(o: Punto, d: Punto, fetcher: typeof fetch = fetch): Promise<string[] | null> {
+  return (await pedir<{ recorridos: string[] | null }>(`/api/directo?lat=${o.lat}&lon=${o.lon}&dlat=${d.lat}&dlon=${d.lon}`, fetcher))?.recorridos ?? null
 }
 
 export async function urlVoz(fetcher: typeof fetch = fetch): Promise<string | null> {

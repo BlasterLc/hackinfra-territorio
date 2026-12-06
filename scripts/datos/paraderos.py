@@ -36,6 +36,10 @@ def completar(pr):
         'metro': lambda: stop('station', 3000, lambda s: {'nombre': s['name'], 'metros': round(s['distance_m'])}),
         'riesgo': lambda: riesgo(p),
     }
+    if p['lon'] < -71.2:  # fuera de la cobertura de Red (Croma no acepta el punto)
+        e.setdefault('paradero', None)
+        e.setdefault('metro', None)
+        consultas = {'riesgo': consultas['riesgo']}
     for clave, consultar in consultas.items():
         if clave not in e:
             try:

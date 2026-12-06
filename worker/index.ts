@@ -1,4 +1,5 @@
 import type { Env, Ruta } from './env'
+import directo from './rutas/directo'
 import entorno from './rutas/entorno'
 import lugares from './rutas/lugares'
 import resumen from './rutas/resumen'
@@ -6,6 +7,7 @@ import voz from './rutas/voz'
 
 const RUTAS: Record<string, Ruta> = {
   '/api/entorno': entorno,
+  '/api/directo': directo,
   '/api/lugares': lugares,
   '/api/voz/sesion': voz,
   '/api/resumen': resumen,

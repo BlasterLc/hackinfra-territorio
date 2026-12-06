@@ -18,11 +18,17 @@ export async function buscarParadas(cuerpo: Record<string, unknown>, llave: stri
   }
 }
 
-export async function paraderosCerca(p: Punto, llave: string | undefined, fetcher: typeof fetch = fetch): Promise<Pick<Entorno, 'paradero' | 'metro'>> {
+// Croma no acepta puntos más al poniente: ahí no llega la red Red.
+const LON_MINIMA_RED = -71.2
+
+export async function paraderosCerca(p: Punto, llave: string | undefined, fetcher: typeof fetch = fetch): Promise<Pick<Entorno, 'paradero' | 'metro' | 'fueraDeRed'>> {
+  if (p.lon < LON_MINIMA_RED) return { paradero: null, metro: null, fueraDeRed: true }
   const cerca = (kind: 'stop' | 'station', radius_m: number) =>
-    buscarParadas({ latitude: p.lat, longitude: p.lon, radius_m, per_page: 1, kind }, llave, fetcher).then(s => s?.[0])
-  const [paradero, metro] = await Promise.all([cerca('stop', 800), cerca('station', 3000)])
+    buscarParadas({ latitude: p.lat, longitude: p.lon, radius_m, per_page: 1, kind }, llave, fetcher)
+  const [paradas, estaciones] = await Promise.all([cerca('stop', 800), cerca('station', 3000)])
+  const paradero = paradas?.[0], metro = estaciones?.[0]
   return {
+    ...(paradas && !paradero && !metro ? { fueraDeRed: true } : {}),
     paradero: paradero ? { nombre: paradero.name, metros: Math.round(paradero.distance_m ?? 0), recorridos: paradero.route_codes ?? [] } : null,
     metro: metro ? { nombre: metro.name, metros: Math.round(metro.distance_m ?? 0) } : null,
   }
