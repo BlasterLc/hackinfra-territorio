@@ -14,6 +14,7 @@ Idea elegida: **¿Dónde puedo vivir?** Diseño aprobado; sigue el plan de tarea
 - **[Diseño de la idea: ¿Dónde puedo vivir?](docs/superpowers/specs/2026-12-05-donde-puedo-vivir-design.md)** (aprobado)
 - [Pitch: guion, cifras clave y preguntas difíciles](docs/pitch.md)
 - [Datos y cifras con fuente](docs/datos/README.md): subsidios sin aplicar, plata comprometida, congestión municipal, Minvu Conecta y oferta aplicable
+- [Falencias de sistemas actuales](docs/falencias-sistemas-actuales/README.md): Minvu Conecta y BancoEstado, y qué aplica a nuestro modelo
 - [El evento, track y rúbrica](docs/evento.md)
 - [Entregables y requisitos](docs/entregables.md)
 - [Plan e ideas](docs/plan.md)
