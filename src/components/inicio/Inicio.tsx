@@ -1,9 +1,9 @@
 import { COMUNAS_RM, pesos } from '../../../lib/formato'
 
-type Props = { conteo: { proyectos: number; viviendas: number; ds49: number; comunas: number } | null; onEjemplo: () => void; onEmpezar: () => void }
+type Props = { conteo: { proyectos: number; viviendas: number; ds49: number; comunas: number } | null; onEjemplo: () => void; onEmpezar: () => void; onAgregado: () => void }
 
 // Portada corta: un mensaje y un llamado. Cómo contar el día a día se elige más adelante, en «Tu vida hoy».
-export default function Inicio({ conteo, onEjemplo, onEmpezar }: Props) {
+export default function Inicio({ conteo, onEjemplo, onEmpezar, onAgregado }: Props) {
   const viviendas = conteo ? pesos(conteo.viviendas).slice(1) : null
 
   return (
@@ -13,6 +13,7 @@ export default function Inicio({ conteo, onEjemplo, onEmpezar }: Props) {
       <div className="fila">
         <button type="button" className="llamado" onClick={onEmpezar}>Empezar</button>
         <button type="button" className="enlace" onClick={onEjemplo}>Ver un ejemplo</button>
+        <button type="button" className="enlace" onClick={onAgregado}>Dónde se ahorra más tiempo</button>
       </div>
       <p className="escala-problema">
         <strong>44.243</strong> subsidios de vivienda otorgados entre 2021 y 2026 siguen sin aplicar en Chile.
