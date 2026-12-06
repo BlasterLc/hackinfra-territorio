@@ -78,7 +78,8 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     if (capas.metro?.lineas.length && !m.getSource('metro-lineas')) {
       m.addSource('metro-lineas', { type: 'geojson', data: { type: 'FeatureCollection', features: capas.metro.lineas.map(l => ({ type: 'Feature', properties: { color: l.color, id: l.id }, geometry: { type: 'MultiLineString', coordinates: l.segmentos } })) } })
       m.addSource('metro-estaciones', { type: 'geojson', data: capaPuntos(capas.metro.estaciones.map(e => ({ lat: e.lat, lon: e.lon, color: e.color, linea: e.linea }))) })
-      m.addLayer({ id: 'metro-lineas', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5] } }, bajo)
+      m.addLayer({ id: 'metro-lineas-borde', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 6, 14, 10] } }, bajo)
+      m.addLayer({ id: 'metro-lineas', type: 'line', source: 'metro-lineas', layout: { visibility: visible('metro'), 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3.5, 11, 4.5, 14, 6] } }, bajo)
       m.addLayer({ id: 'metro-estaciones', type: 'circle', source: 'metro-estaciones', minzoom: 11, layout: { visibility: visible('metro') }, paint: { 'circle-color': '#fff', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 2.5, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 15, 6] } }, bajo)
     }
     for (const k of ['colegios', 'salud'] as const) {
@@ -93,7 +94,7 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     const m = mapa.current
     if (!m || !cargado) return
     const poner = (id: string, k: Clave) => { if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', encendidas[k] ? 'visible' : 'none') }
-    poner('metro-lineas', 'metro'); poner('metro-estaciones', 'metro'); poner('colegios', 'colegios'); poner('salud', 'salud')
+    poner('metro-lineas-borde', 'metro'); poner('metro-lineas', 'metro'); poner('metro-estaciones', 'metro'); poner('colegios', 'colegios'); poner('salud', 'salud')
   }, [cargado, encendidas])
 
   const clave = JSON.stringify(formas ?? [])
@@ -164,6 +165,12 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     if (vista === '2d' && !centro && caben) mapa.current?.fitBounds(caben, { padding: 60, maxZoom: 13, duration: 0 })
   }, [])
 
+  // En la vista de toda la región los marcadores tapan el Metro: este botón acerca a Santiago centro.
+  const verMetro = () => {
+    setEncendidas(c => ({ ...c, metro: true }))
+    mapa.current?.flyTo({ center: [-70.65, -33.45], zoom: 12, duration: 700 })
+  }
+
   // Después de moverse o acercarse, un toque devuelve el encuadre original.
   const recentrar = () => {
     const m = mapa.current
@@ -183,6 +190,9 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
           <button type="button" className="capas-boton" aria-expanded={abiertas} aria-controls="lista-capas" onClick={() => setAbiertas(a => !a)}>
             Capas <span aria-hidden="true">{abiertas ? '▴' : '▾'}</span>
           </button>
+          {capas?.metro?.lineas.length ? (
+            <button type="button" className="ver-metro" onClick={verMetro}>Ver el Metro</button>
+          ) : null}
           {abiertas && (
             <fieldset className="capas" id="lista-capas">
               <legend>Mostrar en el mapa</legend>
