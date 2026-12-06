@@ -10,4 +10,3 @@ export type Env = {
 
 export type Ruta = (req: Request, env: Env) => Promise<Response>
 
-export const pendiente: Ruta = async () => Response.json({ error: 'pendiente' }, { status: 501 })
