@@ -43,6 +43,12 @@ export function valoresDeclarados(f: Ficha): [string, string][] {
   ]
 }
 
+// Con tres o más datos sin declarar se muestran como un solo aviso, no como una columna de «Sin dato».
+export function agruparValores(v: [string, string][]): { declarados: [string, string][]; pendientes: string[] } {
+  const pendientes = v.filter(([, x]) => x === 'Sin dato').map(([t]) => t)
+  return pendientes.length < 3 ? { declarados: v, pendientes: [] } : { declarados: v.filter(([, x]) => x !== 'Sin dato'), pendientes }
+}
+
 // Informativos, sin campo: no cambian ningún requisito.
 export const AVISOS_INFORMATIVOS = [
   { texto: 'Participar en el Plan de Integración Social es obligatorio.', fuenteUrl: 'https://serviumetropolitana.minvu.gob.cl/wp-content/uploads/2026/11/DS.19_RES.-EX.-1635-2026_2°LLAMADO-DE-FAMILIAS-VULN.-2026.pdf' },

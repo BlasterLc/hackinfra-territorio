@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { qrSvg, resumenServiu, urlServiu } from '../../../lib/ficha-serviu'
-import { AVISOS_INFORMATIVOS, marcaPrioridad, pasosSiguientes, valoresDeclarados } from '../../../lib/pasos'
+import { AVISOS_INFORMATIVOS, agruparValores, marcaPrioridad, pasosSiguientes, valoresDeclarados } from '../../../lib/pasos'
 import { AVISO_PRIORIDAD, evaluarRequisitos } from '../../../lib/requisitos'
 import type { Ficha } from '../../../lib/tipos'
 import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
@@ -18,6 +18,7 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
     return () => { vivo = false }
   }, [url, qrConsentido])
   const prioridad = marcaPrioridad(ficha.postulacion.subsidioSinAplicar)
+  const { declarados, pendientes } = agruparValores(valoresDeclarados(ficha))
 
   return (
     <>
@@ -31,13 +32,15 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
           <section className="tarjeta f1">
             <h2>Lo que declaraste, para llevar</h2>
             <p className="nota">Declarado por la familia, no verificado. Esta hoja se imprime con los valores; el código QR no los lleva.</p>
-            <div>{valoresDeclarados(ficha).map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>
+            <div>{declarados.map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>
+            {pendientes.length > 0 && (
+              <div className="pendientes">
+                <p><b>Aún no declaras:</b> {pendientes.join(', ')}.</p>
+                <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar estos datos</button>
+              </div>
+            )}
           </section>
-          <div className="f3">
-            <Requisitos lista={evaluarRequisitos(ficha)} plegable />
-            <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar datos de postulación</button>
-          </div>
-          <section className="tarjeta f4">
+          <section className="tarjeta f3">
             <h2>Tus siguientes pasos</h2>
             <div>
               {pasosSiguientes().map((p, n) => (
@@ -48,6 +51,10 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
               ))}
             </div>
           </section>
+          <div className="f4">
+            <Requisitos lista={evaluarRequisitos(ficha)} plegable />
+            <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar datos de postulación</button>
+          </div>
           <section className="tarjeta aviso f5"><h2>Antes de postular</h2><p>{AVISO_PRIORIDAD.texto}</p><a href={AVISO_PRIORIDAD.fuenteUrl} target="_blank" rel="noreferrer">Ver resolución en el Diario Oficial</a>
             <ul>{AVISOS_INFORMATIVOS.map(a => <li key={a.texto}>{a.texto} <a href={a.fuenteUrl} target="_blank" rel="noreferrer" className="nota">Fuente</a></li>)}</ul></section>
         </div>

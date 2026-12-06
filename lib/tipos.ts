@@ -31,6 +31,6 @@ export type Escenario = { id: string; nombre: string; costoMoverseMes: number | 
   totalMes: number | null; kmSemana: number | null; horasMes: number | null
   eventos: Evento[]; entorno: Entorno | null; faltan: string[] }
 export type EscenarioMinimo = Pick<Escenario, 'nombre' | 'costoMoverseMes' | 'horasMes'>
-export type Requisito = { id: string; texto: string; fuenteUrl: string
+export type Requisito = { id: string; corto: string; texto: string; fuenteUrl: string
   estado: 'cumple' | 'no_cumple' | 'falta_dato' | 'revisar' }
 export type PropsEntrada = { ficha: Ficha; onCambio: (f: Ficha) => void; onConfirmar: () => void }
