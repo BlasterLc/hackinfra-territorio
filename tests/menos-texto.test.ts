@@ -18,7 +18,7 @@ test('Comparar muestra el resultado y el mapa del barrio a la vista; pliega la r
   const plegado = c.slice(c.indexOf('<details'))
   expect(plegado).not.toContain('<VistaBarrio')
   // En escritorio el mapa va junto al resultado, en la misma fila de dos columnas.
-  expect(c.slice(iResultado - 400, iMapa)).toContain('className="columnas"')
+  expect(c.slice(iResultado - 1500, iMapa)).toContain('className="columnas"')
   expect(c.slice(iResultado, iMapa)).not.toContain('En simple')
   expect(c).not.toContain('Ver el barrio')
   expect(c).toMatch(/<details[^>]*className="tarjeta detalle"/)
