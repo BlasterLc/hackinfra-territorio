@@ -8,7 +8,7 @@ import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
 import Requisitos from './Requisitos'
 
-export default function QueHago({ ficha, seleccion, ds49 = [], onSubsidio, onComparar, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; ds49?: string[]; onSubsidio: () => void; onComparar: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
+export default function QueHago({ ficha, seleccion, ds49 = [], onSubsidio, onComparar, onMinvuConecta, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; ds49?: string[]; onMinvuConecta?: () => void; onSubsidio: () => void; onComparar: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
   const url = urlServiu(location.origin, resumenServiu(ficha, seleccion))
   const [qr, setQr] = useState<string | null>(null)
   const [copiado, setCopiado] = useState('')
@@ -45,10 +45,14 @@ export default function QueHago({ ficha, seleccion, ds49 = [], onSubsidio, onCom
           <section className="tarjeta f3">
             <h2>Tus siguientes pasos</h2>
             <div>
-              {pasosSiguientes().map((p, n) => (
+              {pasosSiguientes(ficha.postulacion.minvuConecta).map((p, n) => (
                 <div key={p.titulo} className="requisito" style={{ justifyContent: 'flex-start' }}>
                   <span className="numero">{n + 1}</span>
-                  <div><b>{p.titulo}</b><br /><span className="nota">{p.detalle} {p.url && <a href={p.url} target="_blank" rel="noreferrer">Abrir Minvu Conecta</a>}</span></div>
+                  <div>
+                    <b>{p.titulo}</b>{p.hecho && <> <span className="chip cumple">Listo</span></>}<br />
+                    <span className="nota">{p.detalle} {p.url && <a href={p.url} target="_blank" rel="noreferrer">Abrir Minvu Conecta</a>}</span>
+                    {p.url && !p.hecho && onMinvuConecta && <><br /><button type="button" className="no-imprimir" onClick={onMinvuConecta}>Ya me inscribí</button></>}
+                  </div>
                 </div>
               ))}
             </div>

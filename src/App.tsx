@@ -108,7 +108,7 @@ export default function App() {
             onComparar={() => setPaso('comparar')} onSiguiente={() => setPaso('siguiente')} onEjemplo={usarEjemplo} onBorrar={borrar} />
         ))}
 
-        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} ds49={datos ? nombresDS49(datos.proyectos, seleccion) : []} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onSubsidio={() => setPaso('subsidio')} onComparar={() => setPaso('comparar')} />}
+        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} onMinvuConecta={consentimiento.postulacion ? () => setFicha(f => ({ ...f, postulacion: { ...f.postulacion, minvuConecta: true } })) : undefined} ds49={datos ? nombresDS49(datos.proyectos, seleccion) : []} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onSubsidio={() => setPaso('subsidio')} onComparar={() => setPaso('comparar')} />}
       </main>
       <TusDatos consentimiento={consentimiento} onRetirar={retirarConsentimiento} onBorrar={borrar} />
     </>

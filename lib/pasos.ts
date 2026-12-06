@@ -2,10 +2,13 @@
 import { AVISO_PRIORIDAD } from './requisitos'
 import type { Ficha, TipoSubsidio } from './tipos'
 
-export type PasoSiguiente = { titulo: string; detalle: string; url?: string }
+export type PasoSiguiente = { titulo: string; detalle: string; url?: string; hecho?: boolean }
 
-export const pasosSiguientes = (): PasoSiguiente[] => [
-  { titulo: 'Inscríbete en Minvu Conecta', detalle: 'No es una postulación ni la inscripción a un subsidio.', url: 'https://www.minvu.gob.cl/contactenos/minvu-conecta/' },
+export const URL_MINVU_CONECTA = 'https://www.minvu.gob.cl/contactenos/minvu-conecta/'
+
+// El primer paso refleja lo que la familia declaró: hecho solo si dijo que sí. Los otros no se marcan solos.
+export const pasosSiguientes = (minvuConecta?: boolean | null): PasoSiguiente[] => [
+  { titulo: 'Inscríbete en Minvu Conecta', detalle: 'No es una postulación ni la inscripción a un subsidio.', url: URL_MINVU_CONECTA, hecho: minvuConecta === true },
   { titulo: 'Revisa lo que quedó pendiente', detalle: 'Confirma cada requisito «por revisar» o con dato faltante.' },
   { titulo: 'Ve al Serviu con tu ficha', detalle: 'Pregunta por el llamado vigente y confirma la disponibilidad del proyecto.' },
 ]
