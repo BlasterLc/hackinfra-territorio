@@ -12,3 +12,10 @@ export function fraseAnual(d: { horas: number; jornadas: number } | null): strin
   if (d.horas === 0) return 'las mismas horas al año viajando'
   return `${Math.abs(d.horas)} horas ${d.horas > 0 ? 'más' : 'menos'} al año viajando: ${Math.abs(d.jornadas)} jornadas de 8 horas`
 }
+
+export function titularAnual(d: { horas: number; jornadas: number } | null): { destacado: string; resto: string; detalle: string } {
+  if (!d) return { destacado: 'Sin dato', resto: 'de horas al año viajando', detalle: 'Falta información para estimarlo.' }
+  if (d.horas === 0) return { destacado: 'Las mismas horas', resto: 'al año viajando', detalle: 'Estimado.' }
+  return { destacado: `${Math.abs(d.horas)} horas ${d.horas > 0 ? 'más' : 'menos'}`, resto: 'al año viajando',
+    detalle: `Son ${Math.abs(d.jornadas)} jornadas de 8 horas. Estimado.` }
+}

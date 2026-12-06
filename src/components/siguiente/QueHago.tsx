@@ -1,0 +1,61 @@
+import { useEffect, useState } from 'react'
+import { qrSvg, resumenServiu, urlServiu } from '../../../lib/ficha-serviu'
+import { marcaPrioridad, pasosSiguientes } from '../../../lib/pasos'
+import { AVISO_PRIORIDAD, evaluarRequisitos } from '../../../lib/requisitos'
+import type { Ficha } from '../../../lib/tipos'
+import Requisitos from './Requisitos'
+
+export default function QueHago({ ficha, seleccion, onFicha }: { ficha: Ficha; seleccion: string[]; onFicha: () => void }) {
+  const url = urlServiu(location.origin, resumenServiu(ficha, seleccion))
+  const [qr, setQr] = useState<string | null>(null)
+  const [copiado, setCopiado] = useState('')
+  useEffect(() => {
+    let vivo = true
+    qrSvg(url).then(s => { if (vivo) setQr(s) }).catch(() => { if (vivo) setQr(null) })
+    return () => { vivo = false }
+  }, [url])
+  const prioridad = marcaPrioridad(ficha.postulacion.subsidioSinAplicar)
+
+  return (
+    <>
+      <div><h1>Qué hago ahora</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
+      <div className="columnas">
+        <div className="ancha">
+          {prioridad && (
+            <section className="tarjeta prioridad"><span className="chip marcado">{prioridad.titulo}</span><p>{prioridad.texto}</p>
+              <a href={prioridad.url} target="_blank" rel="noreferrer">Ver la resolución</a></section>
+          )}
+          <section className="tarjeta">
+            <h2>Tus siguientes pasos</h2>
+            <div>
+              {pasosSiguientes().map((p, n) => (
+                <div key={p.titulo} className="requisito" style={{ justifyContent: 'flex-start' }}>
+                  <span className="numero">{n + 1}</span>
+                  <div><b>{p.titulo}</b><br /><span className="nota">{p.detalle} {p.url && <a href={p.url} target="_blank" rel="noreferrer">Abrir Minvu Conecta</a>}</span></div>
+                </div>
+              ))}
+            </div>
+          </section>
+          <Requisitos lista={evaluarRequisitos(ficha)} />
+          <button type="button" className="no-imprimir" onClick={onFicha}>Completar datos de postulación</button>
+          <section className="tarjeta aviso"><h2>Antes de postular</h2><p>{AVISO_PRIORIDAD.texto}</p><a href={AVISO_PRIORIDAD.fuenteUrl} target="_blank" rel="noreferrer">Ver resolución en el Diario Oficial</a></section>
+        </div>
+        <div className="angosta">
+          <section className="tarjeta">
+            <h2>Tu ficha para el Serviu</h2>
+            {qr ? <div className="qr" role="img" aria-label="Código QR de tu ficha" dangerouslySetInnerHTML={{ __html: qr }} /> : <p role="status">Generando el código…</p>}
+            <b style={{ textAlign: 'center' }}>Quien escanee este código verá este resumen.</b>
+            <div className="dato"><span>Incluye</span><span>Requisitos, proyectos de interés y subsidio sin aplicar</span></div>
+            <div className="dato"><span>No incluye</span><span>Ubicaciones, horarios ni gastos</span></div>
+            <div className="fila no-imprimir">
+              <button type="button" className="principal" onClick={() => window.print()}>Imprimir</button>
+              <button type="button" onClick={() => navigator.clipboard.writeText(url).then(() => setCopiado('Enlace copiado'), () => setCopiado('No pudimos copiar'))}>Copiar enlace</button>
+              <a href={url} target="_blank" rel="noreferrer">Ver lo que verá el Serviu</a>
+            </div>
+            <p role="status" className="nota">{copiado}</p>
+          </section>
+        </div>
+      </div>
+    </>
+  )
+}
