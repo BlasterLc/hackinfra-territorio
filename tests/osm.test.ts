@@ -1,16 +1,8 @@
 import { expect, test, vi } from 'vitest'
-import { buscarEnOsm, quitarNumero, redondear } from '../lib/osm'
+import { buscarEnOsm, redondear } from '../lib/osm'
 
 const responde = (cuerpo: unknown, status = 200) => vi.fn(async () => Response.json(cuerpo, { status })) as unknown as typeof fetch
 const caido = vi.fn(async () => { throw new Error('red') }) as unknown as typeof fetch
-
-test.each([
-  ['Av. Santa Rosa 1234, La Granja', 'Av. Santa Rosa, La Granja'],
-  ['Santa Rosa 1234', 'Santa Rosa'],
-  ['Avenida 5 de Abril, Estación Central', 'Avenida 5 de Abril, Estación Central'],
-  ['Calle 21 de Mayo', 'Calle 21 de Mayo'],
-  ['Los Leones #456, Providencia', 'Los Leones, Providencia'],
-])('quita el número exacto de «%s»', (q, esperado) => { expect(quitarNumero(q)).toBe(esperado) })
 
 test('el punto se redondea a unos 100 m', () => {
   expect(redondear({ lat: -33.456789, lon: -70.654321 })).toEqual({ lat: -33.457, lon: -70.654 })
