@@ -1,4 +1,5 @@
 import { decodificar } from '../../../lib/ficha-serviu'
+import { contrasteVentanilla } from '../../../lib/contraste'
 import { marcaPrioridad } from '../../../lib/pasos'
 import { CATALOGO_REQUISITOS } from '../../../lib/requisitos'
 import type { Datos } from '../../../lib/comparar'
@@ -11,6 +12,7 @@ export default function Serviu({ fragmento, datos }: { fragmento: string; datos:
   // El texto de cada requisito se toma del catálogo; del enlace solo se usa el estado.
   const lista = (r?.requisitos ?? []).flatMap(x => { const base = CATALOGO_REQUISITOS[x.id]; return base ? [{ id: x.id, ...base, estado: x.estado }] : [] })
   const prioridad = marcaPrioridad(r?.subsidioSinAplicar ?? null)
+  const c = contrasteVentanilla(lista)
 
   return (
     <>
@@ -35,6 +37,23 @@ export default function Serviu({ fragmento, datos }: { fragmento: string; datos:
                 })}
                 <div className="dato"><span>Subsidio sin aplicar</span><span>{r.subsidioSinAplicar === null ? 'No sabe' : r.subsidioSinAplicar ? 'Sí' : 'No'}</span></div>
               </div>
+            </section>
+            <section className="tarjeta contraste" aria-labelledby="contraste-t">
+              <h2 id="contraste-t">Qué cambia en la ventanilla, en este caso</h2>
+              <div className="contraste-cols">
+                <div>
+                  <h3>Sin ficha</h3>
+                  <p>Hay que preguntar los {c.total} requisitos uno por uno y la familia puede volver sin lo que falta.</p>
+                </div>
+                <div>
+                  <h3>Con esta ficha</h3>
+                  <p>{c.declarados} de {c.total} ya vienen declarados: {c.cumple} cumplen, {c.porRevisar} por revisar y {c.noCumple} no cumplen.</p>
+                  {c.porAclarar.length > 0
+                    ? <><p>Queda por aclarar:</p><ul>{c.porAclarar.map(x => <li key={x}>{x}</li>)}</ul></>
+                    : <p>No queda ningún requisito sin responder.</p>}
+                </div>
+              </div>
+              <p className="nota">Es lo declarado por la familia en este caso: no está verificado y no mide cuántas consultas recibe hoy el Serviu.</p>
             </section>
             <Requisitos lista={lista} />
           </>

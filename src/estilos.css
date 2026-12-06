@@ -269,3 +269,10 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 .punto-capa { width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
 .punto-capa.metro { background: linear-gradient(90deg, #e3202a 33%, #f5a000 33% 66%, #2e9a4f 66%); border-radius: 2px; width: .9rem; height: .35rem; }
 .punto-capa.colegios { background: #7a4fa0; } .punto-capa.salud { background: #2f6f9f; }
+
+/* Tarjeta de contraste en /serviu */
+.contraste-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contraste-cols h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.contraste-cols > div + div { border-left: 1px solid var(--linea); padding-left: 1rem; }
+.contraste ul { margin: 0; padding-left: 1.1rem; }
+@media (max-width: 36rem) { .contraste-cols { grid-template-columns: 1fr; } .contraste-cols > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); padding-top: .75rem; } }
