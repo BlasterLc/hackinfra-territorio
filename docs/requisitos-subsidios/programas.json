@@ -1,0 +1,177 @@
+{
+ "version": "2026-12-05",
+ "nota": "Datos de fichas ChileAtiende (Minvu). 'no aparece' = la ficha no lo trae. Verificar contra el decreto y la resolución del llamado antes de mostrar.",
+ "programas": [
+  {
+   "id": "ds1_t1_comprar",
+   "programa": "DS1 tramo 1",
+   "modalidad": "comprar",
+   "precio_max_uf": {
+    "general": 1100,
+    "zonas_extremas": 1200
+   },
+   "subsidio_uf": {
+    "promedio": 600
+   },
+   "ahorro_min_uf": {
+    "valor": 30,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "hasta 60%",
+    "mayores_65": "hasta 90%"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2026-11-03",
+   "ficha_vigente": true,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/19094",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni sitio con destino habitacional"
+  },
+  {
+   "id": "ds1_t2_comprar",
+   "programa": "DS1 tramo 2",
+   "modalidad": "comprar",
+   "precio_max_uf": {
+    "general": 1600,
+    "zonas_extremas": 1800
+   },
+   "subsidio_uf": {
+    "promedio": 450
+   },
+   "ahorro_min_uf": {
+    "valor": 40,
+    "fecha": "2025-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "hasta 80%",
+    "mayores": "hasta 90%"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2025-12-01",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/5172",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni sitio con destino habitacional",
+   "aviso": "ficha desactualizada; llamado 2025 cerrado"
+  },
+  {
+   "id": "ds1_t2_construir",
+   "programa": "DS1 tramo 2",
+   "modalidad": "construir",
+   "precio_max_uf": {
+    "general": 1600
+   },
+   "subsidio_uf": {
+    "promedio_min": 600,
+    "promedio_max": 750
+   },
+   "ahorro_min_uf": {
+    "valor": 30,
+    "fecha": "2025-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "sobre 90%: límite de renta, monto no aparece"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2025-12-01",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/81721",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda",
+   "aviso": "ficha desactualizada; postulación cerrada 28-nov-2025"
+  },
+  {
+   "id": "ds1_t3_comprar",
+   "programa": "DS1 tramo 3",
+   "modalidad": "comprar",
+   "precio_max_uf": {
+    "general": 2200,
+    "zonas_extremas": 2600
+   },
+   "subsidio_uf": {
+    "promedio": 270
+   },
+   "ahorro_min_uf": {
+    "valor": 80,
+    "fecha": "2026-10-30",
+    "antiguedad_cuenta_meses": 12
+   },
+   "rsh_limite": {
+    "general": "sobre 90%: límite de renta, monto no aparece"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2026-10-26",
+   "ficha_vigente": true,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/5436",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni sitio con destino habitacional"
+  },
+  {
+   "id": "ds49_individual_comprar",
+   "programa": "DS49 individual",
+   "modalidad": "comprar vivienda construida",
+   "precio_max_uf": {
+    "general": 950
+   },
+   "subsidio_uf": {
+    "base": 314,
+    "nota": "varía por comuna; más 200 por ubicación urbana"
+   },
+   "ahorro_min_uf": {
+    "valor": 10
+   },
+   "rsh_limite": {
+    "general": "40% más vulnerable"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2025-07-29",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/37960",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni ser beneficiario de otro subsidio",
+   "nucleo": "acreditado en el RSH; excepciones: discapacidad, 60+, indígena, viudez, víctimas de prisión política o tortura",
+   "credito": "vivienda sin deuda hipotecaria",
+   "aviso": "el llamado de agosto 2025 'no se realizará' en la fecha programada"
+  },
+  {
+   "id": "ds49_individual_construir",
+   "programa": "DS49 individual",
+   "modalidad": "construir",
+   "precio_max_uf": {
+    "general": "no aparece"
+   },
+   "subsidio_uf": {
+    "base": "no aparece"
+   },
+   "ahorro_min_uf": {
+    "valor": 10
+   },
+   "rsh_limite": {
+    "general": "40% más vulnerable"
+   },
+   "edad_min": 18,
+   "extranjeros": "cedula o certificado de permanencia definitiva",
+   "actualizacion_ficha": "2023-04-24",
+   "ficha_vigente": false,
+   "fuente": "https://www.chileatiende.gob.cl/fichas/82745",
+   "tipo": "dato",
+   "vivienda": "no tener vivienda ni ser beneficiario de otro subsidio",
+   "aviso": "ficha desactualizada; postulación cerrada 24-nov-2022"
+  }
+ ],
+ "no_aparece_en_ninguna_ficha": [
+  "vigencia del certificado",
+  "subsidio previo (DS1)",
+  "crédito hipotecario (DS1)",
+  "monto del límite de renta sobre 90% del RSH"
+ ]
+}
