@@ -22,6 +22,8 @@ Cifras reales, con fuente y fecha, para el pitch y para el producto. Investigaci
 | [06-familias-e-impacto.md](06-familias-e-impacto.md) | Déficit, arriendo, niños, ubicación y evidencia de impacto |
 | [07-comunas-rm.md](07-comunas-rm.md) | Recopilación por comuna: DS19, DS49 y campamentos; qué falta para completarla |
 | [08-serviu-y-minvu.md](08-serviu-y-minvu.md) | La congestión del sistema en cifras, recursos del Serviu y cómo los descongestionamos |
+| [09-subsidios-deficit-rsh-croma.md](09-subsidios-deficit-rsh-croma.md) | Subsidios otorgados y pagados en la RM por programa y año, déficit del Censo 2024 en las 52 comunas y hogares por tramo del RSH |
+| [10-institucional-y-legal-croma.md](10-institucional-y-legal-croma.md) | Atenciones del Serviu RM, dictámenes de Contraloría, ley de datos personales y cifras de Minvu Conecta |
 | [cifras.csv](cifras.csv) | Todas las cifras en una tabla, para la app o las láminas |
 | [comunas-rm.csv](comunas-rm.csv) | Tabla por comuna generada por `calculos.py` |
 | [ds19-rm-desde-2023.csv](ds19-rm-desde-2023.csv) | Proyectos DS19 de la RM declarados desde 2023 (capa Minvu) |
@@ -37,4 +39,10 @@ El guion y las cifras clave del pitch están en [../pitch.md](../pitch.md).
   transcribieron desde consultas y traen filas idénticas que pueden ser duplicados.
 - La cifra de 44.243 quedó confirmada en la nota de la Cámara del 15-sep-2026.
 - Pedir a una municipalidad cifras de atención en su oficina de vivienda (no hay datos públicos).
-- Confirmar si la Ley 21.719 de datos personales ya rige y qué exige para nuestra app.
+- Ley 21.719 de datos personales: según una sola fuente (Ley 21.855, D.O. 23-nov-2026) entra en
+  vigor el 15-oct-2027 y no el 1-dic-2026; la ficha de Ley Chile en Croma aún muestra la fecha
+  antigua. Confirmarlo, y validar con un abogado cómo se clasifica el audio de la voz.
+- Del desglose de los 44.243 entre DS1 y DS49 y de los subsidios que caducan por año no hay cifra
+  pública: probablemente solo en las diapositivas de la sesión de la Cámara del 15-sep-2026.
+- Falta bajar el CSV mensual del RSH (hogares por tramo y comuna, 11/2026) y la planilla oficial
+  del déficit por comuna (la tabla de la nota usa el total nacional anterior a la rectificación del INE).
