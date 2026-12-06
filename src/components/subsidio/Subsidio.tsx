@@ -15,9 +15,9 @@ export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, 
       <div><h1>Tu subsidio</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
       {modo !== 'formulario' && (
         <section className="tarjeta aviso" aria-label="Dictar datos de postulación">
-          <p>Elegiste {modo === 'voz' ? 'hablar' : 'chatear'}. {dictado
+          <p>Elegiste {modo === 'voz' ? 'hablar' : 'chatear'} para contar tu día a día, y eso viene después. Primero, el subsidio. {dictado
             ? 'Puedes saltarte este formulario y contarle estos datos al asistente en «Tu vida hoy». Después los revisas en tu ficha.'
-            : 'Estos datos se completan aquí, en el formulario. Después seguimos en «Tu vida hoy».'}</p>
+            : 'Se completa aquí, en un formulario. Después seguimos en «Tu vida hoy».'}</p>
           <button type="button" className="enlace" onClick={onFormulario}>Mejor uso el formulario</button>
           {consentido ? (
             <>
