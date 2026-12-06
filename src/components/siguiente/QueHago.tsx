@@ -7,7 +7,7 @@ import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
 import Requisitos from './Requisitos'
 
-export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; onSubsidio: () => void; onVida: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
+export default function QueHago({ ficha, seleccion, onSubsidio, onComparar, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; onSubsidio: () => void; onComparar: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
   const url = urlServiu(location.origin, resumenServiu(ficha, seleccion))
   const [qr, setQr] = useState<string | null>(null)
   const [copiado, setCopiado] = useState('')
@@ -68,6 +68,7 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
             <h2>Tu ficha para el Serviu</h2>
             {qr ? <div className="qr" role="img" aria-label="Código QR de tu ficha" dangerouslySetInnerHTML={{ __html: qr }} /> : <p role="status">Generando el código…</p>}
             <b style={{ textAlign: 'center' }}>Quien escanee este código verá este resumen.</b>
+            <p className="nota no-imprimir">Si cambias de proyectos, vuelve aquí para imprimirlo otra vez.</p>
             <div className="dato"><span>Incluye</span><span>Requisitos, proyectos de interés y subsidio sin aplicar</span></div>
             <div className="dato"><span>No incluye</span><span>Ubicaciones, horarios ni gastos</span></div>
             <div className="fila no-imprimir">
@@ -80,9 +81,7 @@ export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsen
           )}
           </div>
           <section className="tarjeta no-imprimir f6">
-            <h2>Después: tu vida en cada proyecto</h2>
-            <p className="nota">Mira cómo cambiaría tu día si vivieras en uno de los proyectos.</p>
-            <button type="button" className="principal ancho" onClick={onVida}>Seguir con tu vida hoy →</button>
+            <button type="button" className="ancho" onClick={onComparar}>Volver a Comparar</button>
           </section>
         </div>
       </div>

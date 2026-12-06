@@ -150,7 +150,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
           </>
         )}
       </details>
-      <button type="button" className="principal ancho" onClick={onSiguiente}>← Volver a tu ficha</button>
+      <button type="button" className="principal ancho" onClick={onSiguiente}>Ver mi ficha para el Serviu →</button>
       <p className="nota">{notaTiempos(!!datos.red)}</p>
     </>
   )

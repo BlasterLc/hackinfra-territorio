@@ -2,12 +2,14 @@ import { FICHA_VACIA } from './ejemplo'
 import type { Ficha } from './tipos'
 
 export type Paso = 'modo' | 'subsidio' | 'ficha' | 'proyectos' | 'comparar' | 'siguiente' | 'perfil'
-// Primero el subsidio y la ficha para el Serviu; después la proyección de vida. Los ids antiguos se mantienen.
+// Subsidio, proyección de vida y, al final, la ficha para el Serviu: así el código ya lleva los proyectos elegidos.
+// Los ids antiguos se mantienen.
 export const PASOS_FLUJO: [Paso, string][] = [
-  ['subsidio', 'Tu subsidio'], ['siguiente', 'Tu ficha'], ['ficha', 'Tu vida hoy'],
-  ['proyectos', 'Proyectos'], ['comparar', 'Comparar'], ['perfil', 'Mi perfil'],
+  ['subsidio', 'Tu subsidio'], ['ficha', 'Tu vida hoy'], ['proyectos', 'Proyectos'],
+  ['comparar', 'Comparar'], ['siguiente', 'Tu ficha'], ['perfil', 'Mi perfil'],
 ]
-export const PASO_DEL_EJEMPLO: Paso = 'subsidio'
+// El ejemplo parte en el resultado, que es lo que se quiere mostrar primero.
+export const PASO_DEL_EJEMPLO: Paso = 'comparar'
 export const MAXIMO_PROYECTOS = 3
 
 export function alternarProyecto(sel: string[], id: string): string[] {

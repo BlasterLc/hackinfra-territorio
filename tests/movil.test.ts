@@ -29,8 +29,8 @@ test('la lista de proyectos no tiene alto fijo en el teléfono', () => {
 
 test('en «Tu subsidio» el botón para seguir va antes de la lista de requisitos', () => {
   const t = leer('src/components/subsidio/Subsidio.tsx')
-  expect(t.indexOf('Ver mi ficha')).toBeGreaterThan(-1)
-  expect(t.indexOf('Ver mi ficha')).toBeLessThan(t.indexOf('<Requisitos'))
+  expect(t.indexOf('Seguir con tu vida hoy')).toBeGreaterThan(-1)
+  expect(t.indexOf('Seguir con tu vida hoy')).toBeLessThan(t.indexOf('<Requisitos'))
 })
 
 test('los menús y campos ocupan todo el ancho en el teléfono', () => {

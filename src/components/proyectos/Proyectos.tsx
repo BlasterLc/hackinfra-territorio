@@ -97,7 +97,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
         </div>
         <div className="angosta">
           <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} conPopup />
-          {ranking && <p className="nota">Ámbar: baja tu tiempo de viaje. Gris: lo sube. Carbón: sin estimación. Naranja: elegido. Toca un punto para ver el detalle.</p>}
+          {ranking && <p className="nota">Verde azulado: baja tu tiempo de viaje. Rojo: lo sube. Oscuro: sin estimación. Con borde grueso: elegido. Toca un punto para ver el detalle.</p>}
         </div>
       </div>
       <div className="barra-comparar">
