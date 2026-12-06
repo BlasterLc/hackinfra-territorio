@@ -14,8 +14,10 @@ export default function Subsidio({ ficha, fichaVista, onCambio, consentido, onCo
           <Postulacion ficha={ficha} onCambio={onCambio} consentido={consentido} onConsentir={onConsentir} />
           {consentido && (
             <>
-              <button type="button" className="principal ancho" onClick={onFicha}>Seguir con tu vida hoy →</button>
-              <Programas ficha={fichaVista} onSeguir={onFicha} />
+              <Programas ficha={fichaVista} />
+              <div className="barra-cta">
+                <button type="button" className="principal ancho" onClick={onFicha}>Seguir con tu vida hoy →</button>
+              </div>
             </>
           )}
         </div>

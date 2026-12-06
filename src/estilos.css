@@ -286,9 +286,11 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 
 /* ¿A qué programa postulo? */
 .programas { display: flex; flex-direction: column; gap: .9rem; }
-.programa { background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; padding: 1.1rem 1.25rem; border-top: 4px solid var(--carbon); }
+.programa { background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; padding: 1.1rem 1.25rem; }
 .programa-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
 .programa h3 { margin: 0; font-size: 1.05rem; }
+.programa .tarjeta.documento { border-top: 1px solid var(--linea); border-radius: 8px; padding: .8rem 1rem; }
+.programa .tarjeta.documento h2 { font-size: 1rem; margin: 0 0 .3rem; }
 
 .en-simple { margin: .4rem 0 .8rem; padding: .6rem .8rem; font-size: 1.05rem; line-height: 1.45; background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; }
 .en-simple b { color: var(--suave); font-weight: 700; }
