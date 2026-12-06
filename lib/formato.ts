@@ -23,3 +23,6 @@ export function titularAnual(d: { horas: number; jornadas: number } | null): { d
 export const notaTiempos = (conRed: boolean): string => (conRed
   ? 'Tiempos en transporte público calculados con recorridos y frecuencias programadas de Red y Metro (DTPM) para un día laboral cerca de las 07:30; la vuelta se supone igual a la ida. Son estimados y no consideran tráfico ni atrasos. Auto y distancias: línea recta.'
   : 'Tiempos, distancias y costos son estimados en línea recta con velocidad media; no consideran rutas, Metro ni tráfico.')
+
+// Las líneas de Metro se escriben L1…L7 (y L4A); lo demás son buses. No fijamos colores de línea: no los confirmamos en una fuente oficial.
+export const tipoRecorrido = (t: string): 'metro' | 'bus' => (/^L\d+[A-Z]?$/.test(t.trim()) ? 'metro' : 'bus')

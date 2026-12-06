@@ -158,9 +158,8 @@ test('forma: radios chicos, tarjetas planas con filete, documento con borde y se
   expect(leer('src/components/siguiente/Requisitos.tsx')).toContain('tarjeta documento')
 })
 
-test('Comparar: cifra grande y barras del día más gruesas, cifras en lista con filetes', () => {
+test('Comparar: barras del día más gruesas y cifras en lista con filetes (la cifra gigante la reemplazan las barras del resultado, ver paleta.test)', () => {
   const css = leer('src/estilos.css')
-  expect(css).toMatch(/\.titular h2 span \{[^}]*display: block/)
   expect(css).toMatch(/\.riel \{[^}]*height: 2[0-9]px/)
   expect(css).toMatch(/\.cifras \{[^}]*grid-template-columns: 1fr/)
 })

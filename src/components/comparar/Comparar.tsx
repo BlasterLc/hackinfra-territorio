@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
+import { barrasResultado } from '../../../lib/barras'
 import { lineaDelDia } from '../../../lib/dia'
 import { metros, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
 import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
 import LineaDia from './LineaDia'
+import Recorridos from './Recorridos'
 import VistaBarrio from './VistaBarrio'
 
 type Props = { datos: Datos; ficha: Ficha; seleccion: string[]; onCambio: (f: Ficha) => void; onFicha: () => void; onProyectos: () => void; onSiguiente: () => void }
@@ -24,7 +26,7 @@ function useDirecto(o: Punto | null, d: Punto | null) {
   return r
 }
 
-const recorridos = (r: string[] | null | undefined) => (r === undefined ? 'Consultando…' : r === null ? 'Sin dato' : r.length ? r.join(', ') : 'Sin recorrido directo')
+const recorridos = (r: string[] | null | undefined) => (r === undefined ? 'Consultando…' : r === null ? 'Sin dato' : r.length ? <Recorridos lista={r} /> : 'Sin recorrido directo')
 
 export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, onProyectos, onSiguiente }: Props) {
   const [activo, setActivo] = useState(seleccion[0])
@@ -53,6 +55,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
   if (!o) return <section className="tarjeta"><h2>Aún no eliges proyectos</h2><button type="button" className="principal" onClick={onProyectos}>Elegir proyectos</button></section>
 
   const t = titularAnual(o.diferencia)
+  const barras = barrasResultado(hoy.horasMes, o.escenario.horasMes)
   const salud = (e: Escenario) => (e.entorno?.salud ? metros(e.entorno.salud.metros) : 'Sin dato')
   const colegios = (e: Escenario) => (e.entorno?.colegios1km ? `${e.entorno.colegios1km.total} · ${e.entorno.colegios1km.gratuitos} gratuitos` : 'Sin dato')
   const horas = (e: Escenario) => (e.horasMes === null ? 'Sin dato' : `${Math.round(e.horasMes)} h`)
@@ -74,7 +77,14 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         <div>
           <section className="titular">
             <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
-            <h2><span>{t.destacado}</span> {t.resto}</h2>
+            <div className="barras-resultado" role="img" aria-label={`Horas al mes viajando. ${barras[0].etiqueta}: ${barras[0].valor}. ${barras[1].etiqueta}: ${barras[1].valor}.`}>
+              {barras.map(b => (
+                <div key={b.etiqueta} className={`barra ${b.tono}`} aria-hidden="true">
+                  <b>{b.etiqueta}</b><div><i style={{ width: `${b.pct ?? 0}%` }} /></div><span>{b.valor}</span>
+                </div>
+              ))}
+            </div>
+            <h2>{t.destacado} {t.resto}</h2>
             <p>{t.detalle}</p>
           </section>
           <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />

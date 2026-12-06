@@ -1,3 +1,4 @@
+import Recorridos from './Recorridos'
 import { aMinutos, rangoDelDia, resumirDia, type FilaDia, type Viaje } from '../../../lib/dia'
 
 const reloj = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:00`
@@ -17,7 +18,7 @@ export default function LineaDia({ filas }: { filas: FilaDia[] }) {
   )
 
   const cifra = (v: Viaje | null) => (v ? <b>{v.minutos} min</b> : <b>Sin dato</b>)
-  const detalleViaje = (v: Viaje | null) => (v ? `${v.aPie ? 'a pie' : 'por viaje'}${v.tramos ? ` · ${v.tramos.join(' → ')}` : ''}` : '')
+  const detalleViaje = (v: Viaje | null) => (v ? <>{v.aPie ? 'a pie' : 'por viaje'}{v.tramos && <> · <Recorridos lista={v.tramos} flechas /></>}</> : null)
 
   return (
     <section className="tarjeta">
@@ -31,7 +32,7 @@ export default function LineaDia({ filas }: { filas: FilaDia[] }) {
               <div><small>Hoy</small>{cifra(f.hoy)}<span>{detalleViaje(f.hoy)}</span></div>
               <div className="alla"><small>Allá</small>{cifra(f.alla)}<span>{detalleViaje(f.alla)}</span></div>
             </div>
-            <p className={r.diferencia && r.diferencia > 0 ? 'resumen-dia mejora' : 'resumen-dia'}><b>{r.frase}</b> Tiempo de ida; la vuelta se supone igual.</p>
+            <p className={r.diferencia && r.diferencia > 0 ? 'resumen-dia mejora' : r.diferencia && r.diferencia < 0 ? 'resumen-dia peor' : 'resumen-dia'}><b>{r.frase}</b> Tiempo de ida; la vuelta se supone igual.</p>
             {r.sale && <ul className="horas-dia"><li>{r.sale}</li><li>{r.vuelve}</li></ul>}
             <details>
               <summary>Ver el día en una barra</summary>
