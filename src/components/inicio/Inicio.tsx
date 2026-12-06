@@ -8,7 +8,7 @@ export default function Inicio({ conteo, onEjemplo, onEmpezar, onAgregado }: Pro
 
   return (
     <div className="portada con-vista">
-      <h1>Mira cómo cambia <em>tu día</em> en un proyecto con subsidio y deja tu ficha lista</h1>
+      <h1>El mismo subsidio, <em>un día distinto</em> en cada proyecto</h1>
       <p style={{ fontSize: '1.2rem' }}>Elige hasta tres proyectos y compara tu viaje de hoy con el de allá. Además te mostramos qué pide el programa, qué se cumple según lo que declaras y qué falta.</p>
       <div className="fila">
         <button type="button" className="llamado" onClick={onEmpezar}>Empezar</button>

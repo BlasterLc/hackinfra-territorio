@@ -17,7 +17,11 @@ test('los datos de postulación ya no se piden dentro del formulario de vida', (
 
 test('la portada habla de cómo cambia tu día y de la ficha, sin nombrar programas', () => {
   const t = readFileSync('src/components/inicio/Inicio.tsx', 'utf8')
-  expect(t).toContain('Mira cómo cambia <em>tu día</em> en un proyecto con subsidio y deja tu ficha lista')
+  expect(t).toContain('<h1>El mismo subsidio, <em>un día distinto</em> en cada proyecto</h1>')
+  // Corto y afirmativo: sin órdenes ni segunda persona en el titular.
+  const h1 = t.match(/<h1>(.*?)<\/h1>/)![1].replace(/<\/?em>/g, '')
+  expect(h1.length).toBeLessThanOrEqual(60)
+  expect(h1).not.toMatch(/\b(mira|elige|deja|tu|tus)\b/i)
   expect(t).not.toContain('Encuentra el subsidio')
   expect(t).not.toContain('¿Cómo cambiaría')
   // El programa (DS19, DS49) se explica en el pitch, no en la landing.
