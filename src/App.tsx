@@ -77,7 +77,7 @@ export default function App() {
       <main>
         {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('subsidio') }} />}
 
-        {paso === 'subsidio' && <Subsidio dictado={!!consentimiento.dictado} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} onFormulario={() => { setModo('formulario'); retirarConsentimiento('dictado') }} />}
+        {paso === 'subsidio' && <Subsidio dictado={!!consentimiento.dictado} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('ficha')} onFormulario={() => { setModo('formulario'); retirarConsentimiento('dictado') }} />}
 
         {paso === 'ficha' && (
           <>
@@ -108,7 +108,7 @@ export default function App() {
             onComparar={() => setPaso('comparar')} onSiguiente={() => setPaso('siguiente')} onEjemplo={usarEjemplo} onBorrar={borrar} />
         ))}
 
-        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onSubsidio={() => setPaso('subsidio')} onVida={() => setPaso('ficha')} />}
+        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onSubsidio={() => setPaso('subsidio')} onComparar={() => setPaso('comparar')} />}
       </main>
       <TusDatos consentimiento={consentimiento} onRetirar={retirarConsentimiento} onBorrar={borrar} />
     </>

@@ -34,7 +34,7 @@ test('el degradado de la marca solo está en el llamado de la portada; los demá
 
 test('la alerta del dictado se distingue del fondo y «Mejor uso el formulario» es un botón con borde', () => {
   expect(css).toMatch(/\.tarjeta\.aviso[^{]*\{[^}]*background: var\(--blanco\)/)
-  expect(css).toMatch(/\.tarjeta\.aviso[^{]*\{[^}]*border-left: 4px solid var\(--carbon\)/)
+  expect(css).toMatch(/\.tarjeta\.aviso \{[^}]*border-color: var\(--neutro\)/)
   const s = leer('src/components/subsidio/Subsidio.tsx')
   expect(s).not.toMatch(/className="enlace"[^>]*onClick=\{onFormulario\}/)
   expect(s).toMatch(/<button type="button" onClick=\{onFormulario\}>Mejor uso el formulario<\/button>/)

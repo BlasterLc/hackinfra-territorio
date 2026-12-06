@@ -55,7 +55,7 @@ export default function Inicio({ conteo, onEjemplo, onModo }: Props) {
         <button type="button" className="enlace" onClick={onEjemplo}>Ver un ejemplo</button>
       </div>
       <ol className="tira" aria-label="Los pasos">
-        <li>Tu subsidio</li><li>Tu ficha</li><li>Tu vida hoy</li><li>Compara proyectos</li>
+        <li>Tu subsidio</li><li>Tu vida hoy</li><li>Compara proyectos</li><li>Tu ficha</li>
       </ol>
       <p className="nota">
         {conteo && `${conteo.proyectos} proyectos DS19 en la Región Metropolitana, ${viviendas} viviendas declaradas. `}

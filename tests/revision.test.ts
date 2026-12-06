@@ -137,7 +137,7 @@ test('la elección de cómo contar el día a día avisa que el subsidio es un fo
   expect(i).toContain('¿Cómo quieres contarnos tu día a día?')
   expect(i).toContain('Primero revisamos tu subsidio con un formulario corto')
   expect(i).not.toContain('contarnos de tu familia')
-  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('para contar tu día a día, y eso viene después. Primero, el subsidio.')
+  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('El subsidio, en cambio, se completa aquí, en un formulario.')
 })
 
 test('la portada muestra cómo se ve la ficha, y los avisos con relleno son una caja suave', () => {

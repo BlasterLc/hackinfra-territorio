@@ -15,9 +15,9 @@ export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, 
       <div><h1>Tu subsidio</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
       {modo !== 'formulario' && (
         <section className="tarjeta aviso" aria-label="Dictar datos de postulación">
-          <p>Elegiste {modo === 'voz' ? 'hablar' : 'chatear'} para contar tu día a día, y eso viene después. Primero, el subsidio. {dictado
-            ? 'Puedes saltarte este formulario y contarle estos datos al asistente en «Tu vida hoy». Después los revisas en tu ficha.'
-            : 'Se completa aquí, en un formulario. Después seguimos en «Tu vida hoy».'}</p>
+          <p>Elegiste {modo === 'voz' ? 'hablar' : 'chatear'} para contar tu día a día (lugares y horarios), en «Tu vida hoy». {dictado
+            ? 'Si quieres, también puedes saltarte este formulario y contarle estos datos al asistente allá. Los revisas al final, en tu ficha.'
+            : 'El subsidio, en cambio, se completa aquí, en un formulario.'}</p>
           <button type="button" onClick={onFormulario}>Mejor uso el formulario</button>
           {consentido ? (
             <>
@@ -32,7 +32,7 @@ export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, 
           <Postulacion ficha={ficha} onCambio={onCambio} consentido={consentido} onConsentir={onConsentir} />
           {consentido && (
             <>
-              <button type="button" className="principal ancho" onClick={onFicha}>Ver mi ficha →</button>
+              <button type="button" className="principal ancho" onClick={onFicha}>Seguir con tu vida hoy →</button>
               <details className="tarjeta" open={ancho}>
                 <summary>Qué pide el programa, según lo que declaraste</summary>
                 <Requisitos lista={evaluarRequisitos(fichaVista)} />

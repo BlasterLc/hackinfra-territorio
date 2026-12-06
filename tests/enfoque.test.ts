@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { PASO_DEL_EJEMPLO, PASOS_FLUJO } from '../lib/estado'
 
-test('el recorrido va de subsidio y ficha a la proyección de vida', () => {
-  expect(PASOS_FLUJO.map(([id]) => id)).toEqual(['subsidio', 'siguiente', 'ficha', 'proyectos', 'comparar', 'perfil'])
-  expect(PASOS_FLUJO.map(([, nombre]) => nombre)).toEqual(['Tu subsidio', 'Tu ficha', 'Tu vida hoy', 'Proyectos', 'Comparar', 'Mi perfil'])
+test('el recorrido va del subsidio a la proyección de vida y termina en la ficha para el Serviu', () => {
+  expect(PASOS_FLUJO.map(([id]) => id)).toEqual(['subsidio', 'ficha', 'proyectos', 'comparar', 'siguiente', 'perfil'])
+  expect(PASOS_FLUJO.map(([, nombre]) => nombre)).toEqual(['Tu subsidio', 'Tu vida hoy', 'Proyectos', 'Comparar', 'Tu ficha', 'Mi perfil'])
 })
 
-test('la familia de ejemplo parte en «Tu subsidio», no en la comparación', () => {
-  expect(PASO_DEL_EJEMPLO).toBe('subsidio')
+test('la familia de ejemplo parte en «Comparar»: el jurado ve el resultado primero', () => {
+  expect(PASO_DEL_EJEMPLO).toBe('comparar')
 })
 
 test('los datos de postulación ya no se piden dentro del formulario de vida', () => {
@@ -27,5 +27,5 @@ test('voz y chat avisan que se usan en «Tu vida hoy», y «Tu subsidio» recuer
   expect(inicio).toMatch(/Chateando[\s\S]*Tu vida hoy/)
   const subsidio = readFileSync('src/components/subsidio/Subsidio.tsx', 'utf8')
   expect(subsidio).toContain("modo !== 'formulario'")
-  expect(subsidio).toContain('seguimos')
+  expect(subsidio).toContain('en «Tu vida hoy»')
 })

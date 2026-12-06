@@ -93,7 +93,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
           )}
         </div>
         <div className="ancha">
-          <VistaBarrio proyecto={o.proyecto} datos={datos} />
+          <VistaBarrio proyecto={o.proyecto} datos={datos} hogar={ficha.hogar} />
           <div className="cifras">
             {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
           </div>
@@ -150,7 +150,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
           </>
         )}
       </details>
-      <button type="button" className="principal ancho" onClick={onSiguiente}>← Volver a tu ficha</button>
+      <button type="button" className="principal ancho" onClick={onSiguiente}>Ver mi ficha para el Serviu →</button>
       <p className="nota">{notaTiempos(!!datos.red)}</p>
     </>
   )

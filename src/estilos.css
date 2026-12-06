@@ -205,7 +205,7 @@ main h1:focus { outline: none; }
 
 /* Avisos con relleno: caja suave, no un filete plano. */
 .tarjeta.aviso, .tarjeta.prioridad { padding: 1.1rem 1.25rem; border: 1px solid var(--linea); border-radius: 12px; }
-.tarjeta.aviso { background: var(--blanco); border-color: var(--neutro); border-left: 4px solid var(--carbon); }
+.tarjeta.aviso { background: var(--blanco); border-color: var(--neutro); }
 .tarjeta.prioridad { border: 2px solid var(--carbon); }
 .vista-previa .tarjeta { background: var(--blanco); border: 1px solid var(--linea); border-radius: 20px; padding: 1.25rem; }
 
@@ -233,10 +233,11 @@ main h1:focus { outline: none; }
 .detalle > summary { font-weight: 700; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .detalle[open] > summary { margin-bottom: .6rem; }
 .detalle > h2 { margin-top: 1.2rem; font-size: 1.15rem; }
-.mejor-opcion { margin: 0; padding: .7rem .9rem; border-left: 4px solid var(--gana); background: var(--blanco); border-radius: 0 6px 6px 0; font-weight: 600; }
+.mejor-opcion { margin: 0; padding: .7rem .9rem; background: var(--gana-fondo); color: var(--gana-texto); border-radius: 6px; font-weight: 600; }
 
 .recorridos { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
 .recorrido { display: inline-flex; align-items: center; min-height: 24px; padding: 0 .5rem; font-size: .78rem; font-weight: 700; background: var(--gris); color: var(--tinta); border-radius: 999px; }
 .recorrido.metro { border-radius: 4px; background: var(--blanco); box-shadow: inset 0 0 0 2px var(--carbon); }
 .recorrido-sep { color: var(--suave); font-size: .75rem; }
 .tarjeta.aviso > button { align-self: flex-start; }
+.rotulo-3d { pointer-events: none; padding: .15rem .5rem; border-radius: 6px; background: var(--carbon); color: #fff; font-size: .8rem; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px #0006; }
