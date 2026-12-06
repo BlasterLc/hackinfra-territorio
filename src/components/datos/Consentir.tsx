@@ -13,7 +13,7 @@ export default function Consentir({ titulo, texto, boton, onAceptar }: { titulo:
         <ul>{texto.resumen.slice(2).map(l => <li key={l}>{l}</li>)}</ul>
         {texto.detalle.map(l => <p key={l} className="nota">{l}</p>)}
       </details>
-      <label className="fila"><input type="checkbox" checked={marcada} onChange={e => setMarcada(e.target.checked)} /> {texto.casilla}</label>
+      <label className="casilla"><input type="checkbox" checked={marcada} onChange={e => setMarcada(e.target.checked)} /> {texto.casilla}</label>
       <button type="button" className="principal" disabled={!marcada} onClick={onAceptar}>{boton}</button>
       {!marcada && <p className="nota">Marca la casilla para continuar.</p>}
     </section>

@@ -62,7 +62,7 @@ export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: P
               ))}
             </div>
             {i.rol === 'estudio' && (
-              <label className="fila"><input type="checkbox" checked={i.puedeCambiarColegio}
+              <label className="casilla"><input type="checkbox" checked={i.puedeCambiarColegio}
                 onChange={e => cambiar(i.id, { puedeCambiarColegio: e.target.checked })} /> Podría cambiarse a un colegio cercano</label>
             )}
           </section>

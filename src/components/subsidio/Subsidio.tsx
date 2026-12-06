@@ -22,7 +22,7 @@ export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, 
           {consentido ? (
             <>
               <ul>{CONSENTIMIENTOS.dictado.resumen.map(l => <li key={l}>{l}</li>)}</ul>
-              <label className="fila"><input type="checkbox" checked={dictado} onChange={e => onDictado(e.target.checked)} /> {CONSENTIMIENTOS.dictado.casilla}</label>
+              <label className="casilla"><input type="checkbox" checked={dictado} onChange={e => onDictado(e.target.checked)} /> {CONSENTIMIENTOS.dictado.casilla}</label>
             </>
           ) : <p className="nota">Cuando aceptes usar tus datos aquí, podrás elegir también dictarlos.</p>}
         </section>

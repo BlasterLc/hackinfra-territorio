@@ -14,7 +14,7 @@ export default function VistaBarrio({ proyecto: p, datos }: { proyecto: Proyecto
         <h2>{p.nombre}, {p.comuna}</h2>
         <button type="button" onClick={() => setVista(vista === '3d' ? '2d' : '3d')}>Ver en {vista === '3d' ? '2D' : '3D'}</button>
       </div>
-      <label className="fila"><input type="checkbox" checked={servicios} onChange={e => setServicios(e.target.checked)} /> Mostrar salud y colegios cerca</label>
+      <label className="casilla"><input type="checkbox" checked={servicios} onChange={e => setServicios(e.target.checked)} /> Mostrar salud y colegios cerca</label>
       <Mapa puntos={[{ id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}` },
         ...cerca.map(c => ({ id: c.id, punto: c.punto, etiqueta: `${c.etiqueta}. ${c.detalle}`, tono: c.tipo }))]}
         seleccion={[p.id]} onElegir={() => {}} onClicMapa={() => {}} vista={vista} centro={p.punto} pilarEn={p.punto} />
