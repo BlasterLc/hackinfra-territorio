@@ -1,6 +1,6 @@
 import type { Paso } from '../../../lib/estado'
 
-const PASOS: [Paso, string][] = [['ficha', 'Mi familia'], ['proyectos', 'Proyectos'], ['comparar', 'Comparar'], ['siguiente', 'Qué hago ahora']]
+const PASOS: [Paso, string][] = [['ficha', 'Mi familia'], ['proyectos', 'Proyectos'], ['comparar', 'Comparar'], ['siguiente', 'Qué hago ahora'], ['perfil', 'Mi ficha']]
 
 export function Logo() {
   return (

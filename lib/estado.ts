@@ -1,7 +1,7 @@
 import { FICHA_VACIA } from './ejemplo'
 import type { Ficha } from './tipos'
 
-export type Paso = 'modo' | 'ficha' | 'proyectos' | 'comparar' | 'siguiente'
+export type Paso = 'modo' | 'ficha' | 'proyectos' | 'comparar' | 'siguiente' | 'perfil'
 export const MAXIMO_PROYECTOS = 3
 
 export function alternarProyecto(sel: string[], id: string): string[] {
@@ -23,4 +23,12 @@ export function cargarFicha(texto: string | null): Ficha {
 
 export function filtrarPorComuna<T extends { comuna: string }>(lista: T[], comuna: string): T[] {
   return comuna ? lista.filter(p => p.comuna === comuna) : lista
+}
+
+export function cargarSeleccion(texto: string | null): string[] {
+  try {
+    const v: unknown = JSON.parse(texto ?? '[]')
+    if (Array.isArray(v)) return [...new Set(v.filter((x): x is string => typeof x === 'string'))].slice(0, MAXIMO_PROYECTOS)
+  } catch { /* lo guardado no es legible */ }
+  return []
 }

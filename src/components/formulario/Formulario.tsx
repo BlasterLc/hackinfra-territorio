@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { faltantesMinimos, nuevoIntegrante, numeroOpcional } from '../../../lib/validar-ficha'
 import type { Integrante, PropsEntrada, Punto } from '../../../lib/tipos'
-import { FICHA_VACIA } from '../../../lib/ejemplo'
 import Mapa from '../mapa/Mapa'
 import Lugar from './Lugar'
 
@@ -15,7 +14,7 @@ function Monto({ nombre, valor, onValor }: { nombre: string; valor: number | nul
   )
 }
 
-export default function Formulario({ ficha, onCambio, onConfirmar }: PropsEntrada) {
+export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: PropsEntrada & { onBorrar: () => void }) {
   const [marcando, setMarcando] = useState<string>('hogar')
   const faltan = faltantesMinimos(ficha)
   const mapaRef = useRef<HTMLDivElement>(null)
@@ -105,7 +104,7 @@ export default function Formulario({ ficha, onCambio, onConfirmar }: PropsEntrad
 
         {faltan.length > 0 && <p role="status">Falta: {faltan.join(', ')}.</p>}
         <button type="button" className="principal ancho" disabled={faltan.length > 0} onClick={onConfirmar}>Confirmar y ver proyectos →</button>
-        <button type="button" onClick={() => { setMarcando('hogar'); onCambio(FICHA_VACIA) }}>Borrar mis datos y empezar de cero</button>
+        <button type="button" onClick={() => { setMarcando('hogar'); onBorrar() }}>Borrar mis datos y empezar de cero</button>
         <p className="nota">Tu ficha queda guardada en este navegador. Los lugares que buscas se consultan en internet.</p>
       </div>
       <div className="fijo" ref={mapaRef}>

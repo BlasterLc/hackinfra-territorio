@@ -1,13 +1,15 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { cargarDatos } from '../lib/cliente'
 import type { Datos } from '../lib/comparar'
-import { FAMILIA_EJEMPLO, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
-import { alternarProyecto, cargarFicha, type Paso } from '../lib/estado'
+import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
+import { hayAlgoPropio } from '../lib/perfil'
+import { alternarProyecto, cargarFicha, cargarSeleccion, type Paso } from '../lib/estado'
 import type { Ficha } from '../lib/tipos'
 import Comparar from './components/comparar/Comparar'
 import Cabecera from './components/comun/Cabecera'
 import Formulario from './components/formulario/Formulario'
 import Inicio from './components/inicio/Inicio'
+import Perfil from './components/perfil/Perfil'
 import Proyectos from './components/proyectos/Proyectos'
 import Serviu from './components/serviu/Serviu'
 import QueHago from './components/siguiente/QueHago'
@@ -21,20 +23,28 @@ export default function App() {
   const [modo, setModo] = useState<Modo>('formulario')
   const [paso, setPaso] = useState<Paso>('modo')
   const [ficha, setFicha] = useState<Ficha>(() => cargarFicha(localStorage.getItem('ficha')))
-  const [seleccion, setSeleccion] = useState<string[]>([])
+  const [seleccion, setSeleccion] = useState<string[]>(() => cargarSeleccion(localStorage.getItem('proyectos')))
   const [datos, setDatos] = useState<Datos | null>(null)
   const [fallo, setFallo] = useState(false)
   const esServiu = location.pathname === '/serviu'
 
   // La página del Serviu no toca la ficha guardada en ese equipo.
   useEffect(() => { if (!esServiu) localStorage.setItem('ficha', JSON.stringify(ficha)) }, [ficha])
+  useEffect(() => { if (!esServiu) localStorage.setItem('proyectos', JSON.stringify(seleccion)) }, [seleccion])
   useEffect(() => { cargarDatos().then(setDatos).catch(() => setFallo(true)) }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [paso])
 
   if (esServiu) return <Serviu fragmento={location.hash} datos={datos} />
 
   const elegir = (id: string) => setSeleccion(s => alternarProyecto(s, id))
-  const usarEjemplo = () => { setFicha(FAMILIA_EJEMPLO); setSeleccion(PROYECTOS_EJEMPLO); setPaso('comparar') }
+  const usarEjemplo = () => {
+    if (hayAlgoPropio(ficha) && !window.confirm('El ejemplo reemplaza la ficha guardada en este navegador. ¿Continuar?')) return
+    setFicha(FAMILIA_EJEMPLO); setSeleccion(PROYECTOS_EJEMPLO); setPaso('comparar')
+  }
+  const borrar = () => {
+    if (!window.confirm('Se borran tu ficha y tus proyectos elegidos de este navegador. ¿Continuar?')) return
+    setFicha(FICHA_VACIA); setSeleccion([]); setModo('formulario'); setPaso('ficha')
+  }
   const espera = fallo ? <p role="alert">No pudimos cargar los datos. Recarga la página.</p> : <p role="status">Cargando datos…</p>
 
   return (
@@ -49,7 +59,7 @@ export default function App() {
             <div className="fila" role="group" aria-label="Cómo quieres contarlo">
               {MODOS.map(([id, nombre]) => <button key={id} type="button" aria-pressed={modo === id} onClick={() => setModo(id)}>{nombre}</button>)}
             </div>
-            {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} /> : (
+            {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onBorrar={borrar} /> : (
               <Suspense fallback={<p role="status">Cargando…</p>}>
                 <Conversacion modo={modo} ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onFormulario={() => setModo('formulario')} />
               </Suspense>
@@ -65,6 +75,11 @@ export default function App() {
         {paso === 'comparar' && (!datos ? espera : (
           <Comparar datos={datos} ficha={ficha} seleccion={seleccion} onCambio={setFicha}
             onFicha={() => setPaso('ficha')} onProyectos={() => setPaso('proyectos')} onSiguiente={() => setPaso('siguiente')} />
+        ))}
+
+        {paso === 'perfil' && (!datos ? espera : (
+          <Perfil datos={datos} ficha={ficha} seleccion={seleccion} onFicha={() => setPaso('ficha')} onProyectos={() => setPaso('proyectos')}
+            onComparar={() => setPaso('comparar')} onSiguiente={() => setPaso('siguiente')} onEjemplo={usarEjemplo} onBorrar={borrar} />
         ))}
 
         {paso === 'siguiente' && <QueHago ficha={ficha} seleccion={seleccion} onFicha={() => setPaso('ficha')} />}

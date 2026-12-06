@@ -116,8 +116,9 @@ riesgo).
 
 | Pieza | Estado |
 |---|---|
-| Lógica en `lib/` y rutas `/api` | Hechas; 139 pruebas pasan |
+| Lógica en `lib/` y rutas `/api` | Hechas; 143 pruebas pasan |
 | Despliegue en Cloudflare | Hecho |
+| Mi ficha: lo guardado en el navegador, sin cuenta | Hecho |
 | Inicio, formulario con búsqueda de lugares | Hechos |
 | Proyectos con mapa y orden por tiempo o gasto | Hechos |
 | Comparar: titular anual, un día hoy y allá, mapa 3D, tabla, fuentes | Hecho |
