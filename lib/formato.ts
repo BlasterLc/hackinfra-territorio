@@ -27,6 +27,5 @@ export const notaTiempos = (conRed: boolean): string => (conRed
 // Las líneas de Metro se escriben L1…L7 (y L4A); lo demás son buses. No fijamos colores de línea: no los confirmamos en una fuente oficial.
 export const tipoRecorrido = (t: string): 'metro' | 'bus' => (/^L\d+[A-Z]?$/.test(t.trim()) ? 'metro' : 'bus')
 
-// Línea del supuesto de cambio de colegio: mismo peso que «Estimado». Positivo = ahorra horas.
-export const frasesSupuesto = (etiquetas: string[], colegio: string, horasExtra: number): string =>
-  `Y ${Math.abs(horasExtra)} horas ${horasExtra >= 0 ? 'menos' : 'más'} si ${etiquetas.join(' y ')} se cambia${etiquetas.length > 1 ? 'n' : ''} a ${colegio}. Es un supuesto: no sabemos si hay matrícula.`
+// Va bajo las dos cifras de Comparar cuando quien estudia podría cambiarse de colegio.
+export const notaSupuesto = 'Estimado. Para el cambio usamos el colegio más cercano que tenemos en datos; no sabemos si hay matrícula.'

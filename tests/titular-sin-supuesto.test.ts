@@ -21,15 +21,16 @@ test('el titular (diferencia anual) no depende de que el estudiante se cambie de
   expect(o.diferencia!.horas).toBeLessThanOrEqual(20)
 })
 
-test('el supuesto de cambio de colegio se informa aparte, con su colegio y las horas que ahorraría', () => {
+test('el escenario con cambio de colegio se calcula aparte, con su colegio, sus horas al año y sus horas al mes', () => {
   const o = comparar(FAMILIA_EJEMPLO, ['191127'], datos, null).opciones[0]
   expect(o.supuesto).not.toBeNull()
   expect(o.supuesto!.colegio).toBe(o.proyecto.entorno.colegioCercano!.nombre)
   expect(o.supuesto!.etiquetas).toEqual(['Estudiante 1'])
-  // Con cambio: ≈316 h menos al año en total (lo que mostraba el titular antes); el cambio solo aporta la diferencia.
-  expect(o.diferencia!.horas - o.supuesto!.horasExtra).toBeGreaterThanOrEqual(-320)
-  expect(o.diferencia!.horas - o.supuesto!.horasExtra).toBeLessThanOrEqual(-312)
-  expect(o.supuesto!.horasExtra).toBeGreaterThan(320)
+  // Con cambio: ≈316 h menos al año (lo que mostraba el titular antes de separar los dos casos).
+  expect(o.supuesto!.diferencia.horas).toBeGreaterThanOrEqual(-320)
+  expect(o.supuesto!.diferencia.horas).toBeLessThanOrEqual(-312)
+  expect(o.supuesto!.horasMes).not.toBeNull()
+  expect(o.supuesto!.horasMes!).toBeLessThan(o.escenario.horasMes!)
 })
 
 test('la ficha original no se modifica al calcular el escenario sin supuesto', () => {
@@ -53,18 +54,24 @@ test('la suma de horas al año por persona coincide con el titular', () => {
   expect(o.personas.map(p => p.etiqueta)).toEqual(['Adulto 1', 'Estudiante 1'])
 })
 
-test('Comparar muestra la línea del supuesto, con el mismo peso que «Estimado», y marca el cambio por persona', () => {
+test('Comparar muestra las dos cifras con el mismo peso, sin esconder ninguna', () => {
   const c = leer('src/components/comparar/Comparar.tsx')
-  expect(c).toContain('frasesSupuesto(o.supuesto.etiquetas, o.supuesto.colegio, o.supuesto.horasExtra)')
-  expect(c).toMatch(/o\.supuesto &&/)
-  expect(leer('lib/formato.ts')).toContain('Es un supuesto: no sabemos si hay matrícula.')
+  expect(c).toMatch(/o\.supuesto \? \(/)
+  expect(c).toContain('sigue en su colegio')
+  expect(c).toContain('se cambia a')
+  expect(c).toContain('notaSupuesto')
+  expect(leer('lib/formato.ts')).toContain('no sabemos si hay matrícula')
   const l = leer('src/components/comparar/LineaDia.tsx')
   expect(l).toContain('horas al año')
   expect(l).toContain('supuesto')
 })
 
-test('la línea del supuesto dice más o menos según el signo y nombra el colegio', async () => {
-  const { frasesSupuesto } = await import('../lib/formato')
-  expect(frasesSupuesto(['Estudiante 1'], 'ESCUELA X', 332)).toBe('Y 332 horas menos si Estudiante 1 se cambia a ESCUELA X. Es un supuesto: no sabemos si hay matrícula.')
-  expect(frasesSupuesto(['Estudiante 1'], 'ESCUELA X', -10)).toContain('Y 10 horas más si')
+test('las barras suman una tercera, «Allá con cambio de colegio», solo cuando hay ese escenario', async () => {
+  const { barrasResultado } = await import('../lib/barras')
+  expect(barrasResultado(69.3, 70.7)).toHaveLength(2)
+  const b = barrasResultado(69.3, 70.7, 41.2)
+  expect(b.map(x => x.etiqueta)).toEqual(['Hoy', 'Allá', 'Allá con cambio'])
+  expect(b[1].tono).toBe('pierde')
+  expect(b[2].tono).toBe('gana')
+  expect(b[2].valor).toBe('41 h al mes')
 })

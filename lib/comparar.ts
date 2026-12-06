@@ -8,8 +8,8 @@ import type { Colegio, Entorno, Escenario, Establecimiento, Ficha, Precios, Proy
 export type Fuente = { nombre: string; url: string; consultado: string; nota?: string }
 export type Datos = { proyectos: Proyecto[]; precios: Precios; salud: Establecimiento[]; colegios: Colegio[]; fuentes?: Record<string, Fuente>; red?: Red }
 // Supuesto aparte: si quien puede cambiar de colegio se cambia al más cercano al proyecto. No sabemos si hay matrícula.
-// horasExtra > 0: el cambio ahorra esas horas al año respecto de no cambiar; < 0: las empeora.
-export type Supuesto = { colegio: string; etiquetas: string[]; horasExtra: number }
+// Segundo escenario, con el mismo peso que el primero: quien puede cambiar de colegio se cambia al más cercano (no sabemos si hay matrícula).
+export type Supuesto = { colegio: string; etiquetas: string[]; diferencia: { horas: number; jornadas: number }; horasMes: number | null }
 export type Persona = { id: string; etiqueta: string; horasAnio: number | null; supuesto: { colegio: string; horasAnio: number } | null }
 export type Opcion = { proyecto: Proyecto; escenario: Escenario; diferencia: ReturnType<typeof diferenciaAnual>; frase: string; plantilla: string; supuesto: Supuesto | null; personas: Persona[] }
 
@@ -25,8 +25,9 @@ export function comparar(ficha: Ficha, seleccion: string[], datos: Datos, entorn
     const diferencia = diferenciaAnual(hoy, e)
     const colegio = proyecto.entorno.colegioCercano
     const cambian = colegio ? ficha.integrantes.filter(i => i.rol === 'estudio' && i.puedeCambiarColegio) : []
-    const conCambio = cambian.length ? diferenciaAnual(hoy, escenario(ficha, proyecto, datos.precios, datos.red)) : null
-    const supuesto = colegio && conCambio && diferencia ? { colegio: colegio.nombre, etiquetas: cambian.map(i => i.etiqueta), horasExtra: diferencia.horas - conCambio.horas } : null
+    const escenarioCon = cambian.length ? escenario(ficha, proyecto, datos.precios, datos.red) : null
+    const conCambio = escenarioCon ? diferenciaAnual(hoy, escenarioCon) : null
+    const supuesto = colegio && escenarioCon && conCambio ? { colegio: colegio.nombre, etiquetas: cambian.map(i => i.etiqueta), diferencia: conCambio, horasMes: escenarioCon.horasMes } : null
     const personas = ficha.integrantes.map(i => {
       const sola = { ...base, integrantes: [base.integrantes.find(x => x.id === i.id)!] }
       const conColegio = supuesto && cambian.some(x => x.id === i.id) ? horasAnio({ ...ficha, integrantes: [i] }, proyecto) : null

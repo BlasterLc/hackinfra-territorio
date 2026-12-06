@@ -3,7 +3,7 @@ import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
 import { barrasResultado } from '../../../lib/barras'
 import { lineaDelDia } from '../../../lib/dia'
-import { frasesSupuesto, metros, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
+import { metros, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
 import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
@@ -55,7 +55,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
   if (!o) return <section className="tarjeta"><h2>Aún no eliges proyectos</h2><button type="button" className="principal" onClick={onProyectos}>Elegir proyectos</button></section>
 
   const t = titularAnual(o.diferencia)
-  const barras = barrasResultado(hoy.horasMes, o.escenario.horasMes)
+  const barras = barrasResultado(hoy.horasMes, o.escenario.horasMes, o.supuesto ? o.supuesto.horasMes : undefined)
   const salud = (e: Escenario) => (e.entorno?.salud ? metros(e.entorno.salud.metros) : 'Sin dato')
   const colegios = (e: Escenario) => (e.entorno?.colegios1km ? `${e.entorno.colegios1km.total} · ${e.entorno.colegios1km.gratuitos} gratuitos` : 'Sin dato')
   const horas = (e: Escenario) => (e.horasMes === null ? 'Sin dato' : `${Math.round(e.horasMes)} h`)
@@ -77,16 +77,25 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         <div>
           <section className="titular">
             <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
-            <div className="barras-resultado" role="img" aria-label={`Horas al mes viajando. ${barras[0].etiqueta}: ${barras[0].valor}. ${barras[1].etiqueta}: ${barras[1].valor}.`}>
+            <div className="barras-resultado" role="img" aria-label={`Horas al mes viajando. ${barras.map(b => `${b.etiqueta}: ${b.valor}`).join('. ')}.`}>
               {barras.map(b => (
                 <div key={b.etiqueta} className={`barra ${b.tono}`} aria-hidden="true">
                   <b>{b.etiqueta}</b><div><i style={{ width: `${b.pct ?? 0}%` }} /></div><span>{b.valor}</span>
                 </div>
               ))}
             </div>
-            <h2>{t.destacado} {t.resto}</h2>
-            <p>{t.detalle}</p>
-            {o.supuesto && <p>{frasesSupuesto(o.supuesto.etiquetas, o.supuesto.colegio, o.supuesto.horasExtra)}</p>}
+            {o.supuesto ? (
+              <>
+                <div className="resultado"><small>Si {o.supuesto.etiquetas.join(' y ')} sigue en su colegio</small><h2>{t.destacado} {t.resto}</h2></div>
+                <div className="resultado"><small>Si se cambia a {o.supuesto.colegio}</small><h2>{titularAnual(o.supuesto.diferencia).destacado} {titularAnual(o.supuesto.diferencia).resto}</h2></div>
+                <p>{notaSupuesto}</p>
+              </>
+            ) : (
+              <>
+                <h2>{t.destacado} {t.resto}</h2>
+                <p>{t.detalle}</p>
+              </>
+            )}
           </section>
           <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} personas={o.personas} />
         </div>
