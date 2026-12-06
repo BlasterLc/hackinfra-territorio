@@ -65,7 +65,7 @@ export default function App() {
       <main>
         {paso === 'modo' && <Inicio datos={datos} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('subsidio') }} />}
 
-        {paso === 'subsidio' && <Subsidio ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} />}
+        {paso === 'subsidio' && <Subsidio modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} />}
 
         {paso === 'ficha' && (
           <>

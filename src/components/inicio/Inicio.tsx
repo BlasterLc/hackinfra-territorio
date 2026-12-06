@@ -25,8 +25,8 @@ export default function Inicio({ datos, onEjemplo, onModo }: Props) {
         <div>
           <h2>Cuéntanos de tu familia</h2>
           <button type="button" className="modo principal" onClick={() => onModo('formulario')}><strong>Con un formulario</strong><span>Tu tramo, ahorro y situación del subsidio.</span></button>
-          <button type="button" className="modo" onClick={() => onModo('voz')}><strong>Hablando</strong><span>El audio pasa por ElevenLabs.</span></button>
-          <button type="button" className="modo" onClick={() => onModo('chat')}><strong>Chateando</strong><span>El mismo asistente, por escrito.</span></button>
+          <button type="button" className="modo" onClick={() => onModo('voz')}><strong>Hablando</strong><span>Lo usarás en «Tu vida hoy», después de revisar tu subsidio. El audio pasa por ElevenLabs.</span></button>
+          <button type="button" className="modo" onClick={() => onModo('chat')}><strong>Chateando</strong><span>Lo usarás en «Tu vida hoy», después de revisar tu subsidio. Lo que escribes pasa por ElevenLabs.</span></button>
         </div>
       </div>
       <div className="pasitos">

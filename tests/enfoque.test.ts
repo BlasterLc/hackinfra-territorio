@@ -20,3 +20,12 @@ test('la portada habla del subsidio y la ficha antes que de la comparación', ()
   expect(t).toContain('Encuentra el subsidio')
   expect(t).not.toContain('¿Cómo cambiaría')
 })
+
+test('voz y chat avisan que se usan en «Tu vida hoy», y «Tu subsidio» recuerda la elección', () => {
+  const inicio = readFileSync('src/components/inicio/Inicio.tsx', 'utf8')
+  expect(inicio).toMatch(/Hablando[\s\S]*Tu vida hoy/)
+  expect(inicio).toMatch(/Chateando[\s\S]*Tu vida hoy/)
+  const subsidio = readFileSync('src/components/subsidio/Subsidio.tsx', 'utf8')
+  expect(subsidio).toContain("modo !== 'formulario'")
+  expect(subsidio).toContain('seguimos')
+})
