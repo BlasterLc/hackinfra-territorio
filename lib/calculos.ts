@@ -13,6 +13,9 @@ export const salidaPara = (horaEntrada: string, minutos: number): string => suma
 
 const COMO: Record<Trayecto['modo'], string> = { pie: 'a pie', auto: 'en auto', transporte: 'en transporte público' }
 
+// Misma ficha, pero cada estudiante va a su destino de hoy: el cálculo que no depende de cambiar de colegio.
+export const sinCambioDeColegio = (ficha: Ficha): Ficha => ({ ...ficha, integrantes: ficha.integrantes.map(i => ({ ...i, puedeCambiarColegio: false })) })
+
 export function escenario(ficha: Ficha, destino: { id: 'hoy'; entorno: Entorno | null } | Proyecto, precios: Precios, red?: Red): Escenario {
   const proyecto = 'punto' in destino ? destino : null
   const origen = proyecto ? proyecto.punto : ficha.hogar

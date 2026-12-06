@@ -24,7 +24,9 @@ test('la línea del día tiene ida y vuelta de cada integrante, hoy y allá', ()
   const l = lineaDelDia(FAMILIA_EJEMPLO, r.hoy, r.opciones[0].escenario)
   expect(l.map(x => x.etiqueta)).toEqual(['Adulto 1', 'Estudiante 1'])
   expect(l[0].hoy).toEqual({ sale: '07:38', entra: '08:30', termina: '18:00', llega: '18:52', minutos: 52, aPie: false })
-  expect(l[1].alla).toMatchObject({ sale: '07:53', minutos: 7, aPie: true })
+  // Sin cambio de colegio, el estudiante sigue yendo a su destino de hoy: ya no son 7 min a pie.
+  expect(l[1].alla?.aPie).toBe(false)
+  expect(l[1].alla?.minutos).toBeGreaterThan(30)
 })
 
 test('sin estimación de transporte la fila queda sin dato, no en cero', () => {
@@ -48,7 +50,7 @@ test('el total solo aparece cuando todas las columnas tienen vivienda', () => {
   expect(fila(filasComparacion(r.hoy, r.opciones), 'Total al mes con lo ingresado')).toEqual(['No comparable: falta vivienda', 'No comparable: falta vivienda', 'No comparable: falta vivienda'])
   const f = { ...FAMILIA_EJEMPLO, viviendaPorProyecto: { '191127': 200000, '191199': 180000 } }
   const c = comparar(f, PROYECTOS_EJEMPLO, datos, casa)
-  expect(fila(filasComparacion(c.hoy, c.opciones), 'Total al mes con lo ingresado')).toEqual(['$345.682', '$234.424', '$214.424'])
+  expect(fila(filasComparacion(c.hoy, c.opciones), 'Total al mes con lo ingresado')).toEqual(['$345.682', '$245.682', '$225.682'])
 })
 
 test('lo que falta se dice «Sin dato» y el riesgo vacío no se presenta como seguro', () => {
@@ -78,8 +80,9 @@ test('el puesto no cambia al filtrar por comuna y los sin dato van aparte', () =
   const andes = solo.puestos.find(x => x.proyecto.id === '191127')!
   expect(andes.puesto).toBe(todo.puestos.find(x => x.proyecto.id === '191127')!.puesto)
   expect(andes.puesto).toBeGreaterThan(1)
-  expect(andes.detalle).toBe('48 h al mes viajando')
-  expect(andes.cambio).toEqual({ texto: '300 h menos al año', mejora: true })
+  expect(andes.detalle).toBe('87 h al mes viajando')
+  // Sin suponer cambio de colegio (y con tiempos en línea recta): más horas, no menos.
+  expect(andes.cambio).toEqual({ texto: '124 h más al año', mejora: false })
   expect(solo.puestos.every(x => x.proyecto.comuna === 'Quilicura')).toBe(true)
   expect(todo.sinDato.length).toBeGreaterThan(0)
   expect(todo.sinDato[0]).toMatchObject({ puesto: null, detalle: 'Sin dato', cambio: null })
@@ -88,8 +91,9 @@ test('el puesto no cambia al filtrar por comuna y los sin dato van aparte', () =
 test('en el orden por gasto la diferencia es mensual', () => {
   const f = filasRanking(ordenarProyectos(FAMILIA_EJEMPLO, datos, casa, 'costo'), r.hoy, 'costo', 'Quilicura')
   const andes = f.puestos.find(x => x.proyecto.id === '191127')!
-  expect(andes.detalle).toBe('$34.424 al mes en moverse')
-  expect(andes.cambio).toEqual({ texto: '$11.258 menos al mes', mejora: true })
+  expect(andes.detalle).toBe('$45.682 al mes en moverse')
+  // Sin suponer cambio de colegio, moverse cuesta lo mismo que hoy: no hay diferencia que mostrar.
+  expect(andes.cambio).toBeNull()
 })
 
 test('la nota de estimación dice con qué se calculó', () => {
