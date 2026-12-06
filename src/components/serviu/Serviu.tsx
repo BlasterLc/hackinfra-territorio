@@ -1,7 +1,6 @@
 import { decodificar } from '../../../lib/ficha-serviu'
 import { marcaPrioridad } from '../../../lib/pasos'
-import { evaluarRequisitos } from '../../../lib/requisitos'
-import { FICHA_VACIA } from '../../../lib/ejemplo'
+import { CATALOGO_REQUISITOS } from '../../../lib/requisitos'
 import type { Datos } from '../../../lib/comparar'
 import { Logo } from '../comun/Cabecera'
 import Requisitos from '../siguiente/Requisitos'
@@ -9,9 +8,8 @@ import Requisitos from '../siguiente/Requisitos'
 // Solo muestra lo que viaja en el enlace. Los textos salen del código, nunca del enlace.
 export default function Serviu({ fragmento, datos }: { fragmento: string; datos: Datos | null }) {
   const r = decodificar(fragmento.replace(/^#d=/, ''))
-  // El texto de cada requisito se toma de la lista fija; del enlace solo se usa el estado.
-  const textos = new Map(evaluarRequisitos(FICHA_VACIA).map(x => [x.id, x]))
-  const lista = (r?.requisitos ?? []).flatMap(x => { const base = textos.get(x.id); return base ? [{ ...base, estado: x.estado }] : [] })
+  // El texto de cada requisito se toma del catálogo; del enlace solo se usa el estado.
+  const lista = (r?.requisitos ?? []).flatMap(x => { const base = CATALOGO_REQUISITOS[x.id]; return base ? [{ id: x.id, ...base, estado: x.estado }] : [] })
   const prioridad = marcaPrioridad(r?.subsidioSinAplicar ?? null)
 
   return (

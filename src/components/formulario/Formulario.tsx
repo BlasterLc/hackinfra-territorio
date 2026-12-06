@@ -3,6 +3,7 @@ import { faltantesMinimos, nuevoIntegrante, numeroOpcional } from '../../../lib/
 import type { Integrante, PropsEntrada, Punto } from '../../../lib/tipos'
 import Mapa from '../mapa/Mapa'
 import Lugar from './Lugar'
+import Postulacion from './Postulacion'
 
 function Monto({ nombre, valor, onValor }: { nombre: string; valor: number | null; onValor: (n: number | null) => void }) {
   return (
@@ -88,19 +89,7 @@ export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: P
             onValor={n => onCambio({ ...ficha, gastos: { ...ficha.gastos, rendimientoKmL: n || null } })} />}
         </details>
 
-        <details className="tarjeta">
-          <summary>Para postular (opcional)</summary>
-          <Monto nombre="Tramo del Registro Social de Hogares (%)" valor={ficha.postulacion.tramoRSH}
-            onValor={n => onCambio({ ...ficha, postulacion: { ...ficha.postulacion, tramoRSH: n } })} />
-          <Monto nombre="Ahorro para la vivienda (UF)" valor={ficha.postulacion.ahorroUF}
-            onValor={n => onCambio({ ...ficha, postulacion: { ...ficha.postulacion, ahorroUF: n } })} />
-          <label className="campo">¿Tienen un subsidio sin aplicar?
-            <select value={String(ficha.postulacion.subsidioSinAplicar)}
-              onChange={e => onCambio({ ...ficha, postulacion: { ...ficha.postulacion, subsidioSinAplicar: e.target.value === 'null' ? null : e.target.value === 'true' } })}>
-              <option value="null">No sé</option><option value="true">Sí</option><option value="false">No</option>
-            </select>
-          </label>
-        </details>
+        <Postulacion ficha={ficha} onCambio={onCambio} />
 
         {faltan.length > 0 && <p role="status">Falta: {faltan.join(', ')}.</p>}
         <button type="button" className="principal ancho" disabled={faltan.length > 0} onClick={onConfirmar}>Confirmar y ver proyectos →</button>

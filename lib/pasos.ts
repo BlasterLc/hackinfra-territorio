@@ -1,5 +1,6 @@
 // Textos de «qué hago ahora». Fuente: docs/requisitos-ds19/ (Res. Ex. 1.824 y página de Minvu Conecta).
 import { AVISO_PRIORIDAD } from './requisitos'
+import type { Ficha, TipoSubsidio } from './tipos'
 
 export type PasoSiguiente = { titulo: string; detalle: string; url?: string }
 
@@ -15,3 +16,34 @@ export const marcaPrioridad = (subsidioSinAplicar: boolean | null): { titulo: st
     texto: 'La Res. Ex. 1.824 lo considera criterio de priorización. En DS19 rige directamente solo en proyectos sobre suelo Serviu, fiscal o público.',
     url: AVISO_PRIORIDAD.fuenteUrl,
   }
+
+export const NOMBRE_SUBSIDIO: Record<TipoSubsidio, string> = {
+  ninguno: 'Ninguno', 'ds49-individual': 'DS49 individual', 'ds49-colectivo': 'DS49 colectivo',
+  'ds1-t1': 'DS1 tramo 1', 'ds1-t2': 'DS1 tramo 2', 'ds1-t3': 'DS1 tramo 3', otro: 'Otro',
+}
+
+const sn = (v: boolean | null | undefined) => (v == null ? 'Sin dato' : v ? 'Sí' : 'No')
+const uf = (n: number | null | undefined) => (n == null ? 'Sin dato' : `${String(n).replace('.', ',')} UF`)
+
+// Lo que la familia declaró, para la hoja que se lleva al Serviu. El enlace y el QR no llevan estos valores.
+export function valoresDeclarados(f: Ficha): [string, string][] {
+  const p = f.postulacion
+  return [
+    ['Tramo del Registro Social de Hogares', p.tramoRSH === null ? 'Sin dato' : `${p.tramoRSH}%`],
+    ['Ahorro actual', uf(p.ahorroUF)],
+    ['Subsidio previo', p.tipoSubsidio ? NOMBRE_SUBSIDIO[p.tipoSubsidio] : 'Sin dato'],
+    ['Subsidio sin aplicar', sn(p.subsidioSinAplicar)],
+    ['Ahorro al obtener el subsidio', uf(p.ahorroAcreditadoUF)],
+    ['Dueño de una vivienda', sn(p.duenoVivienda)],
+    ['Usó antes un subsidio', sn(p.subsidioAntes)],
+    ['Cédula vigente', sn(p.cedulaVigente)],
+    ['Tiene ClaveÚnica', sn(p.claveUnica)],
+    ['Inscrito en Minvu Conecta', sn(p.minvuConecta)],
+  ]
+}
+
+// Informativos, sin campo: no cambian ningún requisito.
+export const AVISOS_INFORMATIVOS = [
+  { texto: 'Participar en el Plan de Integración Social es obligatorio.', fuenteUrl: 'https://serviumetropolitana.minvu.gob.cl/wp-content/uploads/2026/11/DS.19_RES.-EX.-1635-2026_2°LLAMADO-DE-FAMILIAS-VULN.-2026.pdf' },
+  { texto: 'No hay un requisito publicado de preaprobación de crédito para DS19; el banco la pide solo si el ahorro, el subsidio y los bonos no cubren el precio.', fuenteUrl: 'https://www.minvu.gob.cl/wp-content/uploads/2026/03/DS19_folleto.pdf' },
+]

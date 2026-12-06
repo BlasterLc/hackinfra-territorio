@@ -24,7 +24,7 @@ test('la familia de ejemplo se reconoce aunque venga de lo guardado; si se cambi
 })
 
 test('el resumen de requisitos cuenta por estado y no da veredicto', () => {
-  expect(resumenRequisitos(evaluarRequisitos(FICHA_VACIA))).toBe('3 con dato faltante · 3 por revisar')
+  expect(resumenRequisitos(evaluarRequisitos(FICHA_VACIA))).toBe('8 con dato faltante · 2 por revisar')
   const r = evaluarRequisitos({ ...FICHA_VACIA, postulacion: { tramoRSH: 40, ahorroUF: 10, subsidioSinAplicar: false } })
   expect(resumenRequisitos(r)).toMatch(/1 cumple según lo declarado/)
   expect(resumenRequisitos(r)).toMatch(/1 no cumple/)

@@ -1,35 +1,73 @@
-// Fuente de cada regla: docs/requisitos-ds19/. Ahorro (art. 3 b) y núcleo (art. 16) verificados en Ley Chile.
+// Fuente de cada regla: docs/requisitos-ds19/ y la Res. Ex. 1635/2026. Ahorro (art. 3 b) y núcleo (art. 16) verificados en Ley Chile.
 // Las notas no tienen revisión legal: ante la duda, «revisar». Nunca hay un veredicto global.
 import type { Ficha, Requisito } from './tipos'
 
 const DS19 = 'https://www.bcn.cl/leychile/navegar?idNorma=1092547'
+const RES_1635 = 'https://serviumetropolitana.minvu.gob.cl/wp-content/uploads/2026/11/DS.19_RES.-EX.-1635-2026_2°LLAMADO-DE-FAMILIAS-VULN.-2026.pdf'
+const RES_1824 = 'https://www.diariooficial.interior.gob.cl/publicaciones/2025/12/10/44320/01/2737885.pdf'
+const FOLLETO = 'https://www.minvu.gob.cl/wp-content/uploads/2026/03/DS19_folleto.pdf'
 
 export const AVISO_PRIORIDAD = {
   texto: 'La Res. Ex. 1.824 pide inscribirse en Minvu Conecta; en DS19 rige directamente solo en proyectos sobre suelo Serviu, fiscal o público. Pregunta en el Serviu cómo se aplica a tu caso.',
-  fuenteUrl: 'https://www.diariooficial.interior.gob.cl/publicaciones/2025/12/10/44320/01/2737885.pdf',
+  fuenteUrl: RES_1824,
 }
+
+// Texto y fuente de cada requisito. /serviu los toma de aquí: del enlace solo llega el estado.
+export const CATALOGO_REQUISITOS: Record<string, { texto: string; fuenteUrl: string }> = {
+  rsh: { texto: 'Registro Social de Hogares hasta el 90% (familias vulnerables hasta 50%; sectores medios sobre 50% y hasta 90%). Sobre 90% depende del llamado.', fuenteUrl: DS19 },
+  'via-vulnerable': { texto: 'Con hasta 50% del Registro Social de Hogares, en la Región Metropolitana se ingresa con un subsidio DS49 individual o DS1 tramo 1 sin aplicar.', fuenteUrl: RES_1635 },
+  ahorro: { texto: 'Ahorro mínimo en sectores medios: 50 UF, o 100 UF si la vivienda supera 1.400 UF (1.500 UF según la zona). Para vulnerables lo fija el llamado; con subsidio sin aplicar puede no exigirse.', fuenteUrl: DS19 },
+  'ahorro-acreditado': { texto: 'Con subsidio previo, el ahorro actual debe ser igual o mayor al que se acreditó al obtenerlo; si es menor, el Serviu libera el cupo.', fuenteUrl: RES_1635 },
+  nucleo: { texto: 'Núcleo familiar de 2 o más personas según el Registro Social de Hogares; se puede postular solo con 60 años o más, o con inscripción en el Registro Nacional de la Discapacidad.', fuenteUrl: DS19 },
+  'no-propiedad': { texto: 'Nadie del núcleo, incluidos cónyuge o conviviente civil, es dueño de una vivienda.', fuenteUrl: RES_1635 },
+  'subsidio-antes': { texto: 'En sectores medios, no haber aplicado antes un subsidio habitacional para comprar o construir.', fuenteUrl: FOLLETO },
+  documento: { texto: 'Cédula de identidad vigente (o de extranjero con residencia definitiva) de todo el núcleo.', fuenteUrl: RES_1635 },
+  claveunica: { texto: 'ClaveÚnica en la ruta de vulnerables; sin ella hay apoyo presencial.', fuenteUrl: RES_1635 },
+  impedimentos: { texto: 'No tener los impedimentos del artículo 17 (por ejemplo, vivienda propia o subsidio ya aplicado); hay excepciones.', fuenteUrl: DS19 },
+  'minvu-conecta': { texto: 'Inscripción en Minvu Conecta: la Res. Ex. 1.824 la exige, pero los llamados DS19 de 2026 de la Seremi RM no la mencionan.', fuenteUrl: RES_1824 },
+}
+
+const si = (v: boolean | null | undefined, cumple: boolean): Requisito['estado'] => (v == null ? 'falta_dato' : v === cumple ? 'cumple' : 'no_cumple')
 
 export function evaluarRequisitos(f: Ficha): Requisito[] {
   const { tramoRSH: t, ahorroUF: a, subsidioSinAplicar: s } = f.postulacion
+  const tipo = f.postulacion.tipoSubsidio ?? null
+  const acreditado = f.postulacion.ahorroAcreditadoUF ?? null
+  const vulnerable = t === null || t <= 50
   const lista: Requisito[] = []
-  const agregar = (id: string, texto: string, estado: Requisito['estado']) => lista.push({ id, texto, estado, fuenteUrl: DS19 })
+  const agregar = (id: string, estado: Requisito['estado']) => lista.push({ id, ...CATALOGO_REQUISITOS[id], estado })
 
-  agregar('rsh', 'Registro Social de Hogares hasta el 90% (familias vulnerables hasta 50%; sectores medios sobre 50% y hasta 90%). Sobre 90% depende del llamado.',
-    t === null ? 'falta_dato' : t <= 90 ? 'cumple' : 'revisar')
+  agregar('rsh', t === null ? 'falta_dato' : t <= 90 ? 'cumple' : 'revisar')
 
-  if (t === null || t <= 50)
-    agregar('via-vulnerable', 'Con hasta 50% del Registro Social de Hogares, en la Región Metropolitana se ingresa con un subsidio DS49 individual o DS1 tramo 1 sin aplicar.',
-      t === null || s === null ? 'falta_dato' : s ? 'revisar' : 'no_cumple')
+  if (vulnerable) {
+    // Con el tipo declarado manda el tipo; sin él, la pregunta de «subsidio sin aplicar».
+    const estado: Requisito['estado'] = tipo !== null
+      ? (tipo === 'ninguno' ? 'no_cumple' : 'revisar')
+      : t === null || s === null ? 'falta_dato' : s ? 'revisar' : 'no_cumple'
+    agregar('via-vulnerable', estado)
+  }
 
   const ahorro: Requisito['estado'] =
     t === null ? 'falta_dato'
       : t <= 50 || t > 90 || s ? 'revisar'
         : a === null ? 'falta_dato'
           : a < 50 ? 'no_cumple' : a < 100 ? 'revisar' : 'cumple'
-  agregar('ahorro', 'Ahorro mínimo en sectores medios: 50 UF, o 100 UF si la vivienda supera 1.400 UF (1.500 UF según la zona). Para vulnerables lo fija el llamado; con subsidio sin aplicar puede no exigirse.', ahorro)
+  agregar('ahorro', ahorro)
 
-  agregar('nucleo', 'Núcleo familiar de 2 o más personas según el Registro Social de Hogares; se puede postular solo con 60 años o más, o con inscripción en el Registro Nacional de la Discapacidad.', 'revisar')
-  agregar('documento', 'Cédula de identidad (o de extranjero con permanencia definitiva) de todo el núcleo.', 'revisar')
-  agregar('impedimentos', 'No tener los impedimentos del artículo 17 (por ejemplo, vivienda propia o subsidio ya aplicado); hay excepciones.', 'revisar')
+  if (s === true || (tipo !== null && tipo !== 'ninguno')) {
+    agregar('ahorro-acreditado', a === null || acreditado === null ? 'falta_dato' : a >= acreditado ? 'cumple' : 'no_cumple')
+  }
+
+  agregar('nucleo', 'revisar')
+  agregar('no-propiedad', si(f.postulacion.duenoVivienda, false))
+  if (t === null || t > 50) agregar('subsidio-antes', si(f.postulacion.subsidioAntes, false))
+  agregar('documento', si(f.postulacion.cedulaVigente, true))
+  if (vulnerable) {
+    const c = f.postulacion.claveUnica ?? null
+    agregar('claveunica', c === null ? 'falta_dato' : c ? 'cumple' : 'revisar')
+  }
+  agregar('impedimentos', 'revisar')
+  const mc = f.postulacion.minvuConecta ?? null
+  agregar('minvu-conecta', mc === null ? 'falta_dato' : mc ? 'cumple' : 'revisar')
   return lista
 }

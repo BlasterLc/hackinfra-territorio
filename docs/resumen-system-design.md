@@ -116,9 +116,10 @@ riesgo).
 
 | Pieza | Estado |
 |---|---|
-| Lógica en `lib/` y rutas `/api` | Hechas; 143 pruebas pasan |
+| Lógica en `lib/` y rutas `/api` | Hechas; 160 pruebas pasan |
 | Despliegue en Cloudflare | Hecho |
 | Mi ficha: lo guardado en el navegador, sin cuenta | Hecho |
+| Requisitos según lo que comprueba el Serviu (subsidio previo, ahorro acreditado, propiedad, cédula, ClaveÚnica, Minvu Conecta) y hoja con valores para imprimir | Hecho |
 | Inicio, formulario con búsqueda de lugares | Hechos |
 | Proyectos con mapa y orden por tiempo o gasto | Hechos |
 | Comparar: titular anual, un día hoy y allá, mapa 3D, tabla, fuentes | Hecho |

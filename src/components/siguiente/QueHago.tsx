@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { qrSvg, resumenServiu, urlServiu } from '../../../lib/ficha-serviu'
-import { marcaPrioridad, pasosSiguientes } from '../../../lib/pasos'
+import { AVISOS_INFORMATIVOS, marcaPrioridad, pasosSiguientes, valoresDeclarados } from '../../../lib/pasos'
 import { AVISO_PRIORIDAD, evaluarRequisitos } from '../../../lib/requisitos'
 import type { Ficha } from '../../../lib/tipos'
 import Requisitos from './Requisitos'
@@ -38,7 +38,13 @@ export default function QueHago({ ficha, seleccion, onFicha }: { ficha: Ficha; s
           </section>
           <Requisitos lista={evaluarRequisitos(ficha)} />
           <button type="button" className="no-imprimir" onClick={onFicha}>Completar datos de postulación</button>
-          <section className="tarjeta aviso"><h2>Antes de postular</h2><p>{AVISO_PRIORIDAD.texto}</p><a href={AVISO_PRIORIDAD.fuenteUrl} target="_blank" rel="noreferrer">Ver resolución en el Diario Oficial</a></section>
+          <section className="tarjeta">
+            <h2>Lo que declaraste, para llevar</h2>
+            <p className="nota">Declarado por la familia, no verificado. Esta hoja se imprime con los valores; el código QR no los lleva.</p>
+            <div>{valoresDeclarados(ficha).map(([t, v]) => <div key={t} className="dato"><span>{t}</span><span>{v}</span></div>)}</div>
+          </section>
+          <section className="tarjeta aviso"><h2>Antes de postular</h2><p>{AVISO_PRIORIDAD.texto}</p><a href={AVISO_PRIORIDAD.fuenteUrl} target="_blank" rel="noreferrer">Ver resolución en el Diario Oficial</a>
+            <ul>{AVISOS_INFORMATIVOS.map(a => <li key={a.texto}>{a.texto} <a href={a.fuenteUrl} target="_blank" rel="noreferrer" className="nota">Fuente</a></li>)}</ul></section>
         </div>
         <div className="angosta">
           <section className="tarjeta">
