@@ -83,6 +83,10 @@ td { font-weight: 700; } .actual { background: #fdf1f5; }
 .chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 .75rem; border-radius: 999px; font-size: .82rem; font-weight: 700; white-space: nowrap; background: var(--gris); color: #37453e; align-self: flex-start; }
 .chip.cumple { background: #dcefe2; color: #14532d; } .chip.no_cumple { background: #fbe3ec; color: #8e123f; }
 .chip.revisar { background: #fdf0cf; color: #6b4700; } .chip.marcado { background: var(--lima); color: var(--tinta); }
+/* Rótulo de cada cifra: dato con fondo, estimación con borde punteado. */
+.chip.tipo { min-height: 22px; padding: 0 .55rem; font-size: .75rem; font-weight: 700; margin-top: .35rem; }
+.chip.tipo.dato { background: #e2ece6; color: var(--pino); }
+.chip.tipo.estimacion { background: transparent; border: 1px dashed #6f8279; color: #37453e; }
 
 .portada h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); letter-spacing: -.02em; }
 .portada h1 em { color: var(--frambuesa); font-style: normal; }

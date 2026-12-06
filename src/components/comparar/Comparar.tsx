@@ -3,7 +3,7 @@ import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
 import { lineaDelDia } from '../../../lib/dia'
 import { metros, pesos, titularAnual } from '../../../lib/formato'
-import { filasComparacion } from '../../../lib/tabla'
+import { EXPLICA_TIPO, NOMBRE_TIPO, filasComparacion, type Tipo } from '../../../lib/tabla'
 import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
 import LineaDia from './LineaDia'
@@ -57,10 +57,13 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
   const colegios = (e: Escenario) => (e.entorno?.colegios1km ? `${e.entorno.colegios1km.total} · ${e.entorno.colegios1km.gratuitos} gratuitos` : 'Sin dato')
   const horas = (e: Escenario) => (e.horasMes === null ? 'Sin dato' : `${Math.round(e.horasMes)} h`)
   const plata = (n: number | null) => (n === null ? 'Sin dato' : pesos(n))
-  const cifras: [string, (e: Escenario) => string][] = [
-    ['Moverse al mes', e => plata(e.costoMoverseMes)], ['Horas al mes viajando', horas], ['Salud más cercana', salud], ['Colegios a 1 km', colegios],
+  const cifras: [string, Tipo, (e: Escenario) => string][] = [
+    ['Moverse al mes', 'estimacion', e => plata(e.costoMoverseMes)], ['Horas al mes viajando', 'estimacion', horas],
+    ['Salud más cercana', 'dato', salud], ['Colegios a 1 km', 'dato', colegios],
   ]
   const faltaTodo = [...new Set([...hoy.faltan, ...o.escenario.faltan])]
+  const sinRed = [hoy, ...opciones.map(x => x.escenario)].some(e => e.entorno?.fueraDeRed)
+  const rotulo = (t: Tipo) => <span className={`chip tipo ${t}`}>{NOMBRE_TIPO[t]}</span>
 
   return (
     <>
@@ -84,7 +87,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         <div className="ancha">
           <VistaBarrio proyecto={o.proyecto} />
           <div className="cifras">
-            {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
+            {cifras.map(([titulo, tipo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span>{rotulo(tipo)}</div>)}
           </div>
         </div>
       </div>
@@ -115,15 +118,16 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         <h2>Lado a lado</h2>
         <div className="desplaza">
           <table>
-            <thead><tr><th scope="col"><span className="nota">Dato</span></th><th scope="col">Hoy</th>{opciones.map(x => <th key={x.proyecto.id} scope="col">{x.proyecto.nombre}</th>)}</tr></thead>
+            <thead><tr><th scope="col"><span className="nota">Qué se compara</span></th><th scope="col">Hoy</th>{opciones.map(x => <th key={x.proyecto.id} scope="col">{x.proyecto.nombre}</th>)}</tr></thead>
             <tbody>
               {filasComparacion(hoy, opciones).map(f => (
-                <tr key={f.titulo}><th scope="row">{f.titulo}</th>{f.valores.map((v, n) => <td key={n} className={n > 0 && opciones[n - 1] === o ? 'actual' : undefined}>{v}</td>)}</tr>
+                <tr key={f.titulo}><th scope="row">{f.titulo}<br />{rotulo(f.tipo)}</th>{f.valores.map((v, n) => <td key={n} className={n > 0 && opciones[n - 1] === o ? 'actual' : undefined}>{v}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="nota">*No significa sin riesgo.{hoy.entorno?.fueraDeRed || o.escenario.entorno?.fueraDeRed ? ' Sin paradero Red a 800 m no estimamos costo ni horas en transporte; puede haber otro transporte.' : ''}</p>
+        <p className="nota"><b>Dato</b>: {EXPLICA_TIPO.dato}. <b>Estimación</b>: {EXPLICA_TIPO.estimacion}.</p>
+        <p className="nota">*No significa sin riesgo.{sinRed ? ' Sin paradero Red a 800 m no estimamos costo ni horas en transporte; puede haber otro transporte.' : ''}</p>
       </section>
 
       {datos.fuentes && (
