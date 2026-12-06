@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { cargarDatos, contarProyectos } from '../lib/cliente'
 import type { Datos } from '../lib/comparar'
 import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO, esFamiliaEjemplo } from '../lib/ejemplo'
-import { hayAlgoPropio } from '../lib/perfil'
+import { estadoGuardado, hayAlgoPropio } from '../lib/perfil'
 import { alternarProyecto, cargarFicha, cargarSeleccion, nombresDS49, PASOS_FLUJO, PASO_DEL_EJEMPLO, type Paso } from '../lib/estado'
 import { aceptar, cargarConsentimiento, conConsentimiento, retirar, SIN_CONSENTIMIENTO, type Cual } from '../lib/consentimiento'
 import type { Ficha } from '../lib/tipos'
@@ -63,6 +63,11 @@ export default function App() {
     if (!window.confirm('Se borran tu ficha y tus proyectos elegidos de este navegador. ¿Continuar?')) return
     setFicha(FICHA_VACIA); setSeleccion([]); setConsentimiento(SIN_CONSENTIMIENTO); setModo('formulario'); setPaso('subsidio')
   }
+  // «Empezar» no hereda el ejemplo que alguien probó antes en este navegador; los datos propios no se tocan.
+  const empezar = () => {
+    if (estadoGuardado(ficha) === 'ejemplo') { setFicha(FICHA_VACIA); setSeleccion([]); setConsentimiento(SIN_CONSENTIMIENTO) }
+    setPaso('subsidio')
+  }
   const consentir = (c: Cual) => setConsentimiento(x => aceptar(x, c, new Date()))
   const retirarConsentimiento = (c: Cual) => {
     setConsentimiento(x => retirar(x, c))
@@ -76,7 +81,7 @@ export default function App() {
     <>
       <Cabecera paso={paso} onPaso={setPaso} />
       <main>
-        {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onEmpezar={() => setPaso('subsidio')} onAgregado={() => setPaso('agregado')} />}
+        {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onEmpezar={empezar} propia={estadoGuardado(ficha) === 'propio'} onEmpezarDeCero={borrar} onAgregado={() => setPaso('agregado')} />}
 
         {paso === 'subsidio' && <Subsidio ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('ficha')} />}
 

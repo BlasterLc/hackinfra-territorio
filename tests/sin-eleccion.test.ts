@@ -11,7 +11,8 @@ test('«Empezar» lleva directo a «Tu subsidio»: la portada ya no pide elegir 
   expect(i).not.toContain('onModo')
   expect(i).toMatch(/onClick=\{onEmpezar\}[^>]*>Empezar</)
   const app = leer('src/App.tsx')
-  expect(app).toContain("onEmpezar={() => setPaso('subsidio')}")
+  expect(app).toContain('onEmpezar={empezar}')
+  expect(app).toMatch(/const empezar = \(\) => \{[\s\S]*?setPaso\('subsidio'\)\n  \}/)
   expect(app).not.toContain('onModo')
 })
 
