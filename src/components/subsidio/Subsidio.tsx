@@ -4,12 +4,12 @@ import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Postulacion from '../formulario/Postulacion'
 import Requisitos from '../siguiente/Requisitos'
 
-type Props = { dictado: boolean; onDictado: (si: boolean) => void; modo: 'formulario' | 'voz' | 'chat'; ficha: Ficha; fichaVista: Ficha; onCambio: (f: Ficha) => void; consentido: boolean; onConsentir: () => void; onFicha: () => void }
+type Props = { dictado: boolean; onDictado: (si: boolean) => void; modo: 'formulario' | 'voz' | 'chat'; ficha: Ficha; fichaVista: Ficha; onCambio: (f: Ficha) => void; consentido: boolean; onConsentir: () => void; onFicha: () => void; onFormulario: () => void }
 
 // Primer paso: pocos datos y, al lado, qué pide el programa según lo declarado.
 const ancho = typeof matchMedia === 'function' && matchMedia('(min-width: 41rem)').matches
 
-export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, onCambio, consentido, onConsentir, onFicha }: Props) {
+export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, onCambio, consentido, onConsentir, onFicha, onFormulario }: Props) {
   return (
     <>
       <div><h1>Tu subsidio</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
@@ -18,6 +18,7 @@ export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, 
           <p>Elegiste {modo === 'voz' ? 'hablar' : 'chatear'}. {dictado
             ? 'Puedes saltarte este formulario y contarle estos datos al asistente en «Tu vida hoy». Después los revisas en tu ficha.'
             : 'Estos datos se completan aquí, en el formulario. Después seguimos en «Tu vida hoy».'}</p>
+          <button type="button" className="enlace" onClick={onFormulario}>Mejor uso el formulario</button>
           {consentido ? (
             <>
               <ul>{CONSENTIMIENTOS.dictado.resumen.map(l => <li key={l}>{l}</li>)}</ul>

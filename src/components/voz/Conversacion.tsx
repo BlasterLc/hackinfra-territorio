@@ -76,7 +76,10 @@ function Panel({ dictado, modo, ficha, onCambio, onConfirmar, onFormulario, cons
           <h2>{modo === 'voz' ? 'Cuéntanos hablando' : 'Cuéntanos chateando'}</h2>
           <p className="nota">{modo === 'voz' ? 'El audio pasa por ElevenLabs.' : 'Lo que escribes pasa por ElevenLabs.'} No digas RUT, nombres ni tu dirección.</p>
           {!consentido ? (
-            <Consentir titulo="Antes de empezar" texto={CONSENTIMIENTOS.voz} boton="Aceptar y continuar" onAceptar={onConsentir} />
+            <>
+              <Consentir titulo="Antes de empezar" texto={CONSENTIMIENTOS.voz} boton="Aceptar y continuar" onAceptar={onConsentir} />
+              <button type="button" className="enlace" onClick={onFormulario}>Mejor uso el formulario</button>
+            </>
           ) : conectado ? (
             <div className="fila">
               <span className="chip cumple" role="status">{modo === 'chat' ? 'Conectado' : c.isSpeaking ? 'Hablando…' : 'Te escucho'}</span>

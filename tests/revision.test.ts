@@ -95,3 +95,40 @@ test('la ficha del ejemplo no muestra «Sin dato» donde el dato no aplica', asy
   const vacia = Object.fromEntries(valoresDeclarados(FICHA_VACIA))
   expect(vacia['Ahorro al obtener el subsidio']).toBe('Sin dato')
 })
+
+test('los datos sin declarar se agrupan en un solo mensaje cuando son tres o más', async () => {
+  const { agruparValores } = await import('../lib/pasos')
+  const g = agruparValores([['Tramo', '60%'], ['Ahorro', 'Sin dato'], ['Cédula', 'Sin dato'], ['Clave', 'Sin dato']])
+  expect(g.declarados).toEqual([['Tramo', '60%']])
+  expect(g.pendientes).toEqual(['Ahorro', 'Cédula', 'Clave'])
+  const poco = agruparValores([['Tramo', '60%'], ['Ahorro', 'Sin dato']])
+  expect(poco.pendientes).toEqual([])
+  expect(poco.declarados).toHaveLength(2)
+})
+
+test('cada requisito tiene una línea corta y la explicación larga queda aparte', () => {
+  for (const r of Object.values(CATALOGO_REQUISITOS)) {
+    expect(r.corto.length).toBeGreaterThan(10)
+    expect(r.corto.length).toBeLessThanOrEqual(70)
+    expect(r.corto).not.toBe(r.texto)
+  }
+  const lista = evaluarRequisitos(FAMILIA_EJEMPLO)
+  expect(lista.every(r => r.corto && r.texto)).toBe(true)
+  const c = leer('src/components/siguiente/Requisitos.tsx')
+  expect(c).toContain('r.corto')
+  expect(c).toMatch(/<details className="mas"/)
+})
+
+test('«Tus siguientes pasos» va antes de los requisitos en la ficha', () => {
+  const q = leer('src/components/siguiente/QueHago.tsx')
+  expect(q.indexOf('Tus siguientes pasos')).toBeGreaterThan(0)
+  expect(q.indexOf('Tus siguientes pasos')).toBeLessThan(q.indexOf('<Requisitos'))
+  expect(q).toContain('agruparValores')
+})
+
+test('quien se arrepiente de voz o chat puede pasar al formulario desde el aviso y desde el consentimiento', () => {
+  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('onFormulario')
+  expect(leer('src/components/subsidio/Subsidio.tsx')).toContain('Mejor uso el formulario')
+  expect(leer('src/components/voz/Conversacion.tsx')).toContain('Mejor uso el formulario')
+  expect(leer('src/App.tsx')).toMatch(/onFormulario=\{\(\) => \{ setModo\('formulario'\)/)
+})

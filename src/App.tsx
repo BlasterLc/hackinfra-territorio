@@ -77,7 +77,7 @@ export default function App() {
       <main>
         {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('subsidio') }} />}
 
-        {paso === 'subsidio' && <Subsidio dictado={!!consentimiento.dictado} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} />}
+        {paso === 'subsidio' && <Subsidio dictado={!!consentimiento.dictado} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} onFormulario={() => { setModo('formulario'); retirarConsentimiento('dictado') }} />}
 
         {paso === 'ficha' && (
           <>

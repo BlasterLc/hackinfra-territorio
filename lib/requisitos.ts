@@ -13,18 +13,18 @@ export const AVISO_PRIORIDAD = {
 }
 
 // Texto y fuente de cada requisito. /serviu los toma de aquí: del enlace solo llega el estado.
-export const CATALOGO_REQUISITOS: Record<string, { texto: string; fuenteUrl: string }> = {
-  rsh: { texto: 'Tu hogar debe estar dentro del 90% del Registro Social de Hogares. Hasta el 50% es la ruta de familias vulnerables; entre el 50% y el 90%, la de sectores medios. Sobre el 90% depende del llamado.', fuenteUrl: DS19 },
-  'via-vulnerable': { texto: 'Si estás hasta el 50% del Registro Social de Hogares, en la Región Metropolitana se entra con un subsidio anterior sin aplicar (DS49 individual o DS1 tramo 1).', fuenteUrl: RES_1635 },
-  ahorro: { texto: 'Ahorro mínimo en sectores medios: 50 UF, o 100 UF si la vivienda supera 1.400 UF (1.500 UF según la zona). Para vulnerables lo fija el llamado; con subsidio sin aplicar puede no exigirse.', fuenteUrl: DS19 },
-  'ahorro-acreditado': { texto: 'Con subsidio previo, el ahorro actual debe ser igual o mayor al que se acreditó al obtenerlo; si es menor, el Serviu libera el cupo.', fuenteUrl: RES_1635 },
-  nucleo: { texto: 'Núcleo familiar de 2 o más personas según el Registro Social de Hogares; se puede postular solo con 60 años o más, o con inscripción en el Registro Nacional de la Discapacidad.', fuenteUrl: DS19 },
-  'no-propiedad': { texto: 'Nadie del núcleo, incluidos cónyuge o conviviente civil, es dueño de una vivienda.', fuenteUrl: RES_1635 },
-  'subsidio-antes': { texto: 'En sectores medios, no haber aplicado antes un subsidio habitacional para comprar o construir.', fuenteUrl: FOLLETO },
-  documento: { texto: 'Cédula de identidad vigente (o de extranjero con residencia definitiva) de todo el núcleo.', fuenteUrl: RES_1635 },
-  claveunica: { texto: 'ClaveÚnica en la ruta de vulnerables; sin ella hay apoyo presencial.', fuenteUrl: RES_1635 },
-  impedimentos: { texto: 'No tener impedimentos, por ejemplo una vivienda propia o un subsidio ya aplicado; hay excepciones.', fuenteUrl: DS19 },
-  'minvu-conecta': { texto: 'Inscripción en Minvu Conecta: una resolución del Minvu la exige, pero los llamados DS19 de 2026 de la Seremi RM no la mencionan.', fuenteUrl: RES_1824 },
+export const CATALOGO_REQUISITOS: Record<string, { corto: string; texto: string; fuenteUrl: string }> = {
+  rsh: { corto: 'Estar dentro del 90% del Registro Social de Hogares', texto: 'Tu hogar debe estar dentro del 90% del Registro Social de Hogares. Hasta el 50% es la ruta de familias vulnerables; entre el 50% y el 90%, la de sectores medios. Sobre el 90% depende del llamado.', fuenteUrl: DS19 },
+  'via-vulnerable': { corto: 'Hasta el 50%: entrar con un subsidio anterior sin aplicar', texto: 'Si estás hasta el 50% del Registro Social de Hogares, en la Región Metropolitana se entra con un subsidio anterior sin aplicar (DS49 individual o DS1 tramo 1).', fuenteUrl: RES_1635 },
+  ahorro: { corto: 'Ahorro mínimo de 50 UF en sectores medios', texto: 'Ahorro mínimo en sectores medios: 50 UF, o 100 UF si la vivienda supera 1.400 UF (1.500 UF según la zona). Para vulnerables lo fija el llamado; con subsidio sin aplicar puede no exigirse.', fuenteUrl: DS19 },
+  'ahorro-acreditado': { corto: 'Ahorro actual igual o mayor al que acreditaste antes', texto: 'Con subsidio previo, el ahorro actual debe ser igual o mayor al que se acreditó al obtenerlo; si es menor, el Serviu libera el cupo.', fuenteUrl: RES_1635 },
+  nucleo: { corto: 'Núcleo familiar de 2 o más personas', texto: 'Núcleo familiar de 2 o más personas según el Registro Social de Hogares; se puede postular solo con 60 años o más, o con inscripción en el Registro Nacional de la Discapacidad.', fuenteUrl: DS19 },
+  'no-propiedad': { corto: 'Nadie del núcleo es dueño de una vivienda', texto: 'Nadie del núcleo, incluidos cónyuge o conviviente civil, es dueño de una vivienda.', fuenteUrl: RES_1635 },
+  'subsidio-antes': { corto: 'No haber aplicado antes un subsidio habitacional', texto: 'En sectores medios, no haber aplicado antes un subsidio habitacional para comprar o construir.', fuenteUrl: FOLLETO },
+  documento: { corto: 'Cédula de identidad vigente de todo el núcleo', texto: 'Cédula de identidad vigente (o de extranjero con residencia definitiva) de todo el núcleo.', fuenteUrl: RES_1635 },
+  claveunica: { corto: 'ClaveÚnica (hay apoyo presencial si no la tienes)', texto: 'ClaveÚnica en la ruta de vulnerables; sin ella hay apoyo presencial.', fuenteUrl: RES_1635 },
+  impedimentos: { corto: 'No tener impedimentos (hay excepciones)', texto: 'No tener impedimentos, por ejemplo una vivienda propia o un subsidio ya aplicado; hay excepciones.', fuenteUrl: DS19 },
+  'minvu-conecta': { corto: 'Inscripción en Minvu Conecta', texto: 'Inscripción en Minvu Conecta: una resolución del Minvu la exige, pero los llamados DS19 de 2026 de la Seremi RM no la mencionan.', fuenteUrl: RES_1824 },
 }
 
 const si = (v: boolean | null | undefined, cumple: boolean): Requisito['estado'] => (v == null ? 'falta_dato' : v === cumple ? 'cumple' : 'no_cumple')
