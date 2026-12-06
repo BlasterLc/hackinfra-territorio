@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { directoEntre, entornoDe } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
+import { CONFIG } from '../../../lib/config'
 import { lineaDelDia } from '../../../lib/dia'
 import { AVISO_DS49, notaForma, notaServicios, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
@@ -50,6 +51,9 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
   const t = titularAnual(o.diferencia)
   const tono = o.diferencia && o.diferencia.horas < 0 ? 'gana' : o.diferencia && o.diferencia.horas > 0 ? 'pierde' : undefined
   const cambio = o.supuesto ? titularAnual(o.supuesto.diferencia) : null
+  const alAnio = (h: number | null) => (h === null ? null : Math.round((h / CONFIG.SEMANAS_MES) * CONFIG.SEMANAS_ANIO))
+  const anioHoy = alAnio(hoy.horasMes)
+  const anioAlla = alAnio(o.escenario.horasMes)
   const quien = o.supuesto ? o.supuesto.etiquetas.join(' y ') : ''
   const total = (e: typeof hoy) => (e.viviendaMes !== null && e.costoMoverseMes !== null && e.totalMes !== null ? pesos(e.totalMes) : null)
   const totalHoy = total(hoy)
@@ -69,8 +73,8 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         <div>
           <section className="titular">
             <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
-            <h2 className={tono}>{t.destacado} {t.resto}</h2>
-            <p>{t.detalle}</p>
+            <h2 className={tono}>{t.destacado} {t.resto}{tono ? ' que hoy' : ''}</h2>
+            {anioHoy !== null && anioAlla !== null && <p>Toda tu familia, ida y vuelta: hoy {anioHoy} h al año y allá {anioAlla} h. Estimado.</p>}
             {o.supuesto && cambio && <p className="nota">Si {quien} se cambia a otro colegio: <b>{cambio.destacado} {cambio.resto}</b> (no sabemos si hay matrícula).</p>}
           </section>
           {o.proyecto.programa === 'DS49' && <section className="tarjeta aviso" role="note"><p>{AVISO_DS49}</p></section>}

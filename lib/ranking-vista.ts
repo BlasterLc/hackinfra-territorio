@@ -10,7 +10,7 @@ function cambio(p: Puesto, hoy: Escenario, criterio: Criterio): FilaRanking['cam
     : hoy.costoMoverseMes === null || p.escenario.costoMoverseMes === null ? null : p.escenario.costoMoverseMes - hoy.costoMoverseMes
   if (d === null || d === 0) return null
   const cuanto = criterio === 'horas' ? `${Math.abs(d)} h` : pesos(Math.abs(d))
-  return { texto: `${cuanto} ${d > 0 ? 'más' : 'menos'} al ${criterio === 'horas' ? 'año' : 'mes'}`, mejora: d < 0 }
+  return { texto: `${cuanto} ${d > 0 ? 'más' : 'menos'} al ${criterio === 'horas' ? 'año' : 'mes'} que hoy`, mejora: d < 0 }
 }
 
 function detalle(e: Escenario, criterio: Criterio): string {

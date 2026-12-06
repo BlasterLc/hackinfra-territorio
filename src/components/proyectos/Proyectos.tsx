@@ -61,7 +61,7 @@ export default function Proyectos({ datos: todos, ficha, seleccion, onElegir, on
             <strong>{p.nombre}</strong>
             <small>{etiquetaPrograma(p) ? `${etiquetaPrograma(p)} · ` : ''}{p.comuna} · {p.viviendas} viviendas · {p.estadoObra} ({p.anio}){r ? ` · ${r.detalle}` : ` · ${p.tipoVivienda}`}</small>
           </span>
-          {r?.cambio && <span className={`chip ${r.cambio.mejora ? 'cumple' : 'no_cumple'}`}>{r.cambio.texto}</span>}
+          {r?.cambio && <span className={`chip ${r.cambio.mejora ? 'mejora' : 'peor'}`}>{r.cambio.texto}</span>}
         </label>
       </li>
     )

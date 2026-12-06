@@ -84,7 +84,7 @@ test('el puesto no cambia al filtrar por comuna y los sin dato van aparte', () =
   expect(andes.puesto).toBeGreaterThan(1)
   expect(andes.detalle).toBe('87 h al mes viajando')
   // Sin suponer cambio de colegio (y con tiempos en línea recta): más horas, no menos.
-  expect(andes.cambio).toEqual({ texto: '124 h más al año', mejora: false })
+  expect(andes.cambio).toEqual({ texto: '124 h más al año que hoy', mejora: false })
   expect(solo.puestos.every(x => x.proyecto.comuna === 'Quilicura')).toBe(true)
   expect(todo.sinDato.length).toBeGreaterThan(0)
   expect(todo.sinDato[0]).toMatchObject({ puesto: null, detalle: 'Sin dato', cambio: null })

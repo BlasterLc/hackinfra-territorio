@@ -104,6 +104,7 @@ td { font-weight: 700; } .actual { background: var(--gris); }
 .chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 .75rem; border-radius: 4px; font-size: .82rem; font-weight: 700; white-space: nowrap; background: var(--gris); color: var(--tinta); align-self: flex-start; }
 .chip.cumple { background: var(--gris); color: var(--tinta); } .chip.no_cumple { background: var(--blanco); color: var(--tinta); box-shadow: inset 0 0 0 2px var(--carbon); }
 .chip.revisar { background: var(--blanco); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--neutro); } .chip.marcado { background: var(--carbon); color: #fff; }
+.chip.mejora { background: var(--gana-fondo); color: var(--gana-texto); } .chip.peor { background: var(--pierde-fondo); color: var(--pierde-texto); }
 
 .portada h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); letter-spacing: -.02em; }
 .portada h1 em { font-style: normal; text-decoration: underline; text-decoration-thickness: 4px; text-decoration-color: var(--neutro); text-underline-offset: 6px; }
