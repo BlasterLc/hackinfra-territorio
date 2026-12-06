@@ -56,3 +56,27 @@ test('los andenes de una misma estación cuentan como un solo lugar', async () =
 test('respuesta vacía: sin dato y marcado fuera de Red', async () => {
   expect(await paraderosCerca(P, 'k', stops())).toEqual({ paradero: null, metro: null, fueraDeRed: true })
 })
+
+const parada = (name: string, latitude: number, extra: object = {}) => ({ name, latitude, longitude: -70.72, ...extra })
+const porTipo = (estaciones: unknown[] | null, todas: unknown[]) => vi.fn(async (_url: unknown, init: RequestInit) => {
+  const esEstacion = (JSON.parse(String(init.body)) as { kind?: string }).kind === 'station'
+  if (esEstacion && !estaciones) return Response.json({}, { status: 500 })
+  return Response.json({ data: { stops: esEstacion ? estaciones : todas } })
+}) as unknown as typeof fetch
+
+test('la estación de Metro va primero y sus andenes no se repiten', async () => {
+  const f = porTipo([parada('San Pablo', -33.4449, { kind: 'station', systems: ['metro'] })],
+    [parada('Almirante Barroso / esq. San Pablo', -33.43), parada('San Pablo Dirección Los Dominicos', -33.4449)])
+  expect((await buscarLugares('metro San Pablo', 'k', f)).map(c => c.nombre))
+    .toEqual(['Metro San Pablo', 'Almirante Barroso / esq. San Pablo'])
+})
+
+test('no ofrece un andén que solo coincide en su dirección', async () => {
+  const f = porTipo([], [parada('Alcántara Dirección San Pablo', -33.4154), parada('Avenida San Pablo / esq. Casilda', -33.44)])
+  expect((await buscarLugares('san pablo', 'k', f)).map(c => c.nombre)).toEqual(['Avenida San Pablo / esq. Casilda'])
+})
+
+test('si falla la búsqueda de estaciones, quedan los paraderos', async () => {
+  const f = porTipo(null, [parada('Plaza Italia', -33.43)])
+  expect((await buscarLugares('Plaza Italia', 'k', f)).map(c => c.nombre)).toEqual(['Plaza Italia'])
+})

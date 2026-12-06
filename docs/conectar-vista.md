@@ -30,7 +30,7 @@ const { hoy, opciones } = comparar(ficha, seleccion, datos, entornoHoy)   // lib
 
 | Herramienta a crear en ElevenLabs | Parámetros |
 |---|---|
-| `buscar_lugar` | `texto` → la app llama a `buscarLugaresApi` y muestra los candidatos |
+| `buscar_lugar` | `texto` → la app llama a `buscarLugaresApi`, muestra los candidatos y devuelve al agente un JSON con `nombre`, `lat` y `lon` (de `punto`) |
 | `agregar_integrante` | `rol` (`trabajo` o `estudio`), `medio` (`auto` o `transporte`), `diasSemana`, `horaEntrada`, `horaSalida`, `puedeCambiarColegio` |
 | `fijar_lugar` | `quien` (`hogar` o id del integrante), `nombre`, `lat`, `lon` |
 | `fijar_gasto` | `viviendaActual`, `otros` |

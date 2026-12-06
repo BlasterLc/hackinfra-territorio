@@ -1,6 +1,6 @@
 import type { Entorno, Punto } from './tipos'
 
-export type Parada = { name: string; distance_m?: number; route_codes?: string[]; latitude: number; longitude: number }
+export type Parada = { name: string; distance_m?: number; route_codes?: string[]; latitude: number; longitude: number; kind?: string; systems?: string[] }
 
 // Devuelve null si no hay llave o Croma falla: la app sigue sin ese dato.
 export async function buscarParadas(cuerpo: Record<string, unknown>, llave: string | undefined, fetcher: typeof fetch = fetch): Promise<Parada[] | null> {
