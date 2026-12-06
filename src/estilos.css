@@ -115,9 +115,29 @@ summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block;
 .charla { display: flex; flex-direction: column; gap: .5rem; max-height: 22rem; overflow: auto; }
 .charla p { padding: .6rem .85rem; border-radius: .9rem; background: var(--gris); align-self: flex-start; max-width: 85%; }
 .charla p.user { align-self: flex-end; background: var(--pino); color: #fff; }
+/* Barra de pasos en teléfono */
+.menu-paso { display: none; position: relative; }
+.menu-paso ul { list-style: none; margin: .4rem 0 0; padding: .4rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 1rem; display: grid; gap: .2rem; }
+.menu-paso li button { width: 100%; text-align: left; border: 0; }
+.menu-paso li button[aria-current='step'] { background: var(--pino); color: #fff; }
+.barra-comparar { position: sticky; bottom: .5rem; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--blanco); border: 1px solid var(--linea); border-radius: 1rem; padding: .6rem .9rem; box-shadow: 0 4px 18px rgba(20, 33, 28, .15); }
+.tabla-movil { display: none; }
+.tabla-movil dl { margin: 0; display: grid; }
+.tabla-movil dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem .75rem; padding: .55rem 0; border-top: 1px solid var(--linea); }
+.tabla-movil dt { grid-column: 1 / -1; color: var(--suave); font-size: .85rem; }
+.tabla-movil dd { margin: 0; }
+.enlace { border: 0; background: none; text-decoration: underline; min-height: 44px; }
+.portada { display: flex; flex-direction: column; gap: 1.1rem; max-width: 46rem; padding-top: 1rem; }
+.eleccion { display: flex; flex-direction: column; gap: .75rem; max-width: 36rem; }
 @media (max-width: 40rem) {
-  .pasos { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
-  .pasos button { white-space: nowrap; padding: 0 .65rem; gap: .35rem; font-size: .85rem; }
+  .pasos { display: none; }
+  .menu-paso { display: block; width: 100%; }
+  .menu-paso > button { width: 100%; justify-content: space-between; }
+  .campo { flex-direction: column; align-items: stretch; }
+  .campo select, .campo input { width: 100%; }
+  .lista { max-height: none; }
+  .tabla-ancha { display: none; }
+  .tabla-movil { display: flex; flex-direction: column; gap: .9rem; }
   th, td { padding: .55rem .4rem; font-size: .85rem; }
   th:first-child { position: sticky; left: 0; background: var(--blanco); max-width: 7rem; }
   table { min-width: 30rem; }

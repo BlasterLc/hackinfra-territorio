@@ -113,7 +113,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
 
       <section className="tarjeta">
         <h2>Lado a lado</h2>
-        <div className="desplaza">
+        <div className="desplaza tabla-ancha">
           <table>
             <thead><tr><th scope="col"><span className="nota">Dato</span></th><th scope="col">Hoy</th>{opciones.map(x => <th key={x.proyecto.id} scope="col">{x.proyecto.nombre}</th>)}</tr></thead>
             <tbody>
@@ -122,6 +122,19 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
               ))}
             </tbody>
           </table>
+        </div>
+        {/* Teléfono: una tarjeta por proyecto, con «hoy» al lado de cada dato. */}
+        <div className="tabla-movil">
+          {opciones.map((x, k) => (
+            <section key={x.proyecto.id} className="tarjeta" aria-label={x.proyecto.nombre}>
+              <h3>{x.proyecto.nombre}</h3>
+              <dl>
+                {filasComparacion(hoy, opciones).map(f => (
+                  <div key={f.titulo}><dt>{f.titulo}</dt><dd><span className="nota">Hoy</span> {f.valores[0]}</dd><dd><span className="nota">Allá</span> <b>{f.valores[k + 1]}</b></dd></div>
+                ))}
+              </dl>
+            </section>
+          ))}
         </div>
         <p className="nota">*No significa sin riesgo.{hoy.entorno?.fueraDeRed || o.escenario.entorno?.fueraDeRed ? ' Sin paradero Red a 800 m no estimamos costo ni horas en transporte; puede haber otro transporte.' : ''}</p>
       </section>

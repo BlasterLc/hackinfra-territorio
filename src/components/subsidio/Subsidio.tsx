@@ -7,6 +7,8 @@ import Requisitos from '../siguiente/Requisitos'
 type Props = { dictado: boolean; onDictado: (si: boolean) => void; modo: 'formulario' | 'voz' | 'chat'; ficha: Ficha; fichaVista: Ficha; onCambio: (f: Ficha) => void; consentido: boolean; onConsentir: () => void; onFicha: () => void }
 
 // Primer paso: pocos datos y, al lado, qué pide el programa según lo declarado.
+const ancho = typeof matchMedia === 'function' && matchMedia('(min-width: 41rem)').matches
+
 export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, onCambio, consentido, onConsentir, onFicha }: Props) {
   return (
     <>
@@ -27,14 +29,15 @@ export default function Subsidio({ dictado, onDictado, modo, ficha, fichaVista, 
       <div className="columnas">
         <div className="ancha">
           <Postulacion ficha={ficha} onCambio={onCambio} consentido={consentido} onConsentir={onConsentir} />
-          {consentido && <Requisitos lista={evaluarRequisitos(fichaVista)} />}
-        </div>
-        <div className="angosta">
-          <section className="tarjeta">
-            <h2>Qué sigue</h2>
-            <p className="nota">Con estos datos armamos tu ficha para el Serviu.</p>
-            <button type="button" className="principal ancho" onClick={onFicha}>Ver mi ficha →</button>
-          </section>
+          {consentido && (
+            <>
+              <button type="button" className="principal ancho" onClick={onFicha}>Ver mi ficha →</button>
+              <details className="tarjeta" open={ancho}>
+                <summary>Qué pide el programa, según lo que declaraste</summary>
+                <Requisitos lista={evaluarRequisitos(fichaVista)} />
+              </details>
+            </>
+          )}
         </div>
       </div>
     </>

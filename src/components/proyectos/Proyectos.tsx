@@ -16,6 +16,10 @@ const TITULOS: Record<Criterio, string> = { horas: 'Según tiempo de viaje estim
 
 export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, onComparar }: Props) {
   const completa = faltantesMinimos(ficha).length === 0
+  // En el teléfono se muestran pocos proyectos para no hacer una página interminable.
+  const [verTodos, setVerTodos] = useState(false)
+  const movil = typeof matchMedia === 'function' && matchMedia('(max-width: 40rem)').matches
+  const limite = movil && !verTodos ? 8 : Infinity
   const [criterio, setCriterio] = useState<Criterio | null>(completa ? 'horas' : null)
   const [comuna, setComuna] = useState('')
   const [entornoHoy, setEntornoHoy] = useState<Entorno | null>(null)
@@ -65,8 +69,9 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
             <select value={comuna} onChange={e => setComuna(e.target.value)}><option value="">Todas</option>{comunas.map(c => <option key={c}>{c}</option>)}</select>
           </label>
           <ul className="lista">
-            {ranking ? ranking.puestos.map(r => item(r.proyecto, r)) : filtrarPorComuna(datos.proyectos, comuna).map(p => item(p))}
+            {ranking ? ranking.puestos.slice(0, limite).map(r => item(r.proyecto, r)) : filtrarPorComuna(datos.proyectos, comuna).slice(0, limite).map(p => item(p))}
           </ul>
+          {limite !== Infinity && <button type="button" onClick={() => setVerTodos(true)}>Ver más proyectos</button>}
           {ranking && ranking.sinDato.length > 0 && (
             <details>
               <summary>Sin dato para ordenar ({ranking.sinDato.length})</summary>
@@ -77,9 +82,11 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
         </div>
         <div className="angosta">
           <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} />
-          <p role="status">{seleccion.length} de {MAXIMO_PROYECTOS} elegidos.</p>
-          <button type="button" className="principal ancho" disabled={seleccion.length === 0} onClick={onComparar}>Comparar</button>
         </div>
+      </div>
+      <div className="barra-comparar">
+        <p role="status">{seleccion.length} de {MAXIMO_PROYECTOS} elegidos.</p>
+        <button type="button" className="principal" disabled={seleccion.length === 0} onClick={onComparar}>Comparar</button>
       </div>
     </>
   )

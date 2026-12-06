@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { PASOS_FLUJO, type Paso } from '../../../lib/estado'
 
 
@@ -20,15 +21,33 @@ export function Logo() {
 }
 
 export default function Cabecera({ paso, onPaso }: { paso: Paso; onPaso: (p: Paso) => void }) {
+  const [abierto, setAbierto] = useState(false)
+  const n = PASOS_FLUJO.findIndex(([id]) => id === paso)
+  const ir = (p: Paso) => { setAbierto(false); onPaso(p) }
   return (
     <header className="cabecera">
       <div>
-        <button type="button" onClick={() => onPaso('modo')} aria-label="Inicio" style={{ border: 0, padding: 0 }}><Logo /></button>
-        <nav className="pasos" aria-label="Pasos">
-          {PASOS_FLUJO.map(([id, nombre]) => (
-            <button key={id} type="button" aria-current={paso === id ? 'step' : undefined} onClick={() => onPaso(id)}>{nombre}</button>
-          ))}
-        </nav>
+        <button type="button" onClick={() => ir('modo')} aria-label="Inicio" style={{ border: 0, padding: 0 }}><Logo /></button>
+        {paso !== 'modo' && (
+          <>
+            {/* Escritorio: todos los pasos. Teléfono: solo el actual, con un menú. */}
+            <nav className="pasos" aria-label="Pasos">
+              {PASOS_FLUJO.map(([id, nombre]) => (
+                <button key={id} type="button" aria-current={paso === id ? 'step' : undefined} onClick={() => ir(id)}>{nombre}</button>
+              ))}
+            </nav>
+            <div className="menu-paso">
+              <button type="button" aria-expanded={abierto} onClick={() => setAbierto(a => !a)}>
+                Paso {n + 1} de {PASOS_FLUJO.length} · {PASOS_FLUJO[n]?.[1]} <span aria-hidden="true">{abierto ? '▴' : '▾'}</span>
+              </button>
+              {abierto && (
+                <ul>{PASOS_FLUJO.map(([id, nombre]) => (
+                  <li key={id}><button type="button" aria-current={paso === id ? 'step' : undefined} onClick={() => ir(id)}>{nombre}</button></li>
+                ))}</ul>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </header>
   )
