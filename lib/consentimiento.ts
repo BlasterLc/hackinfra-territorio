@@ -3,16 +3,16 @@ import { FICHA_VACIA } from './ejemplo'
 import type { Ficha } from './tipos'
 
 // Si el texto cambia, se sube la versión y todos los consentimientos se piden de nuevo.
-export const VERSION_TEXTO = 2
-export type Cual = 'postulacion' | 'qr' | 'voz'
+export const VERSION_TEXTO = 3
+export type Cual = 'postulacion' | 'qr' | 'voz' | 'dictado'
 export type Consentimiento = { v: number } & Record<Cual, string | null>
-export const SIN_CONSENTIMIENTO: Consentimiento = { v: VERSION_TEXTO, postulacion: null, qr: null, voz: null }
+export const SIN_CONSENTIMIENTO: Consentimiento = { v: VERSION_TEXTO, postulacion: null, qr: null, voz: null, dictado: null }
 
 export function cargarConsentimiento(texto: string | null): Consentimiento {
   try {
     const c = JSON.parse(texto ?? 'null') as Partial<Consentimiento> | null
     const fecha = (x: unknown) => (typeof x === 'string' ? x : null)
-    if (c && c.v === VERSION_TEXTO) return { v: VERSION_TEXTO, postulacion: fecha(c.postulacion), qr: fecha(c.qr), voz: fecha(c.voz) }
+    if (c && c.v === VERSION_TEXTO) return { v: VERSION_TEXTO, postulacion: fecha(c.postulacion), qr: fecha(c.qr), voz: fecha(c.voz), dictado: fecha(c.dictado) }
   } catch { /* lo guardado no es legible */ }
   return SIN_CONSENTIMIENTO
 }

@@ -39,13 +39,13 @@ const { hoy, opciones } = comparar(ficha, seleccion, datos, entornoHoy)   // lib
 Instrucciones del agente: español de Chile sin voseo; no pedir RUT, ClaveÚnica, nombres ni
 dirección; no decir «calificas», «hay cupo» ni «te alcanza».
 
-**Los datos de postulación no pasan por el agente** (tramo, ahorro, subsidio, cédula, ClaveÚnica, Minvu Conecta): se completan solo en el formulario. El agente no tiene la herramienta `fijar_postulacion` y su instrucción prohíbe pedirlos. `lib/ficha.ts` aún la implementa, sin uso.
+**Dictado opcional de datos de postulación.** Por defecto no pasan por el agente: el formulario «Tu subsidio» los pide. Si la persona marca, aparte, «Quiero dictar mis datos de postulación…» (consentimiento `dictado`, que además exige haber aceptado el de postulación), el contexto inicial se lo dice al agente y `fijar_postulacion` anota los 10 campos. Sin ese consentimiento la herramienta rechaza la llamada en el cliente aunque el agente la invoque. La herramienta y la regla del guion viven en la cuenta de ElevenLabs, no en el repo.
 
 ## Consentimientos
 
 El agente no graba la voz (`record_voice` false) y ElevenLabs conserva las transcripciones 30 días (`retention_days`); ambos ajustes viven en la cuenta de ElevenLabs, no en el repo.
 
-`lib/consentimiento.ts` y `lib/textos-datos.ts`. Tres consentimientos separados, sin marcar, guardados con fecha en el navegador: datos de postulación (antes de «Para postular»), enlace y QR (antes de generarlo) y voz y chat (antes de empezar). Si cambia un texto, subir `VERSION_TEXTO`. «Tus datos» (pie de toda pantalla) explica qué se guarda y qué sale, y permite retirar cada uno y borrar todo.
+`lib/consentimiento.ts` y `lib/textos-datos.ts`. Cuatro consentimientos separados, sin marcar, guardados con fecha en el navegador: datos de postulación (antes de «Para postular»), enlace y QR (antes de generarlo) voz y chat (antes de empezar) y dictado de datos de postulación (casilla en «Tu subsidio»). Si cambia un texto, subir `VERSION_TEXTO`. «Tus datos» (pie de toda pantalla) explica qué se guarda y qué sale, y permite retirar cada uno y borrar todo.
 
 ## Textos obligatorios en pantalla
 

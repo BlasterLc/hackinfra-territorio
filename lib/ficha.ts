@@ -1,3 +1,4 @@
+import { NOMBRE_SUBSIDIO } from './pasos'
 // Herramientas que usan voz y chat. Los argumentos vienen de un modelo: se validan todos.
 import { enRM } from './lugares'
 import type { Ficha, Integrante } from './tipos'
@@ -56,7 +57,12 @@ export function aplicarHerramienta(f: Ficha, c: Llamada): Resultado {
   }
 
   if (c.nombre === 'fijar_postulacion') {
-    const p = tomar({ tramoRSH: v => entre(v, 0, 100), ahorroUF: v => entre(v, 0, 100_000), subsidioSinAplicar: v => typeof v === 'boolean' })
+    const bool = (v: unknown) => typeof v === 'boolean'
+    const uf = (v: unknown) => entre(v, 0, 100_000)
+    const p = tomar({
+      tramoRSH: v => entre(v, 0, 100), ahorroUF: uf, ahorroAcreditadoUF: uf, tipoSubsidio: v => typeof v === 'string' && v in NOMBRE_SUBSIDIO,
+      subsidioSinAplicar: bool, duenoVivienda: bool, subsidioAntes: bool, cedulaVigente: bool, claveUnica: bool, minvuConecta: bool,
+    })
     return p && Object.keys(p).length ? si({ ...f, postulacion: { ...f.postulacion, ...p } }, 'Dato anotado.') : no('El dato no es válido.')
   }
 

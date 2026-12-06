@@ -20,6 +20,8 @@ test.each([
   ['fijar_lugar', { quien: 'nadie', nombre: 'x', lat: -33.5, lon: -70.6 }],
   ['fijar_gasto', { viviendaActual: -1 }],
   ['fijar_postulacion', { tramoRSH: 120 }],
+  ['fijar_postulacion', { tipoSubsidio: 'inventado' }],
+  ['fijar_postulacion', { cedulaVigente: 'si' }],
   ['borrar_todo', {}],
 ] as const)('%s con %j se rechaza sin tocar la ficha', (n, args) => {
   const r = usar(n as Llamada['nombre'], args)

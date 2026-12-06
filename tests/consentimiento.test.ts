@@ -11,7 +11,7 @@ const conDatos: Ficha = { ...FICHA_VACIA, postulacion: { ...FICHA_VACIA.postulac
 
 test('cada consentimiento se acepta y se retira por separado, con fecha', () => {
   const c = aceptar(SIN_CONSENTIMIENTO, 'qr', ahora)
-  expect(c).toEqual({ v: VERSION_TEXTO, postulacion: null, qr: '2026-12-06T10:00:00.000Z', voz: null })
+  expect(c).toEqual({ v: VERSION_TEXTO, postulacion: null, qr: '2026-12-06T10:00:00.000Z', voz: null, dictado: null })
   expect(retirar(c, 'qr').qr).toBeNull()
 })
 
@@ -28,15 +28,30 @@ test('sin consentimiento de postulación, los datos guardados no se usan', () =>
   expect(conConsentimiento(conDatos, aceptar(SIN_CONSENTIMIENTO, 'postulacion', ahora))).toBe(conDatos)
 })
 
-test('el agente ya no puede anotar datos de postulación', async () => {
+test('el agente solo anota datos de postulación si la persona aceptó dictarlos', async () => {
   let ficha: Ficha = FICHA_VACIA
-  const t = crearHerramientas(() => ficha, f => { ficha = f }, async () => [], () => {})
-  expect(Object.keys(t)).not.toContain('fijar_postulacion')
-  expect(Object.keys(t).sort()).toEqual(['agregar_integrante', 'buscar_lugar', 'fijar_gasto', 'fijar_lugar'])
+  let dictado = false
+  const t = crearHerramientas(() => ficha, f => { ficha = f }, async () => [], () => {}, () => dictado)
+  expect(await t.fijar_postulacion({ tramoRSH: 60 })).toContain('no aceptó')
+  expect(ficha).toBe(FICHA_VACIA)
+  dictado = true
+  await t.fijar_postulacion({ tramoRSH: 60, cedulaVigente: true, tipoSubsidio: 'ds49-individual' })
+  expect(ficha.postulacion).toMatchObject({ tramoRSH: 60, cedulaVigente: true, tipoSubsidio: 'ds49-individual' })
+})
+
+test('el dictado es un consentimiento aparte, con su texto sobre ElevenLabs y los 30 días', () => {
+  expect(aceptar(SIN_CONSENTIMIENTO, 'dictado', ahora).dictado).not.toBeNull()
+  const t = CONSENTIMIENTOS.dictado
+  expect(t.resumen.join(' ')).toContain('ElevenLabs')
+  expect([...t.resumen, ...t.detalle].join(' ')).toContain('30 días')
+  expect(t.casilla).toMatch(/dictar/)
+  const salen = TUS_DATOS.find(s => s.titulo === 'Qué sale de tu equipo')!.puntos.join(' ')
+  expect(salen).toMatch(/salvo que aceptes dictarlos/)
 })
 
 test('los textos dicen a dónde va cada cosa, sin prometer de más', () => {
   expect(CONSENTIMIENTOS.voz.resumen.join(' ')).toContain('ElevenLabs')
+  expect(CONSENTIMIENTOS.voz.resumen.join(' ')).not.toMatch(/solo en el formulario/)
   expect(CONSENTIMIENTOS.qr.resumen.join(' ')).toMatch(/No llevan montos, ubicaciones ni horarios/)
   expect(CONSENTIMIENTOS.qr.resumen.join(' ')).toContain('Quien lo escanee verá este resumen')
   const salen = TUS_DATOS.find(s => s.titulo === 'Qué sale de tu equipo')!.puntos.join(' ')

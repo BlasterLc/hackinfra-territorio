@@ -9,11 +9,13 @@ import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
 import Mapa from '../mapa/Mapa'
 
-type Props = PropsEntrada & { modo: 'voz' | 'chat'; onFormulario: () => void; consentido: boolean; onConsentir: () => void }
+type Props = PropsEntrada & { dictado: boolean; modo: 'voz' | 'chat'; onFormulario: () => void; consentido: boolean; onConsentir: () => void }
 
-function Panel({ modo, ficha, onCambio, onConfirmar, onFormulario, consentido, onConsentir }: Props) {
+function Panel({ dictado, modo, ficha, onCambio, onConfirmar, onFormulario, consentido, onConsentir }: Props) {
   const actual = useRef(ficha)
   actual.current = ficha
+  const dictadoRef = useRef(dictado)
+  dictadoRef.current = dictado
   const [mensajes, setMensajes] = useState<Mensaje[]>([])
   const [candidatos, setCandidatos] = useState<Candidato[]>([])
   const [aviso, setAviso] = useState('')
@@ -22,7 +24,7 @@ function Panel({ modo, ficha, onCambio, onConfirmar, onFormulario, consentido, o
   const fin = useRef<HTMLDivElement>(null)
 
   const [herramientas] = useState(() => crearHerramientas(() => actual.current,
-    f => { actual.current = f; onCambio(f) }, t => buscarLugaresApi(t), setCandidatos))
+    f => { actual.current = f; onCambio(f) }, t => buscarLugaresApi(t), setCandidatos, () => dictadoRef.current))
 
   const c = useConversation({
     clientTools: herramientas,
@@ -37,7 +39,7 @@ function Panel({ modo, ficha, onCambio, onConfirmar, onFormulario, consentido, o
   useEffect(() => () => { endSession() }, [])
   useEffect(() => {
     if (!conectado) return
-    const x = contextoFicha(actual.current)
+    const x = contextoFicha(actual.current, dictadoRef.current)
     if (x) sendContextualUpdate(x)
   }, [conectado])
   useEffect(() => { fin.current?.scrollIntoView({ block: 'nearest' }) }, [mensajes])

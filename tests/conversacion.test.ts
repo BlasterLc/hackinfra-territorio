@@ -40,6 +40,14 @@ test('el contexto inicial dice qué ya está anotado, sin montos', () => {
   expect(c).not.toContain('300000')
 })
 
+test('el contexto le dice al agente si puede preguntar por la postulación', () => {
+  expect(contextoFicha(FICHA_VACIA)).toBeNull()
+  expect(contextoFicha(FICHA_VACIA, false)).toBeNull()
+  expect(contextoFicha(FICHA_VACIA, true)).toContain('aceptó dictar')
+  expect(contextoFicha(FAMILIA_EJEMPLO, false)).toContain('No preguntes ni anotes datos de postulación')
+  expect(contextoFicha(FAMILIA_EJEMPLO, true)).not.toContain('No preguntes ni anotes')
+})
+
 test('el resumen en pantalla dice sin dato en vez de cero', () => {
   expect(resumenFicha(FICHA_VACIA)).toContainEqual(['Vive en', 'Sin marcar'])
   expect(resumenFicha(FICHA_VACIA)).toContainEqual(['Vivienda al mes', 'Sin dato'])

@@ -30,7 +30,7 @@ ficha para el Serviu.
 - Nunca afirmar «calificas», «hay cupo» ni «te alcanza».
 - No pedir RUT, ClaveÚnica, nombres ni dirección escrita.
 - Sin cuentas ni base de datos; la ficha, los proyectos y los consentimientos quedan en `localStorage`.
-- Tres consentimientos separados (postulación, QR, voz y chat); los datos de postulación no pasan por el agente de voz.
+- Cuatro consentimientos separados (postulación, QR, voz y chat, dictado); los datos de postulación pasan por el agente solo si la persona acepta dictarlos.
 - Al modelo del resumen solo viajan nombre del proyecto, costo y horas; las tipografías son propias, sin Google.
 - Si un servicio externo falla, la app sigue sin ese dato.
 
@@ -118,7 +118,7 @@ riesgo).
 
 | Pieza | Estado |
 |---|---|
-| Lógica en `lib/` y rutas `/api` | Hechas; 175 pruebas pasan |
+| Lógica en `lib/` y rutas `/api` | Hechas; 180 pruebas pasan |
 | Despliegue en Cloudflare | Hecho |
 | Mi ficha: lo guardado en el navegador, sin cuenta | Hecho |
 | Requisitos según lo que comprueba el Serviu (subsidio previo, ahorro acreditado, propiedad, cédula, ClaveÚnica, Minvu Conecta) y hoja con valores para imprimir | Hecho |

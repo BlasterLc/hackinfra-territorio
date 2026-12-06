@@ -1,7 +1,7 @@
 import type { Consentimiento, Cual } from '../../../lib/consentimiento'
 import { TUS_DATOS } from '../../../lib/textos-datos'
 
-const NOMBRES: Record<Cual, string> = { postulacion: 'Datos de postulación en este dispositivo', qr: 'Enlace y código QR para el Serviu', voz: 'Voz y chat con ElevenLabs' }
+const NOMBRES: Record<Cual, string> = { postulacion: 'Datos de postulación en este dispositivo', qr: 'Enlace y código QR para el Serviu', voz: 'Voz y chat con ElevenLabs', dictado: 'Dictar datos de postulación por voz o chat' }
 
 export default function TusDatos({ consentimiento, onRetirar, onBorrar }: { consentimiento: Consentimiento; onRetirar: (c: Cual) => void; onBorrar: () => void }) {
   const dados = (Object.keys(NOMBRES) as Cual[]).filter(c => consentimiento[c])

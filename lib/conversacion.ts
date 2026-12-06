@@ -11,10 +11,10 @@ export const agregarMensaje = (lista: Mensaje[], m: Mensaje): Mensaje[] => {
   return ultimo && ultimo.de === m.de && ultimo.texto === m.texto ? lista : [...lista, m]
 }
 
-// Los datos de postulación no están aquí a propósito: se completan solo en el formulario y no pasan por el agente.
+// Los datos de postulación solo se anotan si la persona aceptó dictarlos (consentimiento aparte); si no, la herramienta los rechaza.
 // La ficha se lee y escribe por funciones: el agente puede llamar varias herramientas antes de que la pantalla se redibuje.
 export function crearHerramientas(leer: () => Ficha, escribir: (f: Ficha) => void,
-  buscar: (texto: string) => Promise<Candidato[]>, mostrar: (c: Candidato[]) => void) {
+  buscar: (texto: string) => Promise<Candidato[]>, mostrar: (c: Candidato[]) => void, dictado: () => boolean = () => false) {
   const aplicar = (nombre: Llamada['nombre']) => (args: Record<string, unknown>) => {
     const r = aplicarHerramienta(leer(), { nombre, args })
     if (r.ok) escribir(r.ficha)
@@ -30,13 +30,18 @@ export function crearHerramientas(leer: () => Ficha, escribir: (f: Ficha) => voi
     agregar_integrante: aplicar('agregar_integrante'),
     fijar_lugar: (args: Record<string, unknown>) => { const m = aplicar('fijar_lugar')(args); mostrar([]); return m },
     fijar_gasto: aplicar('fijar_gasto'),
+    fijar_postulacion: (args: Record<string, unknown>) =>
+      dictado() ? aplicar('fijar_postulacion')(args) : 'La persona no aceptó dictar datos de postulación: no los pidas ni los anotes; se completan en el formulario.',
   }
 }
 
-export function contextoFicha(f: Ficha): string | null {
-  if (!f.hogar && !f.integrantes.length) return null
+export function contextoFicha(f: Ficha, dictado = false): string | null {
+  const postulacion = dictado
+    ? 'La persona aceptó dictar sus datos de postulación: después de lo de su vida, pregúntalos uno a uno y anótalos con fijar_postulacion.'
+    : 'No preguntes ni anotes datos de postulación.'
+  if (!f.hogar && !f.integrantes.length) return dictado ? postulacion : null
   const quienes = f.integrantes.map(i => `${i.id} (${i.rol}, ${i.destino ? 'destino marcado' : 'falta destino'})`).join(', ')
-  return `Ya anotado en pantalla, no lo preguntes de nuevo. ${f.hogar ? 'Casa marcada.' : 'Falta la casa.'} Integrantes: ${quienes || 'ninguno'}.`
+  return `Ya anotado en pantalla, no lo preguntes de nuevo. ${f.hogar ? 'Casa marcada.' : 'Falta la casa.'} Integrantes: ${quienes || 'ninguno'}. ${postulacion}`
 }
 
 export function resumenFicha(f: Ficha): [string, string][] {
