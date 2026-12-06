@@ -1,8 +1,8 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import worker from '../worker/index'
-import { conCache, permitido, redondear } from '../worker/proteccion'
+import { conCache, permitido, redondear, vaciarMemoria } from '../worker/proteccion'
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => { vi.unstubAllGlobals(); vaciarMemoria() })
 
 const caja = () => {
   const m = new Map<string, Response>()
@@ -59,10 +59,22 @@ test('una respuesta degradada no se guarda', async () => {
   expect(producir).toHaveBeenCalledTimes(2)
 })
 
-test('sin caché disponible se consulta siempre', async () => {
+test('sin la Cache API (workers.dev) la memoria de la instancia evita repetir', async () => {
   const producir = vi.fn(async () => 7)
   expect(await conCache('c/1', producir, () => true)).toBe(7)
+  expect(await conCache('c/1', producir, () => true)).toBe(7)
   expect(producir).toHaveBeenCalledTimes(1)
+})
+
+test('en memoria tampoco se guarda lo degradado ni se pasa de 500 entradas', async () => {
+  const mal = vi.fn(async () => null)
+  await conCache('d/1', mal, v => v !== null)
+  await conCache('d/1', mal, v => v !== null)
+  expect(mal).toHaveBeenCalledTimes(2)
+  const bien = vi.fn(async () => 1)
+  for (let i = 0; i < 501; i++) await conCache(`e/${i}`, bien, () => true)
+  await conCache('e/0', bien, () => true) // la más antigua ya se descartó
+  expect(bien).toHaveBeenCalledTimes(502)
 })
 
 test('las coordenadas se redondean a 4 decimales', () => {
