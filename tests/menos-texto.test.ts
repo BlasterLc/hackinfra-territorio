@@ -6,18 +6,23 @@ const leer = (p: string) => readFileSync(p, 'utf8')
 const fila = (id: string, nombre: string, texto: string | null, mejora = true, puesto: number | null = 1) =>
   ({ proyecto: { id, nombre, comuna: 'X' } as never, puesto, detalle: '', cambio: texto ? { texto, mejora } : null })
 
-test('Comparar muestra primero el resultado y deja el barrio, la ruta, la tabla y las fuentes plegados', () => {
+test('Comparar muestra el resultado y el mapa del barrio a la vista; pliega la ruta, la tabla y las fuentes', () => {
   const c = leer('src/components/comparar/Comparar.tsx')
   const iResultado = c.indexOf('<LineaDia')
-  const iBarrio = c.indexOf('Ver el barrio')
+  const iMapa = c.indexOf('<VistaBarrio')
   const iTabla = c.indexOf('Lado a lado')
   expect(iResultado).toBeGreaterThan(-1)
-  expect(iBarrio).toBeGreaterThan(iResultado)
-  expect(iTabla).toBeGreaterThan(iBarrio)
+  expect(iMapa).toBeGreaterThan(iResultado)
+  expect(iTabla).toBeGreaterThan(iMapa)
+  // El mapa no va dentro de un bloque plegado: ahí queda con tamaño cero y escondido.
+  const plegado = c.slice(c.indexOf('<details'))
+  expect(plegado).not.toContain('<VistaBarrio')
+  // En escritorio el mapa va junto al resultado, en la misma fila de dos columnas.
+  expect(c.slice(iResultado - 400, iMapa)).toContain('className="columnas"')
+  expect(c.slice(iResultado, iMapa)).not.toContain('En simple')
+  expect(c).not.toContain('Ver el barrio')
   expect(c).toMatch(/<details[^>]*className="tarjeta detalle"/)
   expect(c).toContain('Ver cómo llegaría, la tabla y las fuentes')
-  // El mapa solo se monta con el detalle abierto: un mapa dentro de un bloque cerrado queda con tamaño cero.
-  expect(c).toMatch(/verBarrio && <VistaBarrio/)
 })
 
 test('mejorOpcion nombra el proyecto que más baja el tiempo, sin decir que conviene', () => {

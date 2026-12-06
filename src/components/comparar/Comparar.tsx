@@ -28,7 +28,6 @@ const recorridos = (r: string[] | null | undefined) => (r === undefined ? 'Consu
 
 export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, onProyectos, onSiguiente }: Props) {
   const [activo, setActivo] = useState(seleccion[0])
-  const [verBarrio, setVerBarrio] = useState(false)
   const [entornoHoy, setEntornoHoy] = useState<Entorno | null>(null)
   useEffect(() => {
     let vivo = true
@@ -71,15 +70,26 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         <button type="button" onClick={onProyectos}>Cambiar proyectos</button>
       </div>
 
-      <section className="titular">
-        <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
-        <h2><span>{t.destacado}</span> {t.resto}</h2>
-        <p>{t.detalle}</p>
-      </section>
-      <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />
-      {ficha.integrantes.some(i => i.rol === 'estudio' && i.puedeCambiarColegio) && o.proyecto.entorno.colegioCercano && (
-        <p className="nota">Allá se supone que quien puede cambiar de colegio va a {o.proyecto.entorno.colegioCercano.nombre}. No sabemos si tiene matrícula.</p>
-      )}
+      <div className="columnas">
+        <div>
+          <section className="titular">
+            <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
+            <h2><span>{t.destacado}</span> {t.resto}</h2>
+            <p>{t.detalle}</p>
+          </section>
+          <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} />
+          {ficha.integrantes.some(i => i.rol === 'estudio' && i.puedeCambiarColegio) && o.proyecto.entorno.colegioCercano && (
+            <p className="nota">Allá se supone que quien puede cambiar de colegio va a {o.proyecto.entorno.colegioCercano.nombre}. No sabemos si tiene matrícula.</p>
+          )}
+        </div>
+        <div className="ancha">
+          <VistaBarrio proyecto={o.proyecto} datos={datos} />
+          <div className="cifras">
+            {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
+          </div>
+        </div>
+      </div>
+
       <section className="tarjeta">
         <h2>En simple</h2>
         <p aria-live="polite">{resumenes[clave] ?? o.plantilla}</p>
@@ -89,14 +99,6 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
         </label>
         {faltaTodo.length > 0 && <p className="nota">Sin dato todavía: {faltaTodo.join('; ')}.</p>}
       </section>
-
-      <details className="tarjeta detalle" onToggle={e => setVerBarrio(e.currentTarget.open)}>
-        <summary>Ver el barrio y el entorno</summary>
-        {verBarrio && <VistaBarrio proyecto={o.proyecto} datos={datos} />}
-        <div className="cifras">
-          {cifras.map(([titulo, valor]) => <div key={titulo} className="cifra"><span>{titulo}</span><strong>{valor(o.escenario)}</strong><span>Hoy: {valor(hoy)}</span></div>)}
-        </div>
-      </details>
 
       <details className="tarjeta detalle">
         <summary>Ver cómo llegaría, la tabla y las fuentes</summary>
