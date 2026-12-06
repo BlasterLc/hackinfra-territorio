@@ -63,6 +63,14 @@ Detalle en la carpeta de falencias (PR #2): Minvu Conecta orienta el programa pe
 el buscador de BancoEstado y Casaverso parten de proyectos y crédito; ninguno muestra el entorno
 ni el costo de vivir ahí, y ninguno cita fuentes.
 
+## Sponsors y herramientas (solo lo verificado en el código)
+
+- **Croma:** paraderos, estaciones y recorridos de Red Movilidad, y búsqueda de lugares.
+- **ElevenLabs:** agente de voz y chat con herramientas que llenan la ficha; los datos de postulación solo con consentimiento.
+- **Velum Labs:** redacta el resumen «En simple»; se descarta si inventa cifras o usa «calificas», «hay cupo» o «te alcanza».
+- Mapa abierto: MapLibre GL, OpenFreeMap y OpenStreetMap.
+- **No decir** que usamos Firecrawl, Mistral ni Wispr Flow: no están en el producto.
+
 ## Rúbrica
 
 | Criterio | Peso | Qué mostrar |

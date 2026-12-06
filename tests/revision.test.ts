@@ -29,7 +29,7 @@ test('los requisitos se explican en lenguaje cotidiano: la cita legal queda en l
 test('la portada solo pide la lista de proyectos para contar, no todos los datos', async () => {
   const pedidos: string[] = []
   const f = (async (u: string) => { pedidos.push(u); return Response.json([{ viviendas: 100 }, { viviendas: 50 }]) }) as unknown as typeof fetch
-  expect(await contarProyectos(f)).toEqual({ proyectos: 2, viviendas: 150 })
+  expect(await contarProyectos(f)).toEqual({ proyectos: 2, viviendas: 150, ds49: 0 })
   expect(pedidos).toEqual(['/data/proyectos.json'])
   expect(await contarProyectos((async () => new Response('', { status: 500 })) as unknown as typeof fetch)).toBeNull()
 })

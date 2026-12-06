@@ -44,3 +44,9 @@ test('Tu ficha pliega los avisos informativos y acorta la nota de la hoja', () =
   expect(q).toContain('Declarado por ti, sin verificar. El código QR no lleva estos valores.')
   expect(q).not.toContain('Esta hoja se imprime con los valores')
 })
+
+test('mejorOpcion no nombra un proyecto DS49 como el que más baja el tiempo', () => {
+  const comite = { ...fila('c', 'Comité Sur', '300 h menos al año'), proyecto: { id: 'c', nombre: 'Comité Sur', programa: 'DS49' } as never }
+  expect(mejorOpcion([comite, fila('a', 'Alto Sur', '120 h menos al año')])).toContain('Alto Sur')
+  expect(mejorOpcion([comite])).toBeNull()
+})

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { entornoDe } from '../../../lib/cliente'
-import { notaTiempos } from '../../../lib/formato'
+import { etiquetaPrograma, notaTiempos } from '../../../lib/formato'
 import type { Datos } from '../../../lib/comparar'
 import { escenario } from '../../../lib/calculos'
 import { MAXIMO_PROYECTOS, filtrarPorComuna } from '../../../lib/estado'
@@ -36,7 +36,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
   const puntos = useMemo(() => datos.proyectos.map(p => {
     const r = filas.get(p.id)
     return { id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}`, tono: tonoDe(r?.cambio), accion: seleccion.includes(p.id) ? 'Quitar de mi comparación' : 'Elegir este proyecto',
-      detalle: [`${p.viviendas} viviendas · ${p.estadoObra}`, r?.cambio?.texto].filter(Boolean).join(' · ') }
+      detalle: [etiquetaPrograma(p), `${p.viviendas} viviendas · ${p.estadoObra}`, r?.cambio?.texto].filter(Boolean).join(' · ') }
   }), [datos, ranking, seleccion])
   const comunas = [...new Set(datos.proyectos.map(p => p.comuna))].sort((a, b) => a.localeCompare(b, 'es'))
   const lleno = seleccion.length >= MAXIMO_PROYECTOS
@@ -50,7 +50,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
           {r?.puesto && <b className="puesto">{r.puesto}</b>}
           <span>
             <strong>{p.nombre}</strong>
-            <small>{p.comuna} · {p.viviendas} viviendas · {p.estadoObra} ({p.anio}){r ? ` · ${r.detalle}` : ` · ${p.tipoVivienda}`}</small>
+            <small>{etiquetaPrograma(p) ? `${etiquetaPrograma(p)} · ` : ''}{p.comuna} · {p.viviendas} viviendas · {p.estadoObra} ({p.anio}){r ? ` · ${r.detalle}` : ` · ${p.tipoVivienda}`}</small>
           </span>
           {r?.cambio && <span className={`chip ${r.cambio.mejora ? 'cumple' : 'no_cumple'}`}>{r.cambio.texto}</span>}
         </label>
@@ -60,7 +60,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
 
   return (
     <>
-      <div><h1>{completa ? 'Proyectos para tu familia' : 'Proyectos DS19'}</h1><p className="nota">Elige hasta {MAXIMO_PROYECTOS}. Fuente: Minvu. Confirma disponibilidad con la inmobiliaria o el Serviu.</p></div>
+      <div><h1>{completa ? 'Proyectos para tu familia' : 'Proyectos DS19 y DS49'}</h1><p className="nota">Elige hasta {MAXIMO_PROYECTOS}. Fuente: Minvu. Los DS49 son proyectos de comités ya conformados: no son oferta abierta. Confirma disponibilidad con la inmobiliaria o el Serviu.</p></div>
       {completa ? (
         <div className="fila" role="group" aria-label="Orden de la lista">
           {(['horas', 'costo'] as const).map(c => <button key={c} type="button" aria-pressed={criterio === c} onClick={() => setCriterio(c)}>{TITULOS[c]}</button>)}

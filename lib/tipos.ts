@@ -23,7 +23,7 @@ export type Entorno = {
   riesgo: string[] | null
   fueraDeRed?: boolean }      // true = consultado y sin paradero Red a 800 m: transporte «sin dato»               // [] = sin zona marcada; null = sin dato
 export type Proyecto = { id: string; nombre: string; comuna: string; punto: Punto; anio: number
-  estadoObra: string; viviendas: number; tipoVivienda: string; entorno: Entorno }
+  estadoObra: string; viviendas: number; tipoVivienda: string; programa?: 'DS49'; entorno: Entorno }  // sin programa = DS19
 export type Precios = { bencinaClpL: number | null; tarifaClp: number | null; tarifaEstudianteClp?: number | null; fecha: string; fuentes: string[] }
 export type Trayecto = { km: number; minutos: number; modo: 'pie' | 'auto' | 'transporte' }
 export type Evento = { hora: string; texto: string; integranteId: string; tramos?: string[] }  // tramos: recorridos de la red
