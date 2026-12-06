@@ -3,7 +3,7 @@ import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
 import { barrasResultado } from '../../../lib/barras'
 import { lineaDelDia } from '../../../lib/dia'
-import { metros, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
+import { etiquetaPrograma, metros, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
 import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
@@ -76,7 +76,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
       <div className="columnas">
         <div>
           <section className="titular">
-            <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}</small>
+            <small>Si tu familia viviera en {o.proyecto.nombre}, {o.proyecto.comuna}{etiquetaPrograma(o.proyecto) ? ` (${etiquetaPrograma(o.proyecto)}: no es oferta abierta)` : ''}</small>
             <div className="barras-resultado" role="img" aria-label={`Horas al mes viajando. ${barras.map(b => `${b.etiqueta}: ${b.valor}`).join('. ')}.`}>
               {barras.map(b => (
                 <div key={b.etiqueta} className={`barra ${b.tono}`} aria-hidden="true">

@@ -1,4 +1,4 @@
-// Textos de la lista ordenada. El puesto se fija sobre los 82; el filtro de comuna no lo cambia.
+// Textos de la lista ordenada. El puesto se fija sobre todos los proyectos; el filtro de comuna no lo cambia.
 import { pesos } from './formato'
 import type { Criterio, Puesto } from './orden'
 import type { Escenario, Proyecto } from './tipos'
@@ -31,7 +31,7 @@ export function filasRanking(orden: { puestos: Puesto[]; sinDato: Puesto[] }, ho
 
 // Una línea para encabezar la lista cuando se ordena por tiempo: nombra el primero, sin decir que «conviene».
 export function mejorOpcion(puestos: FilaRanking[]): string | null {
-  const primero = puestos[0]
+  const primero = puestos.find(f => f.proyecto.programa !== 'DS49')  // un proyecto de comité no se recomienda como «el que más baja»
   if (!primero?.cambio?.mejora) return null
   return `Según tu ficha, ${primero.proyecto.nombre} es el que más baja el tiempo de viaje: ${primero.cambio.texto} (estimado).`
 }

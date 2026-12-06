@@ -5,7 +5,7 @@ import proyectos from '../public/data/proyectos.json'
 import salud from '../public/data/salud.json'
 
 test('proyectos DS19 completos, únicos y dentro de la RM', () => {
-  expect(proyectos.length).toBeGreaterThanOrEqual(80)
+  expect(proyectos.length).toBeGreaterThanOrEqual(180)
   const ids = proyectos.map(p => p.id)
   expect(new Set(ids).size).toBe(ids.length)
   expect(ids).toEqual(expect.arrayContaining(['191127', '191199']))

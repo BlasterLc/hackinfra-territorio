@@ -29,7 +29,7 @@ export default function App() {
   const [seleccion, setSeleccion] = useState<string[]>(() => cargarSeleccion(localStorage.getItem('proyectos')))
   const [consentimiento, setConsentimiento] = useState(() => cargarConsentimiento(localStorage.getItem('consentimiento')))
   const [datos, setDatos] = useState<Datos | null>(null)
-  const [conteo, setConteo] = useState<{ proyectos: number; viviendas: number } | null>(null)
+  const [conteo, setConteo] = useState<{ proyectos: number; viviendas: number; ds49: number } | null>(null)
   const [fallo, setFallo] = useState(false)
   const esServiu = location.pathname === '/serviu'
 

@@ -1,6 +1,6 @@
 import { pesos } from '../../../lib/formato'
 
-type Props = { conteo: { proyectos: number; viviendas: number } | null; onEjemplo: () => void; onEmpezar: () => void }
+type Props = { conteo: { proyectos: number; viviendas: number; ds49: number } | null; onEjemplo: () => void; onEmpezar: () => void }
 
 // Portada corta: un mensaje y un llamado. Cómo contar el día a día se elige más adelante, en «Tu vida hoy».
 export default function Inicio({ conteo, onEjemplo, onEmpezar }: Props) {
@@ -18,7 +18,7 @@ export default function Inicio({ conteo, onEjemplo, onEmpezar }: Props) {
         <li>Tu subsidio</li><li>Tu vida hoy</li><li>Compara proyectos</li><li>Tu ficha</li>
       </ol>
       <p className="nota">
-        {conteo && `${conteo.proyectos} proyectos DS19 en la Región Metropolitana, ${viviendas} viviendas declaradas. `}
+        {conteo && `${conteo.proyectos - conteo.ds49} proyectos DS19 y ${conteo.ds49} de comités DS49 en la Región Metropolitana, ${viviendas} viviendas declaradas. `}
         Datos de Minvu, Minsal, Mineduc y Red Movilidad, con enlace y fecha. No dice si calificas ni si hay cupo, y no pide RUT ni ClaveÚnica.
       </p>
       <figure className="vista-previa" aria-label="Así se ve tu ficha, con una familia de ejemplo">

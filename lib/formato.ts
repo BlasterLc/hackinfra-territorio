@@ -1,5 +1,8 @@
 const miles = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
+// DS49 son proyectos de comités ya conformados: no son oferta abierta, y no se mezclan con los DS19 sin decirlo.
+export const etiquetaPrograma = (p: { programa?: string }): string | null => (p.programa === 'DS49' ? 'DS49 · comité ya conformado' : null)
+
 export const pesos = (n: number | null): string => (n === null ? 'sin dato' : `$${miles(n)}`)
 
 export function metros(n: number | null): string {

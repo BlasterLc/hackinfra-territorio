@@ -44,11 +44,11 @@ test('sin casa marcada todos quedan sin dato', () => {
   expect(r.puestos).toEqual([])
 })
 
-test('la familia de ejemplo ordena los 82 proyectos reales', () => {
+test('la familia de ejemplo ordena todos los proyectos reales', () => {
   const reales = { proyectos: proyectos as unknown as Proyecto[], precios: precios as Precios, salud, colegios }
   const r = ordenarProyectos(FAMILIA_EJEMPLO, reales, null, 'horas')
-  expect(r.puestos.length + r.sinDato.length).toBe(82)
-  expect(r.sinDato).toHaveLength(22)
+  expect(r.puestos.length + r.sinDato.length).toBe(proyectos.length)
+  expect(r.sinDato.filter(x => x.proyecto.programa !== 'DS49')).toHaveLength(22)  // los DS19 sin dato no cambian al sumar la capa DS49
   const horas = r.puestos.map(x => x.escenario.horasMes!)
   expect(horas).toEqual([...horas].sort((a, b) => a - b))
   expect(r.puestos[0].diferencia).not.toBeNull()
