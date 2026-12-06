@@ -27,7 +27,7 @@ export const CONSENTIMIENTOS: Record<Cual, Consentir> = {
     ],
     casilla: 'Acepto que usen estos datos en mi dispositivo para revisar los requisitos y armar mi ficha.',
     detalle: [
-      'Quién trata tus datos: un prototipo de hackatón, «¿Dónde puedo vivir?».',
+      'Quién trata tus datos: un prototipo de hackatón, «Llave en mano».',
       'Para qué: revisar qué requisitos pide el subsidio según lo que declaras y preparar una ficha que tú decides mostrar.',
       'Qué datos: tramo del Registro Social de Hogares, ahorro, datos del subsidio que tengas, y si alguien del núcleo es dueño de una vivienda, si tienen cédula vigente, ClaveÚnica (nunca la clave) o inscripción en Minvu Conecta.',
       'Dónde quedan: solo en este navegador. Si cambias de dispositivo, no los recuperamos.',

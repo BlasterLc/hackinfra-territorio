@@ -11,5 +11,5 @@ test('el favicon existe, está enlazado y cambia de color en pestañas oscuras',
 test('la cabecera usa la marca del arco y conserva el nombre', () => {
   const c = readFileSync('src/components/comun/Cabecera.tsx', 'utf8')
   expect(c).toContain('M8 58V30a16 16 0 0 1 32 0V58Z')
-  expect(c).toContain('¿Dónde puedo vivir?')
+  expect(c).toContain('Llave en mano')
 })

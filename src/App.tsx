@@ -29,7 +29,7 @@ export default function App() {
   const [seleccion, setSeleccion] = useState<string[]>(() => cargarSeleccion(localStorage.getItem('proyectos')))
   const [consentimiento, setConsentimiento] = useState(() => cargarConsentimiento(localStorage.getItem('consentimiento')))
   const [datos, setDatos] = useState<Datos | null>(null)
-  const [conteo, setConteo] = useState<{ proyectos: number; viviendas: number; ds49: number } | null>(null)
+  const [conteo, setConteo] = useState<{ proyectos: number; viviendas: number; ds49: number; comunas: number } | null>(null)
   const [fallo, setFallo] = useState(false)
   const esServiu = location.pathname === '/serviu'
 
@@ -44,7 +44,7 @@ export default function App() {
   const primera = useRef(true)
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = `${PASOS_FLUJO.find(([id]) => id === paso)?.[1] ?? 'Inicio'} · ¿Dónde puedo vivir?`
+    document.title = `${PASOS_FLUJO.find(([id]) => id === paso)?.[1] ?? 'Inicio'} · Llave en mano`
     // El botón pulsado desaparece al cambiar de paso: el foco pasa al título para que se anuncie la pantalla nueva.
     if (primera.current) { primera.current = false; return }
     const h1 = document.querySelector<HTMLElement>('main h1')
