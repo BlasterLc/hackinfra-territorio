@@ -7,8 +7,8 @@ desde 2023, consultados el 5-dic-2026. Detalle en [ds19-rm-desde-2023.csv](ds19-
 
 | Cifra | Valor | Tipo |
 |---|---|---|
-| Proyectos DS19 en la RM declarados desde 2023 | 82 (76 si los 6 pares de filas idénticas son duplicados) | Dato (por verificar con script) |
-| Viviendas en esos proyectos | 18.320 (16.768 sin posibles duplicados) | Dato (por verificar) |
+| Proyectos DS19 en la RM declarados desde 2023 | 82 | Dato (verificado con script: sin duplicados) |
+| Viviendas en esos proyectos | 18.320 | Dato (verificado con script) |
 | Viviendas en proyectos **sin inicio de obras** | 10.196 (55,7%) | Cálculo |
 | Comunas de la RM **sin ningún proyecto DS19** declarado desde 2023 | **27 de 52** | Cálculo |
 | Viviendas concentradas en 5 comunas (Cerrillos, San Bernardo, Buin, Melipilla, Quilicura) | 47,2% | Cálculo |
