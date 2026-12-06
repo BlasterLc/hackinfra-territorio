@@ -33,7 +33,8 @@ export function valoresDeclarados(f: Ficha): [string, string][] {
     ['Ahorro actual', uf(p.ahorroUF)],
     ['Subsidio previo', p.tipoSubsidio ? NOMBRE_SUBSIDIO[p.tipoSubsidio] : 'Sin dato'],
     ['Subsidio sin aplicar', sn(p.subsidioSinAplicar)],
-    ['Ahorro al obtener el subsidio', uf(p.ahorroAcreditadoUF)],
+    // Sin subsidio previo sin aplicar, este dato no existe: «No aplica», no «Sin dato».
+    ['Ahorro al obtener el subsidio', p.ahorroAcreditadoUF == null && (p.subsidioSinAplicar === false || p.tipoSubsidio === 'ninguno') ? 'No aplica' : uf(p.ahorroAcreditadoUF)],
     ['Dueño de una vivienda', sn(p.duenoVivienda)],
     ['Usó antes un subsidio', sn(p.subsidioAntes)],
     ['Cédula vigente', sn(p.cedulaVigente)],

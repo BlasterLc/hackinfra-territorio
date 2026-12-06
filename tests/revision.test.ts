@@ -1,0 +1,97 @@
+import { readFileSync } from 'node:fs'
+import { expect, test } from 'vitest'
+import { SIN_CONSENTIMIENTO, conConsentimiento } from '../lib/consentimiento'
+import { contarProyectos } from '../lib/cliente'
+import { FAMILIA_EJEMPLO, FICHA_VACIA } from '../lib/ejemplo'
+import { AVISO_PRIORIDAD, CATALOGO_REQUISITOS, evaluarRequisitos } from '../lib/requisitos'
+
+const leer = (p: string) => readFileSync(p, 'utf8')
+
+test('la familia de ejemplo trae sus datos de postulación ficticios y no hay requisitos con dato faltante', () => {
+  const estados = evaluarRequisitos(FAMILIA_EJEMPLO).map(r => r.estado)
+  expect(estados).not.toContain('falta_dato')
+  expect(estados).toContain('cumple')
+  expect(FAMILIA_EJEMPLO.postulacion.tramoRSH).not.toBeNull()
+})
+
+test('los datos del ejemplo se ven sin consentimiento, los de una familia real no', () => {
+  expect(conConsentimiento(FAMILIA_EJEMPLO, SIN_CONSENTIMIENTO)).toBe(FAMILIA_EJEMPLO)
+  const propia = { ...FAMILIA_EJEMPLO, hogarNombre: 'Otro lugar', postulacion: { ...FAMILIA_EJEMPLO.postulacion, tramoRSH: 60 } }
+  expect(conConsentimiento(propia, SIN_CONSENTIMIENTO).postulacion).toEqual(FICHA_VACIA.postulacion)
+})
+
+test('los requisitos se explican en lenguaje cotidiano: la cita legal queda en la fuente', () => {
+  for (const r of Object.values(CATALOGO_REQUISITOS)) expect(r.texto).not.toMatch(/Res\. Ex\.|artículo \d|sectores medios sobre/)
+  expect(AVISO_PRIORIDAD.texto).not.toMatch(/Res\. Ex\./)
+  expect(AVISO_PRIORIDAD.fuenteUrl).toContain('diariooficial')
+})
+
+test('la portada solo pide la lista de proyectos para contar, no todos los datos', async () => {
+  const pedidos: string[] = []
+  const f = (async (u: string) => { pedidos.push(u); return Response.json([{ viviendas: 100 }, { viviendas: 50 }]) }) as unknown as typeof fetch
+  expect(await contarProyectos(f)).toEqual({ proyectos: 2, viviendas: 150 })
+  expect(pedidos).toEqual(['/data/proyectos.json'])
+  expect(await contarProyectos((async () => new Response('', { status: 500 })) as unknown as typeof fetch)).toBeNull()
+})
+
+test('el mapa y los datos pesados no se cargan en la portada', () => {
+  const app = leer('src/App.tsx')
+  expect(app).toMatch(/paso !== 'modo'[\s\S]*cargarDatos/)
+  expect(leer('src/components/mapa/MapaLazy.tsx')).toContain("import('./Mapa')")
+  for (const f of ['proyectos/Proyectos', 'formulario/Formulario', 'comparar/VistaBarrio', 'voz/Conversacion']) {
+    expect(leer(`src/components/${f}.tsx`)).toContain("mapa/MapaLazy'")
+  }
+})
+
+test('el consentimiento muestra dos líneas y el resto va en el detalle, y dice por qué el botón está apagado', () => {
+  const t = leer('src/components/datos/Consentir.tsx')
+  expect(t).toContain('resumen.slice(0, 2)')
+  expect(t).toContain('Marca la casilla')
+})
+
+test('«Tu ficha» agrupa los requisitos bajo un resumen y la portada muestra cómo se ve la ficha', () => {
+  expect(leer('src/components/siguiente/Requisitos.tsx')).toMatch(/<details/)
+  expect(leer('src/components/inicio/Inicio.tsx')).toContain('Así se ve tu ficha')
+  expect(leer('src/components/inicio/Inicio.tsx')).not.toContain('Prototipo independiente')
+})
+
+test('teclado: flechas en las opciones, Escape y aria-controls en el menú, foco y título al cambiar de paso', () => {
+  expect(leer('src/components/inicio/Inicio.tsx')).toMatch(/ArrowDown/)
+  expect(leer('src/components/inicio/Inicio.tsx')).toMatch(/tabIndex=\{/)
+  const cab = leer('src/components/comun/Cabecera.tsx')
+  expect(cab).toContain('Escape')
+  expect(cab).toContain('aria-controls')
+  const app = leer('src/App.tsx')
+  expect(app).toContain('document.title')
+  expect(app).toMatch(/\.focus\(/)
+})
+
+test('mapa: marcadores fuera del orden de tabulación, área táctil de 44 px y textos en español', () => {
+  const m = leer('src/components/mapa/Mapa.tsx')
+  expect(m).toContain('tabIndex = -1')
+  expect(m).toContain("'Map.Title': 'Mapa'")
+  expect(m).toContain("'NavigationControl.ZoomIn': 'Acercar'")
+  expect(leer('src/estilos.css')).toMatch(/\.marca::after/)
+})
+
+test('encabezados: Comparar tiene h1 y el pie no salta de nivel', () => {
+  expect(leer('src/components/comparar/Comparar.tsx')).toMatch(/<h1>Comparar/)
+  expect(leer('src/components/datos/TusDatos.tsx')).not.toContain('<h3>')
+})
+
+test('contraste: bordes de campos y barras por encima de 3:1 y enlaces con área táctil', () => {
+  const css = leer('src/estilos.css')
+  expect(css).not.toContain('#93a79c')
+  expect(css).not.toContain('#8ca096')
+  expect(css).not.toContain('#9aaba1')
+  expect(css).toMatch(/\.requisito a[^{]*\{[^}]*min-height: 24px/)
+})
+
+test('la ficha del ejemplo no muestra «Sin dato» donde el dato no aplica', async () => {
+  const { valoresDeclarados } = await import('../lib/pasos')
+  const v = Object.fromEntries(valoresDeclarados(FAMILIA_EJEMPLO))
+  expect(Object.values(v)).not.toContain('Sin dato')
+  expect(v['Ahorro al obtener el subsidio']).toBe('No aplica')
+  const vacia = Object.fromEntries(valoresDeclarados(FICHA_VACIA))
+  expect(vacia['Ahorro al obtener el subsidio']).toBe('Sin dato')
+})

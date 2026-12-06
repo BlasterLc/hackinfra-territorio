@@ -1,9 +1,9 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
-import { cargarDatos } from '../lib/cliente'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { cargarDatos, contarProyectos } from '../lib/cliente'
 import type { Datos } from '../lib/comparar'
-import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
+import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO, esFamiliaEjemplo } from '../lib/ejemplo'
 import { hayAlgoPropio } from '../lib/perfil'
-import { alternarProyecto, cargarFicha, cargarSeleccion, PASO_DEL_EJEMPLO, type Paso } from '../lib/estado'
+import { alternarProyecto, cargarFicha, cargarSeleccion, PASOS_FLUJO, PASO_DEL_EJEMPLO, type Paso } from '../lib/estado'
 import { aceptar, cargarConsentimiento, conConsentimiento, retirar, SIN_CONSENTIMIENTO, type Cual } from '../lib/consentimiento'
 import type { Ficha } from '../lib/tipos'
 import TusDatos from './components/datos/TusDatos'
@@ -29,6 +29,7 @@ export default function App() {
   const [seleccion, setSeleccion] = useState<string[]>(() => cargarSeleccion(localStorage.getItem('proyectos')))
   const [consentimiento, setConsentimiento] = useState(() => cargarConsentimiento(localStorage.getItem('consentimiento')))
   const [datos, setDatos] = useState<Datos | null>(null)
+  const [conteo, setConteo] = useState<{ proyectos: number; viviendas: number } | null>(null)
   const [fallo, setFallo] = useState(false)
   const esServiu = location.pathname === '/serviu'
 
@@ -36,8 +37,19 @@ export default function App() {
   useEffect(() => { if (!esServiu) localStorage.setItem('ficha', JSON.stringify(ficha)) }, [ficha])
   useEffect(() => { if (!esServiu) localStorage.setItem('proyectos', JSON.stringify(seleccion)) }, [seleccion])
   useEffect(() => { if (!esServiu) localStorage.setItem('consentimiento', JSON.stringify(consentimiento)) }, [consentimiento])
-  useEffect(() => { cargarDatos().then(setDatos).catch(() => setFallo(true)) }, [])
-  useEffect(() => { window.scrollTo(0, 0) }, [paso])
+  // La portada solo cuenta los proyectos. Los datos completos se bajan al salir de ella (o en /serviu).
+  const necesitaDatos = esServiu || paso !== 'modo'
+  useEffect(() => { if (necesitaDatos && !datos) cargarDatos().then(setDatos).catch(() => setFallo(true)) }, [necesitaDatos])
+  useEffect(() => { if (!necesitaDatos) contarProyectos().then(setConteo) }, [])
+  const primera = useRef(true)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    document.title = `${PASOS_FLUJO.find(([id]) => id === paso)?.[1] ?? 'Inicio'} · ¿Dónde puedo vivir?`
+    // El botón pulsado desaparece al cambiar de paso: el foco pasa al título para que se anuncie la pantalla nueva.
+    if (primera.current) { primera.current = false; return }
+    const h1 = document.querySelector<HTMLElement>('main h1')
+    if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }) }
+  }, [paso])
 
   if (esServiu) return <Serviu fragmento={location.hash} datos={datos} />
 
@@ -63,9 +75,9 @@ export default function App() {
     <>
       <Cabecera paso={paso} onPaso={setPaso} />
       <main>
-        {paso === 'modo' && <Inicio datos={datos} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('subsidio') }} />}
+        {paso === 'modo' && <Inicio conteo={conteo} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('subsidio') }} />}
 
-        {paso === 'subsidio' && <Subsidio dictado={!!consentimiento.dictado} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} />}
+        {paso === 'subsidio' && <Subsidio dictado={!!consentimiento.dictado} onDictado={si => (si ? consentir('dictado') : retirarConsentimiento('dictado'))} modo={modo} ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion || esFamiliaEjemplo(ficha)} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} />}
 
         {paso === 'ficha' && (
           <>

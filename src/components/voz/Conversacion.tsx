@@ -7,7 +7,7 @@ import type { PropsEntrada } from '../../../lib/tipos'
 import { faltantesMinimos } from '../../../lib/validar-ficha'
 import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
-import Mapa from '../mapa/Mapa'
+import Mapa from '../mapa/MapaLazy'
 
 type Props = PropsEntrada & { dictado: boolean; modo: 'voz' | 'chat'; onFormulario: () => void; consentido: boolean; onConsentir: () => void }
 

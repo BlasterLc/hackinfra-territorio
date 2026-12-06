@@ -23,6 +23,16 @@ export const FAMILIA_EJEMPLO: Ficha = {
       puedeCambiarColegio: true },
   ],
   gastos: { viviendaActual: 300000, otros: null, rendimientoKmL: null },
+  // Datos de postulación ficticios, completos, para que el ejemplo muestre una ficha terminada.
+  postulacion: {
+    tramoRSH: 60, ahorroUF: 100, subsidioSinAplicar: false, tipoSubsidio: 'ninguno', ahorroAcreditadoUF: null,
+    duenoVivienda: false, subsidioAntes: false, cedulaVigente: true, claveUnica: true, minvuConecta: true,
+  },
 }
+
+// La familia de ejemplo es ficticia: sus datos no necesitan consentimiento para verse.
+export const esFamiliaEjemplo = (f: Ficha): boolean =>
+  JSON.stringify([f.hogar, f.hogarNombre, f.integrantes, f.postulacion]) ===
+  JSON.stringify([FAMILIA_EJEMPLO.hogar, FAMILIA_EJEMPLO.hogarNombre, FAMILIA_EJEMPLO.integrantes, FAMILIA_EJEMPLO.postulacion])
 
 export const PROYECTOS_EJEMPLO = ['191127', '191199']
