@@ -75,6 +75,9 @@ td { font-weight: 700; } .actual { background: #fdf1f5; }
 .proyecto { display: flex; gap: .75rem; align-items: center; padding: .75rem .9rem; border: 2px solid var(--linea); border-radius: .9rem; background: var(--blanco); }
 .proyecto small { display: block; color: var(--suave); } .proyecto.elegido { border-color: var(--frambuesa); }
 .proyecto > span:nth-of-type(1) { flex: 1; min-width: 0; }
+.puesto { font-family: var(--titulos); min-width: 1.8rem; }
+.proyecto { flex-wrap: wrap; } .proyecto > span:nth-of-type(1) { flex-basis: 12rem; }
+.lista li { list-style: none; }
 .marca { width: 20px; height: 20px; min-height: 0; padding: 0; border-radius: 50%; border: 3px solid #fff; background: var(--pino); box-shadow: 0 1px 4px #0006; }
 .marca.elegida { width: 26px; height: 26px; background: var(--frambuesa); }
 .chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 .75rem; border-radius: 999px; font-size: .82rem; font-weight: 700; white-space: nowrap; background: var(--gris); color: #37453e; align-self: flex-start; }

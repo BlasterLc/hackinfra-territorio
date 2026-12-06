@@ -8,8 +8,7 @@ import Comparar from './components/comparar/Comparar'
 import Cabecera from './components/comun/Cabecera'
 import Formulario from './components/formulario/Formulario'
 import Inicio from './components/inicio/Inicio'
-import ListaProyectos from './components/mapa/ListaProyectos'
-import Mapa from './components/mapa/Mapa'
+import Proyectos from './components/proyectos/Proyectos'
 import Serviu from './components/serviu/Serviu'
 import QueHago from './components/siguiente/QueHago'
 
@@ -46,15 +45,8 @@ export default function App() {
         )}
 
         {paso === 'proyectos' && (!datos ? espera : (
-          <>
-            <div><h1>Proyectos DS19</h1><p className="nota">Elige hasta 3.</p></div>
-            <div className="dos">
-              <Mapa puntos={datos.proyectos.map(p => ({ id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}` }))}
-                seleccion={seleccion} onElegir={elegir} onClicMapa={() => {}} />
-              <ListaProyectos proyectos={datos.proyectos} seleccion={seleccion} onElegir={elegir} />
-            </div>
-            <button type="button" className="principal ancho" disabled={seleccion.length === 0} onClick={() => setPaso('comparar')}>Comparar</button>
-          </>
+          <Proyectos datos={datos} ficha={ficha} seleccion={seleccion} onElegir={elegir}
+            onFicha={() => setPaso('ficha')} onComparar={() => setPaso('comparar')} />
         ))}
 
         {paso === 'comparar' && (!datos ? espera : (

@@ -1,0 +1,85 @@
+import { useEffect, useMemo, useState } from 'react'
+import { entornoDe } from '../../../lib/cliente'
+import type { Datos } from '../../../lib/comparar'
+import { escenario } from '../../../lib/calculos'
+import { MAXIMO_PROYECTOS, filtrarPorComuna } from '../../../lib/estado'
+import { ordenarProyectos, type Criterio } from '../../../lib/orden'
+import { filasRanking, type FilaRanking } from '../../../lib/ranking-vista'
+import type { Entorno, Ficha, Proyecto } from '../../../lib/tipos'
+import { faltantesMinimos } from '../../../lib/validar-ficha'
+import Mapa from '../mapa/Mapa'
+
+type Props = { datos: Datos; ficha: Ficha; seleccion: string[]; onElegir: (id: string) => void; onFicha: () => void; onComparar: () => void }
+
+const TITULOS: Record<Criterio, string> = { horas: 'Según tiempo de viaje estimado', costo: 'Según gasto estimado en moverse' }
+
+export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, onComparar }: Props) {
+  const completa = faltantesMinimos(ficha).length === 0
+  const [criterio, setCriterio] = useState<Criterio | null>(completa ? 'horas' : null)
+  const [comuna, setComuna] = useState('')
+  const [entornoHoy, setEntornoHoy] = useState<Entorno | null>(null)
+  useEffect(() => {
+    let vivo = true
+    if (ficha.hogar) entornoDe(ficha.hogar, datos).then(e => { if (vivo) setEntornoHoy(e) })
+    return () => { vivo = false }
+  }, [ficha.hogar?.lat, ficha.hogar?.lon])
+
+  const puntos = useMemo(() => datos.proyectos.map(p => ({ id: p.id, punto: p.punto, etiqueta: `${p.nombre}, ${p.comuna}` })), [datos])
+  const orden = useMemo(() => (completa && criterio ? ordenarProyectos(ficha, datos, entornoHoy, criterio) : null), [ficha, datos, entornoHoy, criterio, completa])
+  const ranking = orden && criterio ? filasRanking(orden, escenario(ficha, { id: 'hoy', entorno: entornoHoy }, datos.precios), criterio, comuna) : null
+  const comunas = [...new Set(datos.proyectos.map(p => p.comuna))].sort((a, b) => a.localeCompare(b, 'es'))
+  const lleno = seleccion.length >= MAXIMO_PROYECTOS
+
+  const item = (p: Proyecto, r?: FilaRanking) => {
+    const elegido = seleccion.includes(p.id)
+    return (
+      <li key={p.id}>
+        <label className={elegido ? 'proyecto elegido' : 'proyecto'}>
+          <input type="checkbox" checked={elegido} disabled={!elegido && lleno} onChange={() => onElegir(p.id)} />
+          {r?.puesto && <b className="puesto">{r.puesto}</b>}
+          <span>
+            <strong>{p.nombre}</strong>
+            <small>{p.comuna} · {p.viviendas} viviendas · {p.estadoObra} ({p.anio}){r ? ` · ${r.detalle}` : ` · ${p.tipoVivienda}`}</small>
+          </span>
+          {r?.cambio && <span className={`chip ${r.cambio.mejora ? 'cumple' : 'no_cumple'}`}>{r.cambio.texto}</span>}
+        </label>
+      </li>
+    )
+  }
+
+  return (
+    <>
+      <div><h1>{completa ? 'Proyectos para tu familia' : 'Proyectos DS19'}</h1><p className="nota">Elige hasta {MAXIMO_PROYECTOS}. Fuente: Minvu. Confirma disponibilidad con la inmobiliaria o el Serviu.</p></div>
+      {completa ? (
+        <div className="fila" role="group" aria-label="Orden de la lista">
+          {(['horas', 'costo'] as const).map(c => <button key={c} type="button" aria-pressed={criterio === c} onClick={() => setCriterio(c)}>{TITULOS[c]}</button>)}
+          <button type="button" aria-pressed={criterio === null} onClick={() => setCriterio(null)}>Sin ordenar</button>
+        </div>
+      ) : <p className="fila">Para ordenarlos según tu familia, <button type="button" onClick={onFicha}>completa tu ficha</button></p>}
+      {criterio && completa && <p className="nota">Estimado en línea recta con velocidad media; no considera rutas, Metro ni tráfico.{criterio === 'costo' ? ' Con la tarifa de transporte, muchos proyectos empatan en gasto.' : ''} El orden no dice cuál te conviene.</p>}
+
+      <div className="columnas">
+        <div className="ancha">
+          <label className="campo" style={{ justifyContent: 'flex-start' }}>Comuna
+            <select value={comuna} onChange={e => setComuna(e.target.value)}><option value="">Todas</option>{comunas.map(c => <option key={c}>{c}</option>)}</select>
+          </label>
+          <ul className="lista">
+            {ranking ? ranking.puestos.map(r => item(r.proyecto, r)) : filtrarPorComuna(datos.proyectos, comuna).map(p => item(p))}
+          </ul>
+          {ranking && ranking.sinDato.length > 0 && (
+            <details>
+              <summary>Sin dato para ordenar ({ranking.sinDato.length})</summary>
+              <p className="nota">No es que queden últimos: falta información para estimarlos.</p>
+              <ul className="lista">{ranking.sinDato.map(r => item(r.proyecto, r))}</ul>
+            </details>
+          )}
+        </div>
+        <div className="angosta">
+          <Mapa puntos={puntos} seleccion={seleccion} onElegir={onElegir} onClicMapa={() => {}} />
+          <p role="status">{seleccion.length} de {MAXIMO_PROYECTOS} elegidos.</p>
+          <button type="button" className="principal ancho" disabled={seleccion.length === 0} onClick={onComparar}>Comparar</button>
+        </div>
+      </div>
+    </>
+  )
+}

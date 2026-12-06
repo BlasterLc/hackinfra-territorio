@@ -4,6 +4,8 @@ import { lineaDelDia, rangoDelDia } from '../lib/dia'
 import { entornoBasico } from '../lib/entorno'
 import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
 import { titularAnual } from '../lib/formato'
+import { filasRanking } from '../lib/ranking-vista'
+import { ordenarProyectos } from '../lib/orden'
 import { marcaPrioridad, pasosSiguientes } from '../lib/pasos'
 import { filasComparacion } from '../lib/tabla'
 import type { Precios, Proyecto } from '../lib/tipos'
@@ -67,4 +69,24 @@ test('la marca de prioridad solo sale con subsidio sin aplicar y dice su límite
   expect(marcaPrioridad(null)).toBeNull()
   expect(marcaPrioridad(true)!.texto).toContain('solo en proyectos sobre suelo Serviu, fiscal o público')
   expect(FICHA_VACIA.postulacion.subsidioSinAplicar).toBeNull()
+})
+
+test('el puesto no cambia al filtrar por comuna y los sin dato van aparte', () => {
+  const todo = filasRanking(ordenarProyectos(FAMILIA_EJEMPLO, datos, casa, 'horas'), r.hoy, 'horas', '')
+  const solo = filasRanking(ordenarProyectos(FAMILIA_EJEMPLO, datos, casa, 'horas'), r.hoy, 'horas', 'Quilicura')
+  const andes = solo.puestos.find(x => x.proyecto.id === '191127')!
+  expect(andes.puesto).toBe(todo.puestos.find(x => x.proyecto.id === '191127')!.puesto)
+  expect(andes.puesto).toBeGreaterThan(1)
+  expect(andes.detalle).toBe('48 h al mes viajando')
+  expect(andes.cambio).toEqual({ texto: '300 h menos al año', mejora: true })
+  expect(solo.puestos.every(x => x.proyecto.comuna === 'Quilicura')).toBe(true)
+  expect(todo.sinDato.length).toBeGreaterThan(0)
+  expect(todo.sinDato[0]).toMatchObject({ puesto: null, detalle: 'Sin dato', cambio: null })
+})
+
+test('en el orden por gasto la diferencia es mensual', () => {
+  const f = filasRanking(ordenarProyectos(FAMILIA_EJEMPLO, datos, casa, 'costo'), r.hoy, 'costo', 'Quilicura')
+  const andes = f.puestos.find(x => x.proyecto.id === '191127')!
+  expect(andes.detalle).toBe('$34.424 al mes en moverse')
+  expect(andes.cambio).toEqual({ texto: '$11.258 menos al mes', mejora: true })
 })
