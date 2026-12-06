@@ -105,8 +105,6 @@ td { font-weight: 700; } .actual { background: var(--gris); }
 
 .portada h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); letter-spacing: -.02em; }
 .portada h1 em { font-style: normal; text-decoration: underline; text-decoration-thickness: 4px; text-decoration-color: var(--neutro); text-underline-offset: 6px; }
-.modo { display: flex; flex-direction: column; gap: .25rem; align-items: flex-start; text-align: left; padding: 1.1rem 1.25rem; border-radius: 6px; }
-.modo strong { font-family: var(--titulos); font-size: 1.25rem; } .modo span { font-weight: 400; font-size: .95rem; }
 .pasitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
 .pasitos b { font-size: 1.05rem; } .numero { font-family: var(--titulos); font-weight: 800; font-size: 1.35rem; color: var(--carbon); }
 .banda { background: var(--blanco); color: var(--tinta); border: 1px solid var(--linea); border-radius: 6px; padding: 1.4rem; display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
@@ -149,10 +147,6 @@ summary { cursor: pointer; font-weight: 700; } details.tarjeta { display: block;
 .tabla-movil dd { margin: 0; }
 .enlace { border: 0; background: none; text-decoration: underline; min-height: 44px; }
 .portada { display: flex; flex-direction: column; gap: 1.1rem; max-width: 46rem; padding-top: 1rem; }
-.modo { position: relative; }
-.modo[aria-checked='true'] { border-color: var(--carbon); background: var(--gris); }
-.modo[aria-checked='true']::after { content: '✓'; position: absolute; top: .75rem; right: 1rem; font-weight: 800; color: var(--carbon); }
-.eleccion { display: flex; flex-direction: column; gap: .75rem; max-width: 36rem; }
 @media (max-width: 40rem) {
   .pasos { display: none; }
   .menu-paso { display: block; width: 100%; }

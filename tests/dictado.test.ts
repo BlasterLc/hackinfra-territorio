@@ -3,14 +3,12 @@ import { expect, test } from 'vitest'
 
 const leer = (p: string) => readFileSync(p, 'utf8')
 
-test('Tu subsidio ya no pregunta por el dictado: solo una línea que explica qué vale para cada paso', () => {
+test('Tu subsidio ya no pregunta por el dictado ni explica nada de voz o chat', () => {
   const s = leer('src/components/subsidio/Subsidio.tsx')
   expect(s).not.toContain('CONSENTIMIENTOS')
   expect(s).not.toContain('type="checkbox"')
   expect(s).not.toContain('onDictado')
   expect(s).not.toContain('Mejor uso el formulario')
-  expect(s).toContain('El subsidio, en cambio, se completa aquí, en un formulario.')
-  expect(s).toContain("modo !== 'formulario'")
 })
 
 test('el dictado se pregunta en Tu vida hoy, antes de empezar, y solo si ya aceptó usar sus datos', () => {
