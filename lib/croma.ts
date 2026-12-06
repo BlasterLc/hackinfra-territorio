@@ -10,10 +10,11 @@ export async function buscarParadas(cuerpo: Record<string, unknown>, llave: stri
       method: 'POST', headers: { Authorization: `Bearer ${llave}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(cuerpo), signal: AbortSignal.timeout(8000),
     })
-    if (!r.ok) return null
+    if (!r.ok) { console.warn('[degradado] croma', r.status); return null }
     const stops = ((await r.json()) as { data?: { stops?: Parada[] } }).data?.stops
     return Array.isArray(stops) ? stops : null
-  } catch {
+  } catch (e) {
+    console.warn('[degradado] croma', String(e))
     return null
   }
 }
