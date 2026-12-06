@@ -24,6 +24,18 @@ Idea elegida: **¿Dónde puedo vivir?** **Entrega: domingo 13:00.**
 - [Entregables y requisitos](docs/entregables.md)
 - [Plan e ideas](docs/plan.md)
 
+## Tecnología y sponsors usados
+
+| Pieza | Para qué |
+|---|---|
+| **Croma** (sponsor) | Paraderos, estaciones y recorridos de Red Movilidad; búsqueda de lugares |
+| **ElevenLabs** (sponsor) | Agente de voz y chat que llena la ficha con herramientas validadas |
+| **Velum Labs** (sponsor) | Redacta el resumen «En simple»; el código valida cifras y frases antes de mostrarlo |
+| MapLibre GL y OpenFreeMap | Mapa abierto (OpenStreetMap, atribución visible) |
+| Cloudflare Workers | Sitio y rutas `/api`, con límite de uso y caché |
+
+No usamos Firecrawl, Mistral ni Wispr Flow en el producto.
+
 ## Cómo trabajamos
 
 - Una rama por tarea y pull request a `main`.
