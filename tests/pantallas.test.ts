@@ -57,7 +57,7 @@ test('el total solo aparece cuando todas las columnas tienen vivienda', () => {
 
 test('lo que falta se dice «Sin dato» y el riesgo vacío no se presenta como seguro', () => {
   const filas = filasComparacion(r.hoy, r.opciones)
-  expect(fila(filas, 'Otros gastos')).toEqual(['Sin dato', 'Sin dato', 'Sin dato'])
+  expect(fila(filas, 'Cuentas y otros gastos')).toEqual(['Sin dato', 'Sin dato', 'Sin dato'])
   expect(fila(filas, 'Paradero')[0]).toBe('Sin dato')
   expect(fila(filas, 'Riesgo en el plan regulador')).toEqual(['Sin dato', 'Sin zona marcada*', 'Sin zona marcada*'])
 })

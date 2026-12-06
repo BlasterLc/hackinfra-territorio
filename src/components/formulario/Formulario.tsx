@@ -4,12 +4,13 @@ import type { Integrante, PropsEntrada, Punto } from '../../../lib/tipos'
 import Mapa from '../mapa/MapaLazy'
 import Lugar from './Lugar'
 
-function Monto({ nombre, valor, onValor }: { nombre: string; valor: number | null; onValor: (n: number | null) => void }) {
+function Monto({ nombre, ayuda, valor, onValor }: { nombre: string; ayuda?: string; valor: number | null; onValor: (n: number | null) => void }) {
   return (
     <label className="campo">
       {nombre}
       <input type="number" min="0" inputMode="numeric" placeholder="no sé todavía" value={valor ?? ''}
         onChange={e => onValor(numeroOpcional(e.target.value))} />
+      {ayuda && <span className="nota">{ayuda}</span>}
     </label>
   )
 }
@@ -78,15 +79,16 @@ export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: P
           ))}
         </div>
 
-        <details className="tarjeta">
-          <summary>Gastos (opcional)</summary>
+        <section className="tarjeta">
+          <h2>Gastos del hogar</h2>
+          <p className="nota">Sirven para comparar cuánto cuesta vivir en cada lugar. Si no sabes un monto, déjalo vacío.</p>
           <Monto nombre="Arriendo o dividendo hoy, al mes ($)" valor={ficha.gastos.viviendaActual}
             onValor={n => onCambio({ ...ficha, gastos: { ...ficha.gastos, viviendaActual: n } })} />
-          <Monto nombre="Otros gastos del hogar, al mes ($)" valor={ficha.gastos.otros}
+          <Monto nombre="Cuentas y otros gastos del hogar, al mes ($)" ayuda="Suma luz, agua, gas, internet y otras cuentas fijas." valor={ficha.gastos.otros}
             onValor={n => onCambio({ ...ficha, gastos: { ...ficha.gastos, otros: n } })} />
           {conAuto && <Monto nombre="Rendimiento del auto (km por litro)" valor={ficha.gastos.rendimientoKmL}
             onValor={n => onCambio({ ...ficha, gastos: { ...ficha.gastos, rendimientoKmL: n || null } })} />}
-        </details>
+        </section>
 
         {faltan.length > 0 && <p role="status">Falta: {faltan.join(', ')}.</p>}
         <button type="button" className="principal ancho" disabled={faltan.length > 0} onClick={onConfirmar}>Confirmar y ver proyectos →</button>
