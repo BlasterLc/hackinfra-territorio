@@ -1,4 +1,4 @@
-import { evaluarRequisitos } from '../../../lib/requisitos'
+import { evaluarRequisitos, hayDatosDeclarados } from '../../../lib/requisitos'
 import type { Ficha } from '../../../lib/tipos'
 import Postulacion from '../formulario/Postulacion'
 import Requisitos from '../siguiente/Requisitos'
@@ -18,10 +18,12 @@ export default function Subsidio({ ficha, fichaVista, onCambio, consentido, onCo
           {consentido && (
             <>
               <button type="button" className="principal ancho" onClick={onFicha}>Seguir con tu vida hoy →</button>
-              <details className="tarjeta" open={ancho}>
-                <summary>Qué pide el programa, según lo que declaraste</summary>
-                <Requisitos lista={evaluarRequisitos(fichaVista)} />
-              </details>
+              {hayDatosDeclarados(fichaVista.postulacion) ? (
+                <details className="tarjeta" open={ancho}>
+                  <summary>Qué pide el programa, según lo que declaraste</summary>
+                  <Requisitos lista={evaluarRequisitos(fichaVista)} />
+                </details>
+              ) : <p className="nota">Aquí verás qué pide el programa a medida que respondas.</p>}
             </>
           )}
         </div>

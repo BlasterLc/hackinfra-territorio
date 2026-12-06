@@ -29,6 +29,9 @@ export const CATALOGO_REQUISITOS: Record<string, { corto: string; texto: string;
 
 const si = (v: boolean | null | undefined, cumple: boolean): Requisito['estado'] => (v == null ? 'falta_dato' : v === cumple ? 'cumple' : 'no_cumple')
 
+// Hay algo que evaluar en cuanto se respondió una pregunta (también un «No» o un 0): antes, la lista sería puro «falta dato».
+export const hayDatosDeclarados = (p: Ficha['postulacion']): boolean => Object.values(p).some(v => v !== null && v !== undefined)
+
 export function evaluarRequisitos(f: Ficha): Requisito[] {
   const { tramoRSH: t, ahorroUF: a, subsidioSinAplicar: s } = f.postulacion
   const tipo = f.postulacion.tipoSubsidio ?? null
