@@ -45,7 +45,7 @@ nuevo desde 2023», no «no hay vivienda». Los DS49 son de comités; no se comp
 ## Cuidados
 
 - Las tres listas se transcribieron desde consultas a las capas; regenerarlas con un script antes
-  del pitch. DS19 tiene 6 pares de filas idénticas y DS49, 4; pueden ser duplicados.
+  del pitch. DS19 se verificó contra el servidor, con código y nombre de cada proyecto: sin duplicados. Los pares de filas idénticas del DS49 (4) siguen sin revisar; probablemente son proyectos distintos.
 - `HOGARESCAT` se interpreta como hogares catastrados por el nombre del campo; 10 campamentos
   vienen con 0.
 - El catastro Minvu (16.799 hogares en la RM) y el de TECHO (120.584 familias en el país) usan

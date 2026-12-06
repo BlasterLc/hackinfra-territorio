@@ -33,8 +33,21 @@ El guion y las cifras clave del pitch están en [../pitch.md](../pitch.md).
 
 ## Pendientes
 
-- Regenerar los CSV de DS19, DS49 y campamentos con un script contra las capas del Minvu: se
-  transcribieron desde consultas y traen filas idénticas que pueden ser duplicados.
+- DS19 ya está regenerado con ubicación y verificado (`ds19-rm-proyectos.*`, `proyectos_ds19.py`).
+  Falta hacer lo mismo con DS49 y campamentos: se transcribieron desde consultas.
 - La cifra de 44.243 quedó confirmada en la nota de la Cámara del 15-sep-2026.
 - Pedir a una municipalidad cifras de atención en su oficina de vivienda (no hay datos públicos).
 - Confirmar si la Ley 21.719 de datos personales ya rige y qué exige para nuestra app.
+
+## Proyectos DS19 con ubicación
+
+| Archivo | Qué es |
+|---|---|
+| [ds19-rm-proyectos-capa.csv](ds19-rm-proyectos-capa.csv) | Copia cruda de la capa del Minvu: 111 proyectos de la RM declarados desde 2023 o con obra sin terminar |
+| [ds19-rm-proyectos.geojson](ds19-rm-proyectos.geojson) | Los mismos, limpios, para el mapa (lon y lat en WGS84) |
+| [ds19-rm-proyectos.csv](ds19-rm-proyectos.csv) | Igual que el GeoJSON, en tabla |
+| [proyectos_ds19.py](proyectos_ds19.py) | Limpia y genera los dos anteriores |
+
+Verificado el 5-dic contra el servidor: 111 proyectos únicos, 26.368 viviendas; 82 proyectos y
+18.320 viviendas declarados desde 2023. Cuidado: `agno_inicio` y `agno_termino` valen 0 en obras
+sin inicio, y el tipo de vivienda viene como «Casa» y «Casas».
