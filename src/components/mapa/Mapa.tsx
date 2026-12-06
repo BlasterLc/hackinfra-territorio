@@ -61,7 +61,7 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     if (fuente) { fuente.setData(pilar(pilarEn)); return }
     m.addSource('pilar', { type: 'geojson', data: pilar(pilarEn) })
     m.addLayer({ id: 'pilar', type: 'fill-extrusion', source: 'pilar',
-      paint: { 'fill-extrusion-color': '#c2255c', 'fill-extrusion-height': 90, 'fill-extrusion-opacity': 0.85 } })
+      paint: { 'fill-extrusion-color': '#c63b12', 'fill-extrusion-height': 90, 'fill-extrusion-opacity': 0.85 } })
   }, [cargado, pilarEn?.lat, pilarEn?.lon])
 
   useEffect(() => {
