@@ -36,6 +36,7 @@ input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--carbon); }
 
 .cabecera { background: var(--blanco); border-bottom: 1px solid var(--linea); }
 .cabecera > div { max-width: 75rem; margin: 0 auto; padding: .8rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
+.logo-sub { display: block; font-size: .72rem; font-weight: 500; color: var(--suave); line-height: 1.2; }
 .logo { display: flex; align-items: center; gap: .6rem; color: var(--carbon); font-family: var(--titulos); font-weight: 700; font-size: 1.1rem; }
 .pasos { display: flex; flex-wrap: wrap; gap: .25rem; }
 .pasos button { display: flex; align-items: center; gap: .5rem; border: 0; border-radius: 6px; background: transparent; color: var(--suave); font-weight: 500; min-height: 44px; padding: 0 .9rem; }
@@ -241,3 +242,6 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 
 .dictar { display: flex; flex-direction: column; gap: .6rem; padding: .9rem 1rem; border: 1px solid var(--linea); border-radius: 8px; background: var(--blanco); }
 .dictar h3 { font-size: 1rem; margin: 0; } .dictar ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .92rem; }
+
+.escala-problema { font-size: 1.05rem; max-width: 40rem; margin: 0; }
+.escala-problema strong { font-family: var(--titulos); font-size: 1.15em; }
