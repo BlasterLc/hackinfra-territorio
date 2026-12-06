@@ -3,7 +3,7 @@ import { directoEntre, entornoDe, pedirResumen } from '../../../lib/cliente'
 import { comparar, type Datos } from '../../../lib/comparar'
 import { barrasResultado } from '../../../lib/barras'
 import { lineaDelDia } from '../../../lib/dia'
-import { etiquetaPrograma, metros, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
+import { AVISO_DS49, etiquetaPrograma, metros, notaSupuesto, notaTiempos, pesos, titularAnual } from '../../../lib/formato'
 import { filasComparacion } from '../../../lib/tabla'
 import type { Entorno, Escenario, Ficha, Punto } from '../../../lib/tipos'
 import { faltantesMinimos, numeroOpcional } from '../../../lib/validar-ficha'
@@ -97,6 +97,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
               </>
             )}
           </section>
+          {o.proyecto.programa === 'DS49' && <section className="tarjeta aviso" role="note"><p>{AVISO_DS49}</p></section>}
           <LineaDia filas={lineaDelDia(ficha, hoy, o.escenario)} personas={o.personas} />
         </div>
         <div className="ancha">

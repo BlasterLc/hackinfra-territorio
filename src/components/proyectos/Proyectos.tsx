@@ -3,7 +3,7 @@ import { entornoDe } from '../../../lib/cliente'
 import { etiquetaPrograma, notaTiempos } from '../../../lib/formato'
 import type { Datos } from '../../../lib/comparar'
 import { escenario } from '../../../lib/calculos'
-import { MAXIMO_PROYECTOS, filtrarPorComuna } from '../../../lib/estado'
+import { MAXIMO_PROYECTOS, filtrarPorComuna, proyectosVisibles } from '../../../lib/estado'
 import { tonoDe } from '../../../lib/mapa'
 import { ordenarProyectos, type Criterio } from '../../../lib/orden'
 import { filasRanking, mejorOpcion, type FilaRanking } from '../../../lib/ranking-vista'
@@ -15,8 +15,11 @@ type Props = { datos: Datos; ficha: Ficha; seleccion: string[]; onElegir: (id: s
 
 const TITULOS: Record<Criterio, string> = { horas: 'Según tiempo de viaje estimado', costo: 'Según gasto estimado en moverse' }
 
-export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, onComparar }: Props) {
+export default function Proyectos({ datos: todos, ficha, seleccion, onElegir, onFicha, onComparar }: Props) {
   const completa = faltantesMinimos(ficha).length === 0
+  // Los comités DS49 no son oferta abierta: por defecto no están en la lista ni en el mapa.
+  const [conDS49, setConDS49] = useState(false)
+  const datos = useMemo(() => ({ ...todos, proyectos: proyectosVisibles(todos.proyectos, conDS49, seleccion) }), [todos, conDS49, seleccion])
   // En el teléfono se muestran pocos proyectos para no hacer una página interminable.
   const [verTodos, setVerTodos] = useState(false)
   const movil = typeof matchMedia === 'function' && matchMedia('(max-width: 40rem)').matches
@@ -60,7 +63,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
 
   return (
     <>
-      <div><h1>{completa ? 'Proyectos para tu familia' : 'Proyectos DS19 y DS49'}</h1><p className="nota">Elige hasta {MAXIMO_PROYECTOS}. Fuente: Minvu. Los DS49 son proyectos de comités ya conformados: no son oferta abierta. Confirma disponibilidad con la inmobiliaria o el Serviu.</p></div>
+      <div><h1>{completa ? 'Proyectos para tu familia' : 'Proyectos'}</h1><p className="nota">Elige hasta {MAXIMO_PROYECTOS}. Fuente: Minvu. Los DS49 son proyectos de comités ya conformados: no son oferta abierta. Confirma disponibilidad con la inmobiliaria o el Serviu.</p></div>
       {completa ? (
         <div className="fila" role="group" aria-label="Orden de la lista">
           {(['horas', 'costo'] as const).map(c => <button key={c} type="button" aria-pressed={criterio === c} onClick={() => setCriterio(c)}>{TITULOS[c]}</button>)}
@@ -80,6 +83,7 @@ export default function Proyectos({ datos, ficha, seleccion, onElegir, onFicha, 
 
       <div className="columnas">
         <div className="ancha">
+          <label className="casilla"><input type="checkbox" checked={conDS49} onChange={e => setConDS49(e.target.checked)} /> Incluir comités DS49 (no son oferta abierta)</label>
           <label className="campo" style={{ justifyContent: 'flex-start' }}>Comuna
             <select value={comuna} onChange={e => setComuna(e.target.value)}><option value="">Todas</option>{comunas.map(c => <option key={c}>{c}</option>)}</select>
           </label>

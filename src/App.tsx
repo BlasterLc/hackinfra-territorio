@@ -3,7 +3,7 @@ import { cargarDatos, contarProyectos } from '../lib/cliente'
 import type { Datos } from '../lib/comparar'
 import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO, esFamiliaEjemplo } from '../lib/ejemplo'
 import { hayAlgoPropio } from '../lib/perfil'
-import { alternarProyecto, cargarFicha, cargarSeleccion, PASOS_FLUJO, PASO_DEL_EJEMPLO, type Paso } from '../lib/estado'
+import { alternarProyecto, cargarFicha, cargarSeleccion, nombresDS49, PASOS_FLUJO, PASO_DEL_EJEMPLO, type Paso } from '../lib/estado'
 import { aceptar, cargarConsentimiento, conConsentimiento, retirar, SIN_CONSENTIMIENTO, type Cual } from '../lib/consentimiento'
 import type { Ficha } from '../lib/tipos'
 import TusDatos from './components/datos/TusDatos'
@@ -108,7 +108,7 @@ export default function App() {
             onComparar={() => setPaso('comparar')} onSiguiente={() => setPaso('siguiente')} onEjemplo={usarEjemplo} onBorrar={borrar} />
         ))}
 
-        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onSubsidio={() => setPaso('subsidio')} onComparar={() => setPaso('comparar')} />}
+        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} ds49={datos ? nombresDS49(datos.proyectos, seleccion) : []} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onSubsidio={() => setPaso('subsidio')} onComparar={() => setPaso('comparar')} />}
       </main>
       <TusDatos consentimiento={consentimiento} onRetirar={retirarConsentimiento} onBorrar={borrar} />
     </>

@@ -32,3 +32,6 @@ export const tipoRecorrido = (t: string): 'metro' | 'bus' => (/^L\d+[A-Z]?$/.tes
 
 // Va bajo las dos cifras de Comparar cuando quien estudia podría cambiarse de colegio.
 export const notaSupuesto = 'Estimado. Para el cambio usamos el colegio más cercano que tenemos en datos; no sabemos si hay matrícula.'
+
+// Los requisitos de la app son de DS19: no valen para un proyecto de comité DS49.
+export const AVISO_DS49 = 'Este proyecto es de un comité DS49. Los requisitos de «Tu subsidio» son de DS19 y no valen para postular a un proyecto DS49: consulta al Serviu cómo se entra.'
