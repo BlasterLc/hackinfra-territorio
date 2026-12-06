@@ -131,6 +131,28 @@ Y un resumen en lenguaje simple, con botón para escucharlo si sobra tiempo.
 - Derivación a Minvu Conecta y aviso de prioridad según la Res. Ex. 1.824, **previa lectura
   de la resolución**.
 
+### Ideas de creatividad adoptadas (5-dic, 22:00)
+
+- **Familia de ejemplo** ficticia que vive en Cerro Navia y compara dos DS19 reales: Andes
+  Quilicura III y Los Suspiros 1.
+- **Ficha para el Serviu con QR**, sin servidor: los datos viajan dentro del enlace. Solo
+  requisitos, proyectos de interés y si hay subsidio sin aplicar; nunca ubicaciones ni gastos.
+- **Carrera de mañanas:** hoy y el proyecto salen a la misma hora en el mapa y se ve cuál
+  llega primero. Va después del flujo completo.
+- **Horas en jornadas:** «160 horas más al año son 20 jornadas de 8 horas».
+- La «zona de vida posible» (búsqueda al revés) queda como visión en el pitch.
+- Chroma no entra en el producto: los requisitos son una lista fija con enlace a su fuente.
+
+### Mapa 3D, Firecrawl y resumen (5-dic, 22:25)
+
+- **Mapa:** 2D para marcar lugares y elegir proyectos; **3D inclinado** en la comparación y la
+  carrera de mañanas, con botón 2D/3D y un pilar de color sobre el proyecto (no se simula el
+  edificio futuro). Los volúmenes dependen de OpenStreetMap: en la periferia hay pocos.
+- **Firecrawl:** solo en scripts, para requisitos DS19 y tarifa desde páginas oficiales, con URL,
+  fecha y revisión a mano. No se extraen precios ni cupos de inmobiliarias.
+- **Velum (Inkling 2 Mini):** solo redacta el resumen; se descarta si inventa cifras o usa
+  «calificas», «hay cupo» o «te alcanza».
+
 ## Cálculos
 
 - **Distancia:** línea recta multiplicada por un factor de calle, marcada como estimación.
@@ -194,9 +216,9 @@ y su contexto (dónde viven, estudian, consultorios cerca).
 
 | Parte | Elección |
 |---|---|
-| App | Next.js con TypeScript, publicada en Vercel |
+| App | Vite + React + TypeScript, publicada en Cloudflare Workers (archivos estáticos + rutas `/api`). Sin AWS (decidido el 5-dic) |
 | Mapa | MapLibre GL con fondo de OpenFreeMap |
-| Cruces geográficos | Turf.js y scripts previos |
+| Cruces geográficos | Funciones propias de distancia; riesgo consultado al servicio del Minvu (sin Turf) |
 | Datos | JSON generado antes y versionado en el repo |
 | Transporte | Croma precalculado por proyecto; en vivo solo para la casa y lugares dichos |
 | Voz | ElevenLabs Agents |
@@ -223,17 +245,17 @@ enlace oficial), ficha para el Serviu y fuentes. Sin errores en teléfono y comp
 5. Chat, requisitos, ficha Serviu.
 6. Pulido, video, publicación en redes y pitch. Congelar domingo 11:00.
 
-Si falta tiempo se recorta en este orden: narración en audio, chat, colegios, recorrido
-directo, requisitos completos (queda lista con enlace), voz. Nunca el formulario ni la
-comparación.
+Si falta tiempo se recorta en este orden: narración en audio, carrera de mañanas, chat,
+colegios, recorrido directo, QR, requisitos completos (queda lista con enlace), voz. Nunca
+el formulario, la comparación ni la ficha para el Serviu imprimible.
 
 ## Reparto propuesto
 
 | Persona | Frente |
 |---|---|
-| 1 | Datos, cruces geográficos y cálculos |
+| 1 | Datos, cruces geográficos, cálculos y requisitos DS19 |
 | 2 | Mapa, comparación y un día en tu vida |
-| 3 | Voz y chat; luego requisitos, ficha Serviu y pitch (el pitch se reparte al final) |
+| 3 | Voz y chat; luego ficha Serviu y pitch (parte de `docs/pitch.md`; se reparte al final) |
 
 ## Queda a criterio de quien construya
 

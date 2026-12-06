@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "¿Dónde puedo vivir? Flujo de la app",
+    "quality_profile": "showcase",
+    "legend": { "entries": { "frontend": { "label": "Pantallas" }, "backend": { "label": "Lógica de la app" }, "security": { "label": "Salida para atenderse" }, "database": { "label": "Datos estáticos" }, "external": { "label": "Servicios externos" } } },
+    "views": [
+      { "id": "familia", "label": "Recorrido de la familia", "focus": ["inicio", "ficha", "proyectos", "dia", "ahora", "serviu"], "note": "De contar la situación a salir con una ficha para atenderse." },
+      { "id": "voz", "label": "Voz, chat y lugares", "focus": ["agente", "inicio", "ficha", "lugares", "croma"], "note": "El lugar se dice como la familia lo conoce y se confirma en el mapa." },
+      { "id": "calculo", "label": "Datos y cálculo", "focus": ["datos", "proyectos", "calculo", "dia", "resumen", "velum"], "note": "El código calcula; el modelo solo redacta." }
+    ]
+  },
+  "lanes": [
+    { "id": "familia", "label": "Lo que ve la familia" },
+    { "id": "app", "label": "Navegador y Cloudflare Worker" },
+    { "id": "fuentes", "label": "Datos y servicios" }
+  ],
+  "mainPath": ["inicio", "ficha", "proyectos", "dia", "ahora", "serviu"],
+  "nodes": [
+    { "id": "inicio", "lane": "familia", "col": 0, "type": "frontend", "label": "Cómo contar", "sublabel": "voz · chat · formulario", "width": 138 },
+    { "id": "ficha", "lane": "familia", "col": 1, "type": "frontend", "label": "Mi familia hoy", "sublabel": "revisa y confirma", "width": 138 },
+    { "id": "proyectos", "lane": "familia", "col": 2, "type": "frontend", "label": "Proyectos DS19", "sublabel": "elige hasta 3", "width": 138 },
+    { "id": "dia", "lane": "familia", "col": 3, "type": "frontend", "label": "Un día nuevo", "sublabel": "hoy vs. proyecto", "width": 138 },
+    { "id": "ahora", "lane": "familia", "col": 4, "type": "frontend", "label": "Qué hago ahora", "sublabel": "requisitos con fuente", "width": 138 },
+    { "id": "serviu", "lane": "familia", "col": 5, "type": "security", "label": "Ficha Serviu", "sublabel": "imprimir o QR", "width": 138 },
+    { "id": "lugares", "lane": "app", "col": 1, "type": "backend", "label": "Buscar lugar", "sublabel": "/api/lugares", "width": 138 },
+    { "id": "calculo", "lane": "app", "col": 3, "type": "backend", "label": "Cálculos", "sublabel": "en el navegador", "width": 138 },
+    { "id": "resumen", "lane": "app", "col": 4, "type": "backend", "label": "Resumen simple", "sublabel": "/api/resumen", "width": 138 },
+    { "id": "agente", "lane": "fuentes", "col": 0, "type": "external", "label": "ElevenLabs", "sublabel": "agente voz y chat", "width": 138 },
+    { "id": "croma", "lane": "fuentes", "col": 1, "type": "external", "label": "Croma", "sublabel": "Metro y paraderos", "width": 138 },
+    { "id": "datos", "lane": "fuentes", "col": 2, "type": "database", "label": "JSON estático", "sublabel": "Minvu · Minsal · Mineduc", "width": 150 },
+    { "id": "velum", "lane": "fuentes", "col": 4, "type": "external", "label": "Velum Labs", "sublabel": "modelo abierto", "width": 138 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "inicio", "to": "ficha", "variant": "emphasis" },
+    { "id": "e2", "from": "ficha", "to": "proyectos", "variant": "emphasis" },
+    { "id": "e3", "from": "proyectos", "to": "dia", "variant": "emphasis" },
+    { "id": "e4", "from": "dia", "to": "ahora", "variant": "emphasis" },
+    { "id": "e5", "from": "ahora", "to": "serviu", "variant": "emphasis" },
+    { "id": "e6", "from": "agente", "to": "inicio", "variant": "dashed" },
+    { "id": "e7", "from": "croma", "to": "lugares", "variant": "default" },
+    { "id": "e8", "from": "lugares", "to": "ficha", "variant": "default" },
+    { "id": "e9", "from": "datos", "to": "proyectos", "variant": "default" },
+    { "id": "e10", "from": "calculo", "to": "dia", "variant": "default" },
+    { "id": "e11", "from": "velum", "to": "resumen", "variant": "default" },
+    { "id": "e12", "from": "resumen", "to": "ahora", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Reglas", "items": ["El código calcula; el modelo solo redacta", "Dato ausente: «sin dato»", "Nunca «calificas» ni «hay cupo»"] },
+    { "dot": "rose", "title": "Privacidad", "items": ["Sin RUT, ClaveÚnica ni nombres", "La ficha queda en el navegador", "En voz, el audio pasa por ElevenLabs"] },
+    { "dot": "amber", "title": "Estado", "items": ["Se publica en Cloudflare, sin AWS", "Estado al 5-dic: partiendo la base"] }
+  ]
+}
