@@ -278,3 +278,34 @@ Propuestas; no cambian el alcance de arriba. Cifras y fuentes en [docs/datos](..
   tramo 2 sin poder obtener el crédito que exige; vale una línea de aviso si se muestran tramos DS1.
 - **Firecrawl para extraer requisitos DS19** desde minvu.gob.cl con la fuente pegada, si Croma
   no alcanza para Ley Chile.
+
+### Revisión del diseño aprobado (Claude, 5-dic 20:40)
+
+- **Pendiente resuelto:** la cifra de 44.243 está en la nota de la Cámara del 15-sep-2026
+  ([fuente](https://www.camara.cl/cms/?p=99441)). La misma presentación del Minvu agrega
+  54.342 subsidios DS27 pendientes y más de 1,7 millones de requerimientos de vivienda.
+- **Reparto:** el frente 3 carga voz, chat, requisitos, ficha Serviu y pitch. Propuesta: la
+  extracción de requisitos DS19 pasa al frente 1 (es dato), y el pitch parte desde
+  [docs/pitch.md](../../pitch.md), que ya está armado.
+- **Orden de recorte:** la ficha para el Serviu no aparece en la lista, así que nunca se recorta.
+  Conviene dejarlo explícito: es el gancho del pitch de descongestión.
+- **Familia de ejemplo con territorio real:** que viva en Cerro Navia, comuna con 845 hogares en
+  campamentos y sin proyecto DS19 ni DS49 nuevo desde 2023 ([07](../../datos/07-comunas-rm.md)),
+  y compare dos DS19 reales. La familia es ficticia; los lugares y datos, reales.
+- **Res. 1.824:** artículos útiles ya resumidos en [01](../../datos/01-subsidios-sin-aplicar.md)
+  (2 f, 4.2, 5.1 e, 11.2); leer el PDF oficial antes de escribir el texto.
+
+### Propuestas para subir creatividad (un mentor dijo que maxeamos impacto pero falta creatividad)
+
+Ordenadas por efecto en la demo y costo. Detalle en el chat del equipo.
+
+1. **Carrera de mañanas:** en «un día en tu nueva vida», dos puntos salen a la misma hora en el
+   mapa (hoy y el proyecto) y se ve cuál llega primero. Una animación sobre la línea recta ya
+   calculada; la voz narra el día.
+2. **Zona de vida posible:** búsqueda al revés. Cada integrante dice cuánto acepta viajar; la
+   intersección de esos radios (Turf) es la zona donde la vida de toda la familia funciona, y ahí
+   se marcan los proyectos. Deja de ser «un buscador de casas».
+3. **Ficha para el Serviu en un QR:** los datos viajan dentro del código, sin servidor ni base de
+   datos. El funcionario lo escanea y ve el caso ordenado. Privacidad y descongestión en un gesto.
+4. **Horas de vida:** traducir el tiempo extra de viaje a algo sentido («160 horas al año son
+   20 jornadas laborales»). Solo texto.

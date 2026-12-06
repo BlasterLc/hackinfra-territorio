@@ -78,6 +78,53 @@ def main():
     print(f"  comunas sin proyecto: {len(sin_oferta)} de {len(COMUNAS_RM)}")
     print(f"  5 comunas con más viviendas: {sum(top5) / total:.1%}")
 
+    comunas()
+
+
+def leer(nombre):
+    with open(AQUI / nombre, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def comunas():
+    """Arma comunas-rm.csv con DS19, DS49 (desde 2023) y campamentos (catastro Minvu 2026)."""
+    ds19, ds49, camp = leer("ds19-rm-desde-2023.csv"), leer("ds49-rm-desde-2023.csv"), leer("campamentos-rm-2026.csv")
+    t = {c: defaultdict(int) for c in COMUNAS_RM}
+    for r in ds19:
+        t[r["comuna"]]["ds19_proyectos"] += 1
+        t[r["comuna"]]["ds19_viviendas"] += int(r["n_viviendas"])
+    for r in ds49:
+        t[r["comuna"]]["ds49_proyectos"] += 1
+        t[r["comuna"]]["ds49_viviendas"] += int(r["n_viviendas"])
+        if r["estado_obra"] == "Avanza con Dificultades":
+            t[r["comuna"]]["ds49_viviendas_con_dificultades"] += int(r["n_viviendas"])
+        if r["estado_obra"] == "Sin información":
+            t[r["comuna"]]["ds49_viviendas_sin_informacion"] += int(r["n_viviendas"])
+    for r in camp:
+        t[r["comuna"]]["campamentos"] += 1
+        t[r["comuna"]]["hogares_en_campamentos"] += int(r["hogares_catastro"])
+
+    cols = ["ds19_proyectos", "ds19_viviendas", "ds49_proyectos", "ds49_viviendas",
+            "ds49_viviendas_con_dificultades", "ds49_viviendas_sin_informacion",
+            "campamentos", "hogares_en_campamentos"]
+    with open(AQUI / "comunas-rm.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["comuna", *cols, "oferta_subsidiada_nueva", "alerta"])
+        for c in COMUNAS_RM:
+            d = t[c]
+            oferta = d["ds19_viviendas"] + d["ds49_viviendas"]
+            alerta = "campamentos sin oferta nueva" if d["campamentos"] and not oferta else ""
+            w.writerow([c, *[d[k] for k in cols], oferta, alerta])
+
+    sin_nada = [c for c in COMUNAS_RM if not (t[c]["ds19_viviendas"] or t[c]["ds49_viviendas"])]
+    camp_sin = [c for c in COMUNAS_RM if t[c]["campamentos"] and not (t[c]["ds19_viviendas"] or t[c]["ds49_viviendas"])]
+    print("\nComunas RM (cálculo; escribe comunas-rm.csv)")
+    print(f"  DS49: {len(ds49)} proyectos, {sum(int(r['n_viviendas']) for r in ds49):,} viviendas")
+    print(f"  campamentos 2026: {len(camp)}, {sum(int(r['hogares_catastro']) for r in camp):,} hogares")
+    print(f"  sin DS19 ni DS49 desde 2023: {len(sin_nada)} -> {', '.join(sin_nada)}")
+    print(f"  con campamentos y sin oferta nueva: {len(camp_sin)} -> {', '.join(camp_sin)}")
+    print(f"    hogares en esos campamentos: {sum(t[c]['hogares_en_campamentos'] for c in camp_sin):,}")
+
 
 if __name__ == "__main__":
     main()
