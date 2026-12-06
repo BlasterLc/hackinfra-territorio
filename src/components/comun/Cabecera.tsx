@@ -1,6 +1,5 @@
-import type { Paso } from '../../../lib/estado'
+import { PASOS_FLUJO, type Paso } from '../../../lib/estado'
 
-const PASOS: [Paso, string][] = [['ficha', 'Mi familia'], ['proyectos', 'Proyectos'], ['comparar', 'Comparar'], ['siguiente', 'Qué hago ahora'], ['perfil', 'Mi ficha']]
 
 export function Logo() {
   return (
@@ -26,7 +25,7 @@ export default function Cabecera({ paso, onPaso }: { paso: Paso; onPaso: (p: Pas
       <div>
         <button type="button" onClick={() => onPaso('modo')} aria-label="Inicio" style={{ border: 0, padding: 0 }}><Logo /></button>
         <nav className="pasos" aria-label="Pasos">
-          {PASOS.map(([id, nombre]) => (
+          {PASOS_FLUJO.map(([id, nombre]) => (
             <button key={id} type="button" aria-current={paso === id ? 'step' : undefined} onClick={() => onPaso(id)}>{nombre}</button>
           ))}
         </nav>

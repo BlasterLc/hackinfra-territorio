@@ -23,7 +23,7 @@ export default function Perfil({ datos, ficha, seleccion, onFicha, onProyectos, 
   if (estaVacia(ficha) && !seleccion.length) {
     return (
       <section className="tarjeta">
-        <h1>Mi ficha</h1>
+        <h1>Mi perfil</h1>
         <p>Todavía no hay nada guardado en este navegador.</p>
         <div className="fila"><button type="button" className="principal" onClick={onFicha}>Contar sobre mi familia</button><button type="button" onClick={onEjemplo}>Ver con una familia de ejemplo</button></div>
       </section>
@@ -39,7 +39,7 @@ export default function Perfil({ datos, ficha, seleccion, onFicha, onProyectos, 
   return (
     <>
       <div className="fila" style={{ justifyContent: 'space-between' }}>
-        <div><h1>Mi ficha</h1><p className="nota">Guardada solo en este navegador. Sin cuenta: quien use este equipo puede verla.</p></div>
+        <div><h1>Mi perfil</h1><p className="nota">Guardada solo en este navegador. Sin cuenta: quien use este equipo puede verla.</p></div>
         <div className="fila no-imprimir"><button type="button" onClick={onFicha}>Editar</button><button type="button" onClick={onBorrar}>Borrar mis datos</button></div>
       </div>
       {esEjemplo(ficha) && <p><span className="chip marcado">Familia de ejemplo, ficticia</span></p>}
@@ -73,7 +73,7 @@ export default function Perfil({ datos, ficha, seleccion, onFicha, onProyectos, 
             <h2>Para postular</h2>
             <p>{resumenRequisitos(evaluarRequisitos(ficha))}</p>
             <p className="nota">El Serviu confirma cada requisito.</p>
-            <button type="button" className="principal no-imprimir" onClick={onSiguiente}>Ver mi código para el Serviu</button>
+            <button type="button" className="principal no-imprimir" onClick={onSiguiente}>Ver mi ficha para el Serviu</button>
           </section>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { cargarDatos } from '../lib/cliente'
 import type { Datos } from '../lib/comparar'
 import { FAMILIA_EJEMPLO, FICHA_VACIA, PROYECTOS_EJEMPLO } from '../lib/ejemplo'
 import { hayAlgoPropio } from '../lib/perfil'
-import { alternarProyecto, cargarFicha, cargarSeleccion, type Paso } from '../lib/estado'
+import { alternarProyecto, cargarFicha, cargarSeleccion, PASO_DEL_EJEMPLO, type Paso } from '../lib/estado'
 import { aceptar, cargarConsentimiento, conConsentimiento, retirar, SIN_CONSENTIMIENTO, type Cual } from '../lib/consentimiento'
 import type { Ficha } from '../lib/tipos'
 import TusDatos from './components/datos/TusDatos'
@@ -15,6 +15,7 @@ import Perfil from './components/perfil/Perfil'
 import Proyectos from './components/proyectos/Proyectos'
 import Serviu from './components/serviu/Serviu'
 import QueHago from './components/siguiente/QueHago'
+import Subsidio from './components/subsidio/Subsidio'
 
 // El paquete de voz solo se descarga si alguien lo usa.
 const Conversacion = lazy(() => import('./components/voz/Conversacion'))
@@ -43,11 +44,11 @@ export default function App() {
   const elegir = (id: string) => setSeleccion(s => alternarProyecto(s, id))
   const usarEjemplo = () => {
     if (hayAlgoPropio(ficha) && !window.confirm('El ejemplo reemplaza la ficha guardada en este navegador. ¿Continuar?')) return
-    setFicha(FAMILIA_EJEMPLO); setSeleccion(PROYECTOS_EJEMPLO); setPaso('comparar')
+    setFicha(FAMILIA_EJEMPLO); setSeleccion(PROYECTOS_EJEMPLO); setPaso(PASO_DEL_EJEMPLO)
   }
   const borrar = () => {
     if (!window.confirm('Se borran tu ficha y tus proyectos elegidos de este navegador. ¿Continuar?')) return
-    setFicha(FICHA_VACIA); setSeleccion([]); setConsentimiento(SIN_CONSENTIMIENTO); setModo('formulario'); setPaso('ficha')
+    setFicha(FICHA_VACIA); setSeleccion([]); setConsentimiento(SIN_CONSENTIMIENTO); setModo('formulario'); setPaso('subsidio')
   }
   const consentir = (c: Cual) => setConsentimiento(x => aceptar(x, c, new Date()))
   const retirarConsentimiento = (c: Cual) => {
@@ -62,15 +63,17 @@ export default function App() {
     <>
       <Cabecera paso={paso} onPaso={setPaso} />
       <main>
-        {paso === 'modo' && <Inicio datos={datos} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('ficha') }} />}
+        {paso === 'modo' && <Inicio datos={datos} onEjemplo={usarEjemplo} onModo={m => { setModo(m); setPaso('subsidio') }} />}
+
+        {paso === 'subsidio' && <Subsidio ficha={ficha} fichaVista={fichaVista} onCambio={setFicha} consentido={!!consentimiento.postulacion} onConsentir={() => consentir('postulacion')} onFicha={() => setPaso('siguiente')} />}
 
         {paso === 'ficha' && (
           <>
-            <div><h1>Mi familia hoy</h1><p className="nota">Puedes cambiar entre formulario, voz y chat sin perder lo anotado.</p></div>
+            <div><h1>Tu vida hoy</h1><p className="nota">Puedes cambiar entre formulario, voz y chat sin perder lo anotado.</p></div>
             <div className="fila" role="group" aria-label="Cómo quieres contarlo">
               {MODOS.map(([id, nombre]) => <button key={id} type="button" aria-pressed={modo === id} onClick={() => setModo(id)}>{nombre}</button>)}
             </div>
-            {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onBorrar={borrar} consentido={!!consentimiento.postulacion} onConsentir={() => consentir('postulacion')} /> : (
+            {modo === 'formulario' ? <Formulario ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onBorrar={borrar} /> : (
               <Suspense fallback={<p role="status">Cargando…</p>}>
                 <Conversacion modo={modo} consentido={!!consentimiento.voz} onConsentir={() => consentir('voz')} ficha={ficha} onCambio={setFicha} onConfirmar={() => setPaso('proyectos')} onFormulario={() => setModo('formulario')} />
               </Suspense>
@@ -93,7 +96,7 @@ export default function App() {
             onComparar={() => setPaso('comparar')} onSiguiente={() => setPaso('siguiente')} onEjemplo={usarEjemplo} onBorrar={borrar} />
         ))}
 
-        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onFicha={() => setPaso('ficha')} />}
+        {paso === 'siguiente' && <QueHago ficha={fichaVista} seleccion={seleccion} qrConsentido={!!consentimiento.qr} onConsentirQr={() => consentir('qr')} onSubsidio={() => setPaso('subsidio')} onVida={() => setPaso('ficha')} />}
       </main>
       <TusDatos consentimiento={consentimiento} onRetirar={retirarConsentimiento} onBorrar={borrar} />
     </>

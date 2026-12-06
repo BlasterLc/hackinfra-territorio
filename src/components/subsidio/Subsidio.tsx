@@ -1,0 +1,28 @@
+import { evaluarRequisitos } from '../../../lib/requisitos'
+import type { Ficha } from '../../../lib/tipos'
+import Postulacion from '../formulario/Postulacion'
+import Requisitos from '../siguiente/Requisitos'
+
+type Props = { ficha: Ficha; fichaVista: Ficha; onCambio: (f: Ficha) => void; consentido: boolean; onConsentir: () => void; onFicha: () => void }
+
+// Primer paso: pocos datos y, al lado, qué pide el programa según lo declarado.
+export default function Subsidio({ ficha, fichaVista, onCambio, consentido, onConsentir, onFicha }: Props) {
+  return (
+    <>
+      <div><h1>Tu subsidio</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
+      <div className="columnas">
+        <div className="ancha">
+          <Postulacion ficha={ficha} onCambio={onCambio} consentido={consentido} onConsentir={onConsentir} />
+          {consentido && <Requisitos lista={evaluarRequisitos(fichaVista)} />}
+        </div>
+        <div className="angosta">
+          <section className="tarjeta">
+            <h2>Qué sigue</h2>
+            <p className="nota">Con estos datos armamos tu ficha para el Serviu.</p>
+            <button type="button" className="principal ancho" onClick={onFicha}>Ver mi ficha →</button>
+          </section>
+        </div>
+      </div>
+    </>
+  )
+}

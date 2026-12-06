@@ -7,7 +7,7 @@ import { CONSENTIMIENTOS } from '../../../lib/textos-datos'
 import Consentir from '../datos/Consentir'
 import Requisitos from './Requisitos'
 
-export default function QueHago({ ficha, seleccion, onFicha, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; onFicha: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
+export default function QueHago({ ficha, seleccion, onSubsidio, onVida, qrConsentido, onConsentirQr }: { ficha: Ficha; seleccion: string[]; onSubsidio: () => void; onVida: () => void; qrConsentido: boolean; onConsentirQr: () => void }) {
   const url = urlServiu(location.origin, resumenServiu(ficha, seleccion))
   const [qr, setQr] = useState<string | null>(null)
   const [copiado, setCopiado] = useState('')
@@ -21,7 +21,7 @@ export default function QueHago({ ficha, seleccion, onFicha, qrConsentido, onCon
 
   return (
     <>
-      <div><h1>Qué hago ahora</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
+      <div><h1>Tu ficha</h1><p className="nota">Esto no es un veredicto: el Serviu confirma cada requisito.</p></div>
       <div className="columnas">
         <div className="ancha">
           {prioridad && (
@@ -40,7 +40,7 @@ export default function QueHago({ ficha, seleccion, onFicha, qrConsentido, onCon
             </div>
           </section>
           <Requisitos lista={evaluarRequisitos(ficha)} />
-          <button type="button" className="no-imprimir" onClick={onFicha}>Completar datos de postulación</button>
+          <button type="button" className="no-imprimir" onClick={onSubsidio}>Completar datos de postulación</button>
           <section className="tarjeta">
             <h2>Lo que declaraste, para llevar</h2>
             <p className="nota">Declarado por la familia, no verificado. Esta hoja se imprime con los valores; el código QR no los lleva.</p>
@@ -67,6 +67,11 @@ export default function QueHago({ ficha, seleccion, onFicha, qrConsentido, onCon
             <p role="status" className="nota">{copiado}</p>
           </section>
           )}
+          <section className="tarjeta no-imprimir">
+            <h2>Después: tu vida en cada proyecto</h2>
+            <p className="nota">Mira cómo cambiaría tu día si vivieras en uno de los proyectos.</p>
+            <button type="button" className="principal ancho" onClick={onVida}>Seguir con tu vida hoy →</button>
+          </section>
         </div>
       </div>
     </>

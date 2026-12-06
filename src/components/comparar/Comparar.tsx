@@ -132,7 +132,7 @@ export default function Comparar({ datos, ficha, seleccion, onCambio, onFicha, o
           <ul className="nota">{Object.entries(datos.fuentes).map(([k, f]) => <li key={k}><a href={f.url} target="_blank" rel="noreferrer">{f.nombre}</a>, consultado el {f.consultado}</li>)}</ul>
         </section>
       )}
-      <button type="button" className="principal ancho" onClick={onSiguiente}>Qué hago ahora →</button>
+      <button type="button" className="principal ancho" onClick={onSiguiente}>← Volver a tu ficha</button>
       <p className="nota">{notaTiempos(!!datos.red)}</p>
     </>
   )
