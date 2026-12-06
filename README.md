@@ -25,3 +25,15 @@ Idea elegida: **¿Dónde puedo vivir?** Diseño aprobado y plan listo. **Entrega
 
 - Una rama por tarea y pull request a `main`.
 - Llaves y secretos en `.env`, nunca en el repo.
+
+## Cómo ejecutar
+
+Requiere Node 22. Copiar `.env.example` a `.env` y completar las llaves (nunca subirlo).
+
+```bash
+npm install
+npm run dev      # app y rutas /api en local
+npm test
+npm run build
+npm run deploy   # requiere haber corrido antes: npx wrangler login
+```

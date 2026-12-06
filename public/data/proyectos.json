@@ -1,0 +1,44 @@
+[
+ {
+  "id": "191127",
+  "nombre": "Andes Quilicura III",
+  "comuna": "Quilicura",
+  "punto": {
+   "lat": -33.374751,
+   "lon": -70.730272
+  },
+  "anio": 2025,
+  "estadoObra": "Sin inicio",
+  "viviendas": 287,
+  "tipoVivienda": "Departamento",
+  "entorno": {
+   "salud": null,
+   "colegios1km": null,
+   "colegioCercano": null,
+   "paradero": null,
+   "metro": null,
+   "riesgo": null
+  }
+ },
+ {
+  "id": "191199",
+  "nombre": "Los Suspiros 1",
+  "comuna": "San Bernardo",
+  "punto": {
+   "lat": -33.625746,
+   "lon": -70.68947
+  },
+  "anio": 2025,
+  "estadoObra": "Sin inicio",
+  "viviendas": 300,
+  "tipoVivienda": "Departamento",
+  "entorno": {
+   "salud": null,
+   "colegios1km": null,
+   "colegioCercano": null,
+   "paradero": null,
+   "metro": null,
+   "riesgo": null
+  }
+ }
+]
