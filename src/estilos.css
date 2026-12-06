@@ -122,7 +122,11 @@ td { font-weight: 700; } .actual { background: var(--gris); }
 fieldset { border: 1px solid var(--linea); border-radius: 1rem; background: var(--blanco); margin: .8rem 0; display: grid; gap: .5rem; padding: 1rem; }
 legend { font-family: var(--titulos); font-weight: 700; padding: 0 .4rem; }
 p button { margin-right: .4rem; }
-footer { max-width: 75rem; margin: 0 auto; padding: 0 1rem 2rem; font-size: .85rem; color: var(--suave); }
+footer { margin: 2rem 0 0; padding: 1.5rem 0 2rem; font-size: .85rem; background: var(--carbon); color: #cbd5e1; }
+.pie-interior { max-width: 75rem; margin: 0 auto; padding: 0 1rem; }
+footer a { color: #fff; } footer a:hover { color: #ffd9a8; }
+footer :focus-visible { outline-color: #fff; }
+footer .logo { color: #fff; }
 .lugar { display: flex; flex-direction: column; gap: .5rem; }
 .lugar input { flex: 1 1 12rem; }
 .candidatos { display: flex; flex-direction: column; gap: .35rem; } .candidatos button { text-align: left; }
@@ -295,9 +299,8 @@ footer summary { min-height: 44px; display: flex; align-items: center; }
 .en-simple { margin: .4rem 0 .8rem; padding: .6rem .8rem; font-size: 1.05rem; line-height: 1.45; background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; }
 .en-simple b { color: var(--suave); font-weight: 700; }
 
-.pie-franja { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--linea); display: grid; gap: .3rem; line-height: 1.4; }
+.pie-franja { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid rgba(255, 255, 255, .2); display: grid; gap: .3rem; line-height: 1.4; }
 .pie-franja p { margin: 0; }
-.pie-franja strong { color: var(--tinta); }
 
 .mapa-caja[data-lejos] .marca:not(.elegida) { width: 14px; height: 14px; border-width: 2px; }
 .leyenda-chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: .4rem 0 0; padding: 0; }
