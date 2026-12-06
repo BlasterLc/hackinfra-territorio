@@ -22,3 +22,13 @@ export function rangoDelDia(filas: FilaDia[]): { desde: number; hasta: number } 
   if (!horas.length) return { desde: 360, hasta: 1260 }
   return { desde: Math.floor(Math.min(...horas) / 60) * 60, hasta: Math.ceil(Math.max(...horas) / 60) * 60 }
 }
+
+export type ResumenDia = { diferencia: number | null; frase: string; sale: string; vuelve: string }
+
+// El viaje de ida y el de vuelta se suponen iguales (así lo dice la nota de tiempos), por eso la diferencia del día es el doble.
+export function resumirDia(f: FilaDia): ResumenDia {
+  if (!f.hoy || !f.alla) return { diferencia: null, frase: 'Falta información para comparar este día.', sale: '', vuelve: '' }
+  const diferencia = (f.hoy.minutos - f.alla.minutos) * 2
+  const frase = diferencia > 0 ? `Viajarías ${diferencia} min menos al día.` : diferencia < 0 ? `Viajarías ${-diferencia} min más al día.` : 'Viajarías lo mismo.'
+  return { diferencia, frase, sale: `Sales de casa a las ${f.alla.sale}; hoy a las ${f.hoy.sale}.`, vuelve: `Vuelves a las ${f.alla.llega}; hoy a las ${f.hoy.llega}.` }
+}

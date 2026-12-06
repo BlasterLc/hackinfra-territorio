@@ -1,5 +1,5 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { Map as MapaLibre, type GeoJSONSource, Marker, NavigationControl, setWorkerUrl } from 'maplibre-gl'
+import { Map as MapaLibre, type GeoJSONSource, Marker, NavigationControl, Popup, setWorkerUrl } from 'maplibre-gl'
 import urlTrabajador from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
 import { CENTRO_RM, ESTILO_MAPA, camara, limites, pilar, type Vista } from '../../../lib/mapa'
@@ -18,16 +18,17 @@ const TEXTOS_MAPA = {
 }
 
 type Props = {
-  puntos: { id: string; punto: Punto; etiqueta: string }[]
+  puntos: { id: string; punto: Punto; etiqueta: string; detalle?: string; tono?: 'mejora' | 'peor' | 'neutro' | 'salud' | 'colegio' }[]
   seleccion: string[]
   onElegir: (id: string) => void
   onClicMapa: (p: Punto) => void
   vista?: Vista
   centro?: Punto
   pilarEn?: Punto
+  conPopup?: boolean // Al tocar un punto se abre un cuadro con el detalle y el botón para elegir, en vez de elegir en silencio.
 }
 
-export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro, pilarEn }: Props) {
+export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = '2d', centro, pilarEn, conPopup = false }: Props) {
   const caja = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapaLibre | null>(null)
   const [fallo, setFallo] = useState(false)
@@ -67,18 +68,32 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
   useEffect(() => {
     const m = mapa.current
     if (!m) return
-    const marcas = puntos.map(({ id, punto, etiqueta }) => {
+    const marcas = puntos.map(({ id, punto, etiqueta, detalle, tono }) => {
       const boton = document.createElement('button')
       boton.type = 'button'
       boton.tabIndex = -1 // La lista de proyectos cubre la selección con teclado; 80 marcadores serían 80 paradas.
-      boton.className = seleccion.includes(id) ? 'marca elegida' : 'marca'
+      boton.className = seleccion.includes(id) ? 'marca elegida' : `marca ${tono ?? 'neutro'}`
       boton.title = etiqueta
       boton.setAttribute('aria-label', etiqueta)
-      boton.addEventListener('click', e => { e.stopPropagation(); acciones.current.onElegir(id) })
-      return new Marker({ element: boton }).setLngLat([punto.lon, punto.lat]).addTo(m)
+      const marca = new Marker({ element: boton }).setLngLat([punto.lon, punto.lat]).addTo(m)
+      boton.addEventListener('click', e => {
+        e.stopPropagation()
+        if (!conPopup) { acciones.current.onElegir(id); return }
+        const caja = document.createElement('div')
+        caja.className = 'popup-proyecto'
+        const titulo = document.createElement('strong'); titulo.textContent = etiqueta
+        const texto = document.createElement('p'); texto.textContent = detalle ?? ''
+        const elegir = document.createElement('button'); elegir.type = 'button'
+        elegir.textContent = seleccion.includes(id) ? 'Quitar de mi comparación' : 'Elegir este proyecto'
+        const popup = new Popup({ offset: 16, closeButton: true, maxWidth: '16rem' }).setDOMContent(caja).setLngLat([punto.lon, punto.lat])
+        elegir.addEventListener('click', () => { acciones.current.onElegir(id); popup.remove() })
+        caja.append(titulo, texto, elegir)
+        popup.addTo(m)
+      })
+      return marca
     })
     return () => marcas.forEach(x => x.remove())
-  }, [puntos, seleccion])
+  }, [puntos, seleccion, conPopup])
 
   // En 2D, sin un centro pedido, se encuadran los puntos que ya existen al abrir el mapa.
   // No se repite al agregar puntos: moverlo mientras la familia marca lugares desorienta.
@@ -87,6 +102,20 @@ export default function Mapa({ puntos, seleccion, onElegir, onClicMapa, vista = 
     if (vista === '2d' && !centro && caben) mapa.current?.fitBounds(caben, { padding: 60, maxZoom: 13, duration: 0 })
   }, [])
 
+  // Después de moverse o acercarse, un toque devuelve el encuadre original.
+  const recentrar = () => {
+    const m = mapa.current
+    if (!m) return
+    const caben = !centro && puntos.length > 1 ? limites(puntos.map(p => p.punto)) : null
+    if (vista === '2d' && caben) m.fitBounds(caben, { padding: 60, maxZoom: 13, duration: 600 })
+    else { const c = centro ?? CENTRO_RM; m.flyTo({ center: [c.lon, c.lat], ...camara(vista, !!centro) }) }
+  }
+
   if (fallo) return <p role="alert">No pudimos mostrar el mapa en este equipo. La lista sigue funcionando.</p>
-  return <div ref={caja} className="mapa" />
+  return (
+    <div className="mapa-caja">
+      <div ref={caja} className="mapa" />
+      <button type="button" className="recentrar" onClick={recentrar}>Volver a encuadrar</button>
+    </div>
+  )
 }

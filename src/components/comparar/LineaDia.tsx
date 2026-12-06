@@ -1,4 +1,4 @@
-import { aMinutos, rangoDelDia, type FilaDia, type Viaje } from '../../../lib/dia'
+import { aMinutos, rangoDelDia, resumirDia, type FilaDia, type Viaje } from '../../../lib/dia'
 
 const reloj = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:00`
 
@@ -16,17 +16,32 @@ export default function LineaDia({ filas }: { filas: FilaDia[] }) {
     </>
   )
 
+  const cifra = (v: Viaje | null) => (v ? <b>{v.minutos} min</b> : <b>Sin dato</b>)
+  const detalleViaje = (v: Viaje | null) => (v ? `${v.aPie ? 'a pie' : 'por viaje'}${v.tramos ? ` · ${v.tramos.join(' → ')}` : ''}` : '')
+
   return (
     <section className="tarjeta">
       <h2>Un día, hoy y allá</h2>
-      {filas.map(f => (
-        <div key={f.id} className="dia">
-          <b>{f.etiqueta}</b>
-          {via('Hoy', f.hoy, false)}
-          {via('Allá', f.alla, true)}
-        </div>
-      ))}
-      <div className="escala" aria-hidden="true">{[0, 1, 2, 3, 4].map(n => <span key={n}>{reloj(desde + ((hasta - desde) * n) / 4)}</span>)}</div>
+      {filas.map(f => {
+        const r = resumirDia(f)
+        return (
+          <div key={f.id} className="dia">
+            <h3>{f.etiqueta} <span className="nota">{f.rol === 'trabajo' ? 'trabaja' : 'estudia'}</span></h3>
+            <div className="cifras-dia">
+              <div><small>Hoy</small>{cifra(f.hoy)}<span>{detalleViaje(f.hoy)}</span></div>
+              <div className="alla"><small>Allá</small>{cifra(f.alla)}<span>{detalleViaje(f.alla)}</span></div>
+            </div>
+            <p className={r.diferencia && r.diferencia > 0 ? 'resumen-dia mejora' : 'resumen-dia'}><b>{r.frase}</b> Tiempo de ida; la vuelta se supone igual.</p>
+            {r.sale && <ul className="horas-dia"><li>{r.sale}</li><li>{r.vuelve}</li></ul>}
+            <details>
+              <summary>Ver el día en una barra</summary>
+              {via('Hoy', f.hoy, false)}
+              {via('Allá', f.alla, true)}
+              <div className="escala" aria-hidden="true">{[0, 1, 2, 3, 4].map(n => <span key={n}>{reloj(desde + ((hasta - desde) * n) / 4)}</span>)}</div>
+            </details>
+          </div>
+        )
+      })}
     </section>
   )
 }

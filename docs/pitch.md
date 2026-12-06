@@ -81,6 +81,11 @@ ni el costo de vivir ahí, y ninguno cita fuentes.
 - **¿Hay cupo?** No hay fuente abierta: «confirma con la inmobiliaria o el Serviu».
 - **¿De dónde salen los casi 100 mil?** Dos cifras de la misma presentación del Minvu ante la
   Cámara (15-sep-2026): 44.243 de vivienda y 54.342 de mejoramiento.
+- **¿Por qué solo DS19? ¿Y el DS1 y el DS49?** Elegimos el DS19 porque es el programa con proyectos
+  concretos y públicos (listado Minvu, 82 en la RM): ahí «dónde vivir» tiene respuesta en un mapa.
+  El DS1 y el DS49 funcionan distinto (la familia busca su propia vivienda), así que no hay una lista de
+  lugares que comparar. Decirlo: «cubrimos un programa y lo hacemos bien; la app dice qué no cubre y
+  deriva al Serviu». Crecer es sumar otro listado oficial con su fuente; no cambia la lógica.
 - **¿Y los datos personales?** Quedan en el navegador; el audio en modo voz pasa por ElevenLabs y
   lo avisamos.
 

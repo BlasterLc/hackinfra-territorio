@@ -39,7 +39,7 @@ export default function Formulario({ ficha, onCambio, onConfirmar, onBorrar }: P
         <section className="tarjeta">
           <Lugar titulo="¿Dónde viven hoy?" actual={ficha.hogarNombre} marcando={marcando === 'hogar'}
             onMarcar={() => tocar('hogar')} onElegir={(n, p) => { setMarcando('hogar'); poner('hogar', n, p) }} />
-          <p className="nota">Basta una estación, paradero o esquina cercana. No pedimos tu dirección.</p>
+          <p className="nota">Basta una calle con su comuna, una estación o un paradero cercano. No pedimos el número ni tu dirección exacta. Lo que escribes se consulta en Red Movilidad y OpenStreetMap, y el punto se redondea a unos 100 m.</p>
         </section>
 
         {ficha.integrantes.map(i => (
